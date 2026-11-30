@@ -1,0 +1,6378 @@
+{
+  "schemaVersion": 1,
+  "mushafStandard": "15_baris_ayat_pojok_indonesia",
+  "totalMushafPages": 604,
+  "bundledRange": {
+    "startPage": 582,
+    "endPage": 604
+  },
+  "pages": [
+    {
+      "pageNumber": 582,
+      "juzNumber": 30,
+      "surahNameLatin": "An-Naba'",
+      "surahNameArabic": "النَّبَإِ",
+      "imageAsset": "assets/mushaf/pages/page_582.png",
+      "hotspots": [
+        {
+          "id": "p582_s78_a1_l3",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "عَمَّ يَتَسَاءَلُونَ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.1963,
+            "right": 0.5489,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p582_s78_a2_l3",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 2,
+          "lineNumber": 3,
+          "arabicSnippet": "عَنِ النَّبَإِ الْعَظِيمِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.4956,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p582_s78_a3_l4",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 3,
+          "lineNumber": 4,
+          "arabicSnippet": "الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p582_s78_a4_l5",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 4,
+          "lineNumber": 5,
+          "arabicSnippet": "كَلَّا سَيَعْلَمُونَ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.3122,
+            "right": 0.5489,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p582_s78_a5_l5",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 5,
+          "lineNumber": 5,
+          "arabicSnippet": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.4956,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p582_s78_a6_l6",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 6,
+          "lineNumber": 6,
+          "arabicSnippet": "أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا",
+          "box": {
+            "left": 0.5044,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.3702,
+            "right": 0.5489,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p582_s78_a7_l6",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 7,
+          "lineNumber": 6,
+          "arabicSnippet": "وَالْجِبَالَ أَوْتَادًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.4956,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p582_s78_a8_l7",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 8,
+          "lineNumber": 7,
+          "arabicSnippet": "وَخَلَقْنَاكُمْ أَزْوَاجًا",
+          "box": {
+            "left": 0.5044,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.4281,
+            "right": 0.5489,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p582_s78_a9_l7",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 9,
+          "lineNumber": 7,
+          "arabicSnippet": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.4956,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p582_s78_a10_l8",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 10,
+          "lineNumber": 8,
+          "arabicSnippet": "وَجَعَلْنَا اللَّيْلَ لِبَاسًا",
+          "box": {
+            "left": 0.5044,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.4861,
+            "right": 0.5489,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p582_s78_a11_l8",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 11,
+          "lineNumber": 8,
+          "arabicSnippet": "وَجَعَلْنَا النَّهَارَ مَعَاشًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.4956,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p582_s78_a12_l9",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 12,
+          "lineNumber": 9,
+          "arabicSnippet": "وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p582_s78_a13_l10",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 13,
+          "lineNumber": 10,
+          "arabicSnippet": "وَجَعَلْنَا سِرَاجًا وَهَّاجًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p582_s78_a14_l11",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 14,
+          "lineNumber": 11,
+          "arabicSnippet": "وَأَنْزَلْنَا مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p582_s78_a15_l12",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 15,
+          "lineNumber": 12,
+          "arabicSnippet": "لِنُخْرِجَ بِهِ حَبًّا وَنَبَاتًا",
+          "box": {
+            "left": 0.5044,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.718,
+            "right": 0.5489,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p582_s78_a16_l12",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 16,
+          "lineNumber": 12,
+          "arabicSnippet": "وَجَنَّاتٍ أَلْفَافًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.4956,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p582_s78_a17_l13",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 17,
+          "lineNumber": 13,
+          "arabicSnippet": "إِنَّ يَوْمَ الْفَصْلِ كَانَ مِيقَاتًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p582_s78_a18_l14",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 18,
+          "lineNumber": 14,
+          "arabicSnippet": "يَوْمَ يُنْفَخُ فِي الصُّورِ فَتَأْتُونَ أَفْوَاجًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p582_s78_a19_l15",
+          "surahNumber": 78,
+          "surahNameLatin": "An-Naba'",
+          "ayahNumber": 19,
+          "lineNumber": 15,
+          "arabicSnippet": "وَفُتِحَتِ السَّمَاءُ فَكَانَتْ أَبْوَابًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 583,
+      "juzNumber": 30,
+      "surahNameLatin": "An-Nazi'at",
+      "surahNameArabic": "النَّازِعَاتِ",
+      "imageAsset": "assets/mushaf/pages/page_583.png",
+      "hotspots": [
+        {
+          "id": "p583_s79_a1_l3",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَالنَّازِعَاتِ غَرْقًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p583_s79_a2_l4",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَالنَّاشِطَاتِ نَشْطًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p583_s79_a3_l5",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَالسَّابِحَاتِ سَبْحًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p583_s79_a4_l6",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "فَالسَّابِقَاتِ سَبْقًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p583_s79_a5_l7",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "فَالْمُدَبِّرَاتِ أَمْرًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p583_s79_a6_l8",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "يَوْمَ تَرْجُفُ الرَّاجِفَةُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p583_s79_a7_l9",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "تَتْبَعُهَا الرَّادِفَةُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p583_s79_a8_l10",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "قُلُوبٌ يَوْمَئِذٍ وَاجِفَةٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p583_s79_a9_l11",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "أَبْصَارُهَا خَاشِعَةٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p583_s79_a10_l12",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "يَقُولُونَ أَإِنَّا لَمَرْدُودُونَ فِي الْحَافِرَةِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p583_s79_a11_l13",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "أَإِذَا كُنَّا عِظَامًا نَخِرَةً",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p583_s79_a12_l14",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "قَالُوا تِلْكَ إِذًا كَرَّةٌ خَاسِرَةٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p583_s79_a13_l15",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "فَإِنَّمَا هِيَ زَجْرَةٌ وَاحِدَةٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 584,
+      "juzNumber": 30,
+      "surahNameLatin": "An-Nazi'at",
+      "surahNameArabic": "النَّازِعَاتِ",
+      "imageAsset": "assets/mushaf/pages/page_584.png",
+      "hotspots": [
+        {
+          "id": "p584_s79_a1_l3",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "هَلْ أَتَاكَ حَدِيثُ مُوسَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p584_s79_a2_l4",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "إِذْ نَادَاهُ رَبُّهُ بِالْوَادِ الْمُقَدَّسِ طُوًى",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p584_s79_a3_l5",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "اذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُ طَغَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p584_s79_a4_l6",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "فَقُلْ هَلْ لَكَ إِلَىٰ أَنْ تَزَكَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p584_s79_a5_l7",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p584_s79_a6_l8",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "فَأَرَاهُ الْآيَةَ الْكُبْرَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p584_s79_a7_l9",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "فَكَذَّبَ وَعَصَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p584_s79_a8_l10",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "ثُمَّ أَدْبَرَ يَسْعَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p584_s79_a9_l11",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "فَحَشَرَ فَنَادَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p584_s79_a10_l12",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "فَقَالَ أَنَا رَبُّكُمُ الْأَعْلَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p584_s79_a11_l13",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "فَأَخَذَهُ اللَّهُ نَكَالَ الْآخِرَةِ وَالْأُولَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p584_s79_a12_l14",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "إِنَّ فِي ذَٰلِكَ لَعِبْرَةً لِمَنْ يَخْشَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p584_s79_a13_l15",
+          "surahNumber": 79,
+          "surahNameLatin": "An-Nazi'at",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "أَأَنْتُمْ أَشَدُّ خَلْقًا أَمِ السَّمَاءُ بَنَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 585,
+      "juzNumber": 30,
+      "surahNameLatin": "'Abasa",
+      "surahNameArabic": "عَبَسَ",
+      "imageAsset": "assets/mushaf/pages/page_585.png",
+      "hotspots": [
+        {
+          "id": "p585_s80_a1_l3",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "عَبَسَ وَتَوَلَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p585_s80_a2_l4",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "أَنْ جَاءَهُ الْأَعْمَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p585_s80_a3_l5",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَمَا يُدْرِيكَ لَعَلَّهُ يَزَّكَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p585_s80_a4_l6",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "أَوْ يَذَّكَّرُ فَتَنْفَعَهُ الذِّكْرَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p585_s80_a5_l7",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "أَمَّا مَنِ اسْتَغْنَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p585_s80_a6_l8",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "فَأَنْتَ لَهُ تَصَدَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p585_s80_a7_l9",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "وَمَا عَلَيْكَ أَلَّا يَزَّكَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p585_s80_a8_l10",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "وَأَمَّا مَنْ جَاءَكَ يَسْعَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p585_s80_a9_l11",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "وَهُوَ يَخْشَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p585_s80_a10_l12",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "فَأَنْتَ عَنْهُ تَلَهَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p585_s80_a11_l13",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "كَلَّا إِنَّهَا تَذْكِرَةٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p585_s80_a12_l14",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "فَمَنْ شَاءَ ذَكَرَهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p585_s80_a13_l15",
+          "surahNumber": 80,
+          "surahNameLatin": "'Abasa",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "فِي صُحُفٍ مُكَرَّمَةٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 586,
+      "juzNumber": 30,
+      "surahNameLatin": "At-Takwir",
+      "surahNameArabic": "التَّكْوِيرِ",
+      "imageAsset": "assets/mushaf/pages/page_586.png",
+      "hotspots": [
+        {
+          "id": "p586_s81_a1_l3",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "إِذَا الشَّمْسُ كُوِّرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p586_s81_a2_l4",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَإِذَا النُّجُومُ انْكَدَرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p586_s81_a3_l5",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَإِذَا الْجِبَالُ سُيِّرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p586_s81_a4_l6",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "وَإِذَا الْعِشَارُ عُطِّلَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p586_s81_a5_l7",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "وَإِذَا الْوُحُوشُ حُشِرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p586_s81_a6_l8",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "وَإِذَا الْبِحَارُ سُجِّرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p586_s81_a7_l9",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "وَإِذَا النُّفُوسُ زُوِّجَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p586_s81_a8_l10",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "وَإِذَا الْمَوْءُودَةُ سُئِلَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p586_s81_a9_l11",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "بِأَيِّ ذَنْبٍ قُتِلَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p586_s81_a10_l12",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَإِذَا الصُّحُفُ نُشِرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p586_s81_a11_l13",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "وَإِذَا السَّمَاءُ كُشِطَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p586_s81_a12_l14",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "وَإِذَا الْجَحِيمُ سُعِّرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p586_s81_a13_l15",
+          "surahNumber": 81,
+          "surahNameLatin": "At-Takwir",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "وَإِذَا الْجَنَّةُ أُزْلِفَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 587,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Infitar",
+      "surahNameArabic": "الانْفِطَارِ",
+      "imageAsset": "assets/mushaf/pages/page_587.png",
+      "hotspots": [
+        {
+          "id": "p587_s82_a1_l3",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "إِذَا السَّمَاءُ انْفَطَرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p587_s82_a2_l4",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَإِذَا الْكَوَاكِبُ انْتَثَرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p587_s82_a3_l5",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَإِذَا الْبِحَارُ فُجِّرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p587_s82_a4_l6",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "وَإِذَا الْقُبُورُ بُعْثِرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p587_s82_a5_l7",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "عَلِمَتْ نَفْسٌ مَا قَدَّمَتْ وَأَخَّرَتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p587_s82_a6_l8",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "يَا أَيُّهَا الْإِنْسَانُ مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p587_s82_a7_l9",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "الَّذِي خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p587_s82_a8_l10",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "فِي أَيِّ صُورَةٍ مَا شَاءَ رَكَّبَكَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p587_s82_a9_l11",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "كَلَّا بَلْ تُكَذِّبُونَ بِالدِّينِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p587_s82_a10_l12",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَإِنَّ عَلَيْكُمْ لَحَافِظِينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p587_s82_a11_l13",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "كِرَامًا كَاتِبِينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p587_s82_a12_l14",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "يَعْلَمُونَ مَا تَفْعَلُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p587_s82_a13_l15",
+          "surahNumber": 82,
+          "surahNameLatin": "Al-Infitar",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 588,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Mutaffifin",
+      "surahNameArabic": "المُطَفِّفِينَ",
+      "imageAsset": "assets/mushaf/pages/page_588.png",
+      "hotspots": [
+        {
+          "id": "p588_s83_a1_l3",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَيْلٌ لِلْمُطَفِّفِينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p588_s83_a2_l4",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p588_s83_a3_l5",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَإِذَا كَالُوهُمْ أَوْ وَزَنُوهُمْ يُخْسِرُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p588_s83_a4_l6",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "أَلَا يَظُنُّ أُولَٰئِكَ أَنَّهُمْ مَبْعُوثُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p588_s83_a5_l7",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "لِيَوْمٍ عَظِيمٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p588_s83_a6_l8",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p588_s83_a7_l9",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "كَلَّا إِنَّ كِتَابَ الْفُجَّارِ لَفِي سِجِّينٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p588_s83_a8_l10",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "وَمَا أَدْرَاكَ مَا سِجِّينٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p588_s83_a9_l11",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "كِتَابٌ مَرْقُومٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p588_s83_a10_l12",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَيْلٌ يَوْمَئِذٍ لِلْمُكَذِّبِينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p588_s83_a11_l13",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "الَّذِينَ يُكَذِّبُونَ بِيَوْمِ الدِّينِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p588_s83_a12_l14",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "وَمَا يُكَذِّبُ بِهِ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p588_s83_a13_l15",
+          "surahNumber": 83,
+          "surahNameLatin": "Al-Mutaffifin",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "كَلَّا إِنَّ كِتَابَ الْأَبْرَارِ لَفِي عِلِّيِّينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 589,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Insyiqaq",
+      "surahNameArabic": "الانْشِقَاقِ",
+      "imageAsset": "assets/mushaf/pages/page_589.png",
+      "hotspots": [
+        {
+          "id": "p589_s84_a1_l3",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "إِذَا السَّمَاءُ انْشَقَّتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p589_s84_a2_l4",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p589_s84_a3_l5",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَإِذَا الْأَرْضُ مُدَّتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p589_s84_a4_l6",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "وَأَلْقَتْ مَا فِيهَا وَتَخَلَّتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p589_s84_a5_l7",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p589_s84_a6_l8",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "يَا أَيُّهَا الْإِنْسَانُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p589_s84_a7_l9",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "فَأَمَّا مَنْ أُوتِيَ كِتَابَهُ بِيَمِينِهِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p589_s84_a8_l10",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "فَسَوْفَ يُحَاسَبُ حِسَابًا يَسِيرًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p589_s84_a9_l11",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "وَيَنْقَلِبُ إِلَىٰ أَهْلِهِ مَسْرُورًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p589_s84_a10_l12",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَأَمَّا مَنْ أُوتِيَ كِتَابَهُ وَرَاءَ ظَهْرِهِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p589_s84_a11_l13",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "فَسَوْفَ يَدْعُو ثُبُورًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p589_s84_a12_l14",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "وَيَصْلَىٰ سَعِيرًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p589_s84_a13_l15",
+          "surahNumber": 84,
+          "surahNameLatin": "Al-Insyiqaq",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "إِنَّهُ كَانَ فِي أَهْلِهِ مَسْرُورًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 590,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Buruj",
+      "surahNameArabic": "البُرُوجِ",
+      "imageAsset": "assets/mushaf/pages/page_590.png",
+      "hotspots": [
+        {
+          "id": "p590_s85_a1_l3",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَالسَّمَاءِ ذَاتِ الْبُرُوجِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p590_s85_a2_l4",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَالْيَوْمِ الْمَوْعُودِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p590_s85_a3_l5",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَشَاهِدٍ وَمَشْهُودٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p590_s85_a4_l6",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "قُتِلَ أَصْحَابُ الْأُخْدُودِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p590_s85_a5_l7",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "النَّارِ ذَاتِ الْوَقُودِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p590_s85_a6_l8",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "إِذْ هُمْ عَلَيْهَا قُعُودٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p590_s85_a7_l9",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِالْمُؤْمِنِينَ شُهُودٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p590_s85_a8_l10",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p590_s85_a9_l11",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "إِنَّهُ هُوَ يُبْدِئُ وَيُعِيدُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p590_s85_a10_l12",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَهُوَ الْغَفُورُ الْوَدُودُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p590_s85_a11_l13",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "ذُو الْعَرْشِ الْمَجِيدُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p590_s85_a12_l14",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "بَلْ هُوَ قُرْآنٌ مَجِيدٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p590_s85_a13_l15",
+          "surahNumber": 85,
+          "surahNameLatin": "Al-Buruj",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "فِي لَوْحٍ مَحْفُوظٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 591,
+      "juzNumber": 30,
+      "surahNameLatin": "At-Tariq",
+      "surahNameArabic": "الطَّارِقِ",
+      "imageAsset": "assets/mushaf/pages/page_591.png",
+      "hotspots": [
+        {
+          "id": "p591_s86_a1_l3",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَالسَّمَاءِ وَالطَّارِقِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p591_s86_a2_l4",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَمَا أَدْرَاكَ مَا الطَّارِقُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p591_s86_a3_l5",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "النَّجْمُ الثَّاقِبُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p591_s86_a4_l6",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "إِنْ كُلُّ نَفْسٍ لَمَّا عَلَيْهَا حَافِظٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p591_s86_a5_l7",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "فَلْيَنْظُرِ الْإِنْسَانُ مِمَّ خُلِقَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p591_s86_a6_l8",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "خُلِقَ مِنْ مَاءٍ دَافِقٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p591_s86_a7_l9",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "يَخْرُجُ مِنْ بَيْنِ الصُّلْبِ وَالتَّرَائِبِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p591_s86_a8_l10",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p591_s86_a9_l11",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "يَوْمَ تُبْلَى السَّرَائِرُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p591_s86_a10_l12",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَالسَّمَاءِ ذَاتِ الرَّجْعِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p591_s86_a11_l13",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "وَالْأَرْضِ ذَاتِ الصَّدْعِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p591_s86_a12_l14",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "إِنَّهُ لَقَوْلٌ فَصْلٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p591_s86_a13_l15",
+          "surahNumber": 86,
+          "surahNameLatin": "At-Tariq",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "وَمَا هُوَ بِالْهَزْلِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 592,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-A'la",
+      "surahNameArabic": "الأَعْلَىٰ",
+      "imageAsset": "assets/mushaf/pages/page_592.png",
+      "hotspots": [
+        {
+          "id": "p592_s87_a1_l3",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p592_s87_a2_l4",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "الَّذِي خَلَقَ فَسَوَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p592_s87_a3_l5",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَالَّذِي قَدَّرَ فَهَدَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p592_s87_a4_l6",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "وَالَّذِي أَخْرَجَ الْمَرْعَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p592_s87_a5_l7",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "فَجَعَلَهُ غُثَاءً أَحْوَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p592_s87_a6_l8",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "سَنُقْرِئُكَ فَلَا تَنْسَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p592_s87_a7_l9",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "إِلَّا مَا شَاءَ اللَّهُ إِنَّهُ يَعْلَمُ الْجَهْرَ وَمَا يَخْفَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p592_s87_a8_l10",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "وَنُيَسِّرُكَ لِلْيُسْرَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p592_s87_a9_l11",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "فَذَكِّرْ إِنْ نَفَعَتِ الذِّكْرَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p592_s87_a10_l12",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "قَدْ أَفْلَحَ مَنْ تَزَكَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p592_s87_a11_l13",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p592_s87_a12_l14",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p592_s87_a13_l15",
+          "surahNumber": 87,
+          "surahNameLatin": "Al-A'la",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 593,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Fajr",
+      "surahNameArabic": "الفَجْرِ",
+      "imageAsset": "assets/mushaf/pages/page_593.png",
+      "hotspots": [
+        {
+          "id": "p593_s89_a1_l3",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَالْفَجْرِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p593_s89_a2_l4",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَلَيَالٍ عَشْرٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p593_s89_a3_l5",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَالشَّفْعِ وَالْوَتْرِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p593_s89_a4_l6",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "وَاللَّيْلِ إِذَا يَسْرِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p593_s89_a5_l7",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "هَلْ فِي ذَٰلِكَ قَسَمٌ لِذِي حِجْرٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p593_s89_a6_l8",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p593_s89_a7_l9",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "إِرَمَ ذَاتِ الْعِمَادِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p593_s89_a8_l10",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "الَّتِي لَمْ يُخْلَقْ مِثْلُهَا فِي الْبِلَادِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p593_s89_a9_l11",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p593_s89_a10_l12",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p593_s89_a11_l13",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "فَادْخُلِي فِي عِبَادِي",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p593_s89_a12_l14",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "وَادْخُلِي جَنَّتِي",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p593_s89_a13_l15",
+          "surahNumber": 89,
+          "surahNameLatin": "Al-Fajr",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 594,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Balad",
+      "surahNameArabic": "البَلَدِ",
+      "imageAsset": "assets/mushaf/pages/page_594.png",
+      "hotspots": [
+        {
+          "id": "p594_s90_a1_l3",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "لَا أُقْسِمُ بِهَٰذَا الْبَلَدِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p594_s90_a2_l4",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَأَنْتَ حِلٌّ بِهَٰذَا الْبَلَدِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p594_s90_a3_l5",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَوَالِدٍ وَمَا وَلَدَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p594_s90_a4_l6",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p594_s90_a5_l7",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "أَيَحْسَبُ أَنْ لَنْ يَقْدِرَ عَلَيْهِ أَحَدٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p594_s90_a6_l8",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "أَلَمْ نَجْعَلْ لَهُ عَيْنَيْنِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p594_s90_a7_l9",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "وَلِسَانًا وَشَفَتَيْنِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p594_s90_a8_l10",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "وَهَدَيْنَاهُ النَّجْدَيْنِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p594_s90_a9_l11",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "فَلَا اقْتَحَمَ الْعَقَبَةَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p594_s90_a10_l12",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَمَا أَدْرَاكَ مَا الْعَقَبَةُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p594_s90_a11_l13",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "فَكُّ رَقَبَةٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p594_s90_a12_l14",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p594_s90_a13_l15",
+          "surahNumber": 90,
+          "surahNameLatin": "Al-Balad",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "ثُمَّ كَانَ مِنَ الَّذِينَ آمَنُوا وَتَوَاصَوْا بِالصَّبْرِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 595,
+      "juzNumber": 30,
+      "surahNameLatin": "Asy-Syams",
+      "surahNameArabic": "الشَّمْسِ",
+      "imageAsset": "assets/mushaf/pages/page_595.png",
+      "hotspots": [
+        {
+          "id": "p595_s91_a1_l3",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَالشَّمْسِ وَضُحَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p595_s91_a2_l4",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَالْقَمَرِ إِذَا تَلَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p595_s91_a3_l5",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَالنَّهَارِ إِذَا جَلَّاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p595_s91_a4_l6",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "وَاللَّيْلِ إِذَا يَغْشَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p595_s91_a5_l7",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "وَالسَّمَاءِ وَمَا بَنَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p595_s91_a6_l8",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "وَالْأَرْضِ وَمَا طَحَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p595_s91_a7_l9",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "وَنَفْسٍ وَمَا سَوَّاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p595_s91_a8_l10",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p595_s91_a9_l11",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "قَدْ أَفْلَحَ مَنْ زَكَّاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p595_s91_a10_l12",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَقَدْ خَابَ مَنْ دَسَّاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p595_s91_a11_l13",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "كَذَّبَتْ ثَمُودُ بِطَغْوَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p595_s91_a12_l14",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "فَقَالَ لَهُمْ رَسُولُ اللَّهِ نَاقَةَ اللَّهِ وَسُقْيَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p595_s91_a13_l15",
+          "surahNumber": 91,
+          "surahNameLatin": "Asy-Syams",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "وَلَا يَخَافُ عُقْبَاهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 596,
+      "juzNumber": 30,
+      "surahNameLatin": "Ad-Duha",
+      "surahNameArabic": "الضُّحَىٰ",
+      "imageAsset": "assets/mushaf/pages/page_596.png",
+      "hotspots": [
+        {
+          "id": "p596_s93_a1_l3",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَالضُّحَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p596_s93_a2_l4",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَاللَّيْلِ إِذَا سَجَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p596_s93_a3_l5",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p596_s93_a4_l6",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "وَلَلْآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p596_s93_a5_l7",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p596_s93_a6_l8",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p596_s93_a7_l9",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "وَوَجَدَكَ ضَالًّا فَهَدَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p596_s93_a8_l10",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p596_s93_a9_l11",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p596_s93_a10_l12",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p596_s93_a11_l13",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p596_s93_a12_l14",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p596_s93_a13_l15",
+          "surahNumber": 93,
+          "surahNameLatin": "Ad-Duha",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 597,
+      "juzNumber": 30,
+      "surahNameLatin": "At-Tin",
+      "surahNameArabic": "التِّينِ",
+      "imageAsset": "assets/mushaf/pages/page_597.png",
+      "hotspots": [
+        {
+          "id": "p597_s95_a1_l3",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَالتِّينِ وَالزَّيْتُونِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p597_s95_a2_l4",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَطُورِ سِينِينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p597_s95_a3_l5",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَهَٰذَا الْبَلَدِ الْأَمِينِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p597_s95_a4_l6",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p597_s95_a5_l7",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p597_s95_a6_l8",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p597_s95_a7_l9",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p597_s95_a8_l10",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p597_s95_a9_l11",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p597_s95_a10_l12",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p597_s95_a11_l13",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "اقْرَأْ وَرَبُّكَ الْأَكْرَمُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p597_s95_a12_l14",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "الَّذِي عَلَّمَ بِالْقَلَمِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p597_s95_a13_l15",
+          "surahNumber": 95,
+          "surahNameLatin": "At-Tin",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 598,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Qadr",
+      "surahNameArabic": "القَدْرِ",
+      "imageAsset": "assets/mushaf/pages/page_598.png",
+      "hotspots": [
+        {
+          "id": "p598_s97_a1_l3",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p598_s97_a2_l4",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p598_s97_a3_l5",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p598_s97_a4_l6",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p598_s97_a5_l7",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p598_s97_a6_l8",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p598_s97_a7_l9",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "رَسُولٌ مِنَ اللَّهِ يَتْلُو صُحُفًا مُطَهَّرَةً",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p598_s97_a8_l10",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p598_s97_a9_l11",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p598_s97_a10_l12",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ هُمْ خَيْرُ الْبَرِيَّةِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p598_s97_a11_l13",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "جَزَاؤُهُمْ عِنْدَ رَبِّهِمْ جَنَّاتُ عَدْنٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p598_s97_a12_l14",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "رَضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p598_s97_a13_l15",
+          "surahNumber": 97,
+          "surahNameLatin": "Al-Qadr",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "ذَٰلِكَ لِمَنْ خَشِيَ رَبَّهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 599,
+      "juzNumber": 30,
+      "surahNameLatin": "Az-Zalzalah",
+      "surahNameArabic": "الزَّلْزَلَةِ",
+      "imageAsset": "assets/mushaf/pages/page_599.png",
+      "hotspots": [
+        {
+          "id": "p599_s99_a1_l3",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p599_s99_a2_l4",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p599_s99_a3_l5",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَقَالَ الْإِنْسَانُ مَا لَهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p599_s99_a4_l6",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p599_s99_a5_l7",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p599_s99_a6_l8",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِيُرَوْا أَعْمَالَهُمْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p599_s99_a7_l9",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p599_s99_a8_l10",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p599_s99_a9_l11",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "وَالْعَادِيَاتِ ضَبْحًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p599_s99_a10_l12",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "فَالْمُورِيَاتِ قَدْحًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p599_s99_a11_l13",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "فَالْمُغِيرَاتِ صُبْحًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p599_s99_a12_l14",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "فَأَثَرْنَ بِهِ نَقْعًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p599_s99_a13_l15",
+          "surahNumber": 99,
+          "surahNameLatin": "Az-Zalzalah",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "فَوَسَطْنَ بِهِ جَمْعًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 600,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Qari'ah",
+      "surahNameArabic": "القَارِعَةِ",
+      "imageAsset": "assets/mushaf/pages/page_600.png",
+      "hotspots": [
+        {
+          "id": "p600_s101_a1_l3",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "الْقَارِعَةُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p600_s101_a2_l4",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "مَا الْقَارِعَةُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p600_s101_a3_l5",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَمَا أَدْرَاكَ مَا الْقَارِعَةُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p600_s101_a4_l6",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p600_s101_a5_l7",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p600_s101_a6_l8",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p600_s101_a7_l9",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "فَهُوَ فِي عِيشَةٍ رَاضِيَةٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p600_s101_a8_l10",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p600_s101_a9_l11",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "فَأُمُّهُ هَاوِيَةٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p600_s101_a10_l12",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "أَلْهَاكُمُ التَّكَاثُرُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p600_s101_a11_l13",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "حَتَّىٰ زُرْتُمُ الْمَقَابِرَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p600_s101_a12_l14",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "كَلَّا سَوْفَ تَعْلَمُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p600_s101_a13_l15",
+          "surahNumber": 101,
+          "surahNameLatin": "Al-Qari'ah",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 601,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-'Asr & Al-Fil",
+      "surahNameArabic": "العَصْرِ وَالفِيلِ",
+      "imageAsset": "assets/mushaf/pages/page_601.png",
+      "hotspots": [
+        {
+          "id": "p601_s103_a1_l3",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "وَالْعَصْرِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p601_s103_a2_l4",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p601_s103_a3_l5",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p601_s103_a4_l6",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p601_s103_a5_l7",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p601_s103_a6_l8",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "أَيَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p601_s103_a7_l9",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p601_s103_a8_l10",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p601_s103_a9_l11",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p601_s103_a10_l12",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p601_s103_a11_l13",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p601_s103_a12_l14",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "لِإِيلَافِ قُرَيْشٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p601_s103_a13_l15",
+          "surahNumber": 103,
+          "surahNameLatin": "Al-'Asr & Al-Fil",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 602,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+      "surahNameArabic": "المَاعُونِ وَالكَوْثَرِ",
+      "imageAsset": "assets/mushaf/pages/page_602.png",
+      "hotspots": [
+        {
+          "id": "p602_s108_a1_l3",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p602_s108_a2_l4",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 2,
+          "lineNumber": 4,
+          "arabicSnippet": "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p602_s108_a3_l5",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 3,
+          "lineNumber": 5,
+          "arabicSnippet": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p602_s108_a4_l6",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 4,
+          "lineNumber": 6,
+          "arabicSnippet": "فَوَيْلٌ لِلْمُصَلِّينَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.3558,
+            "right": 0.9222,
+            "bottom": 0.4096
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3702,
+            "right": 0.1222,
+            "bottom": 0.3952
+          }
+        },
+        {
+          "id": "p602_s108_a5_l7",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 5,
+          "lineNumber": 7,
+          "arabicSnippet": "الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p602_s108_a6_l8",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 6,
+          "lineNumber": 8,
+          "arabicSnippet": "الَّذِينَ هُمْ يُرَاءُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p602_s108_a7_l9",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 7,
+          "lineNumber": 9,
+          "arabicSnippet": "وَيَمْنَعُونَ الْمَاعُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p602_s108_a8_l10",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 8,
+          "lineNumber": 10,
+          "arabicSnippet": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p602_s108_a9_l11",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 9,
+          "lineNumber": 11,
+          "arabicSnippet": "فَصَلِّ لِرَبِّكَ وَانْحَرْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.6456,
+            "right": 0.9222,
+            "bottom": 0.6994
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.66,
+            "right": 0.1222,
+            "bottom": 0.685
+          }
+        },
+        {
+          "id": "p602_s108_a10_l12",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 10,
+          "lineNumber": 12,
+          "arabicSnippet": "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p602_s108_a11_l13",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 11,
+          "lineNumber": 13,
+          "arabicSnippet": "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p602_s108_a12_l14",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 12,
+          "lineNumber": 14,
+          "arabicSnippet": "وَآمَنَهُمْ مِنْ خَوْفٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p602_s108_a13_l15",
+          "surahNumber": 108,
+          "surahNameLatin": "Al-Ma'un & Al-Kautsar",
+          "ayahNumber": 13,
+          "lineNumber": 15,
+          "arabicSnippet": "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 603,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Kafirun • An-Nashr • Al-Masad",
+      "surahNameArabic": "الكَافِرُونَ • النَّصْرُ • المَسَدُ",
+      "imageAsset": "assets/mushaf/pages/page_603.png",
+      "hotspots": [
+        {
+          "id": "p603_s109_a1_l3",
+          "surahNumber": 109,
+          "surahNameLatin": "Al-Kafirun",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "قُلْ يَا أَيُّهَا الْكَافِرُونَ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.1963,
+            "right": 0.5489,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p603_s109_a2_l3",
+          "surahNumber": 109,
+          "surahNameLatin": "Al-Kafirun",
+          "ayahNumber": 2,
+          "lineNumber": 3,
+          "arabicSnippet": "لَا أَعْبُدُ مَا تَعْبُدُونَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.4956,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p603_s109_a3_l4",
+          "surahNumber": 109,
+          "surahNameLatin": "Al-Kafirun",
+          "ayahNumber": 3,
+          "lineNumber": 4,
+          "arabicSnippet": "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.2543,
+            "right": 0.5489,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p603_s109_a4_l4",
+          "surahNumber": 109,
+          "surahNameLatin": "Al-Kafirun",
+          "ayahNumber": 4,
+          "lineNumber": 4,
+          "arabicSnippet": "وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.4956,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p603_s109_a5_l5",
+          "surahNumber": 109,
+          "surahNameLatin": "Al-Kafirun",
+          "ayahNumber": 5,
+          "lineNumber": 5,
+          "arabicSnippet": "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.2978,
+            "right": 0.9222,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.3122,
+            "right": 0.5489,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p603_s109_a6_l5",
+          "surahNumber": 109,
+          "surahNameLatin": "Al-Kafirun",
+          "ayahNumber": 6,
+          "lineNumber": 5,
+          "arabicSnippet": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2978,
+            "right": 0.4956,
+            "bottom": 0.3516
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.3122,
+            "right": 0.1222,
+            "bottom": 0.3372
+          }
+        },
+        {
+          "id": "p603_s110_a1_l8",
+          "surahNumber": 110,
+          "surahNameLatin": "An-Nashr",
+          "ayahNumber": 1,
+          "lineNumber": 8,
+          "arabicSnippet": "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p603_s110_a2_l9",
+          "surahNumber": 110,
+          "surahNameLatin": "An-Nashr",
+          "ayahNumber": 2,
+          "lineNumber": 9,
+          "arabicSnippet": "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p603_s110_a3_l10",
+          "surahNumber": 110,
+          "surahNameLatin": "An-Nashr",
+          "ayahNumber": 3,
+          "lineNumber": 10,
+          "arabicSnippet": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5876,
+            "right": 0.9222,
+            "bottom": 0.6414
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.602,
+            "right": 0.1222,
+            "bottom": 0.627
+          }
+        },
+        {
+          "id": "p603_s111_a1_l13",
+          "surahNumber": 111,
+          "surahNameLatin": "Al-Masad",
+          "ayahNumber": 1,
+          "lineNumber": 13,
+          "arabicSnippet": "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.7759,
+            "right": 0.5489,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p603_s111_a2_l13",
+          "surahNumber": 111,
+          "surahNameLatin": "Al-Masad",
+          "ayahNumber": 2,
+          "lineNumber": 13,
+          "arabicSnippet": "مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.4956,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p603_s111_a3_l14",
+          "surahNumber": 111,
+          "surahNameLatin": "Al-Masad",
+          "ayahNumber": 3,
+          "lineNumber": 14,
+          "arabicSnippet": "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.8339,
+            "right": 0.5489,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p603_s111_a4_l14",
+          "surahNumber": 111,
+          "surahNameLatin": "Al-Masad",
+          "ayahNumber": 4,
+          "lineNumber": 14,
+          "arabicSnippet": "وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.4956,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p603_s111_a5_l15",
+          "surahNumber": 111,
+          "surahNameLatin": "Al-Masad",
+          "ayahNumber": 5,
+          "lineNumber": 15,
+          "arabicSnippet": "فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 604,
+      "juzNumber": 30,
+      "surahNameLatin": "Al-Ikhlas • Al-Falaq • An-Nas",
+      "surahNameArabic": "الإِخْلَاصُ • الفَلَقُ • النَّاسُ",
+      "imageAsset": "assets/mushaf/pages/page_604.png",
+      "hotspots": [
+        {
+          "id": "p604_s112_a1_l3",
+          "surahNumber": 112,
+          "surahNameLatin": "Al-Ikhlas",
+          "ayahNumber": 1,
+          "lineNumber": 3,
+          "arabicSnippet": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.1819,
+            "right": 0.9222,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.1963,
+            "right": 0.5489,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p604_s112_a2_l3",
+          "surahNumber": 112,
+          "surahNameLatin": "Al-Ikhlas",
+          "ayahNumber": 2,
+          "lineNumber": 3,
+          "arabicSnippet": "اللَّهُ الصَّمَدُ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.1819,
+            "right": 0.4956,
+            "bottom": 0.2357
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.1963,
+            "right": 0.1222,
+            "bottom": 0.2213
+          }
+        },
+        {
+          "id": "p604_s112_a3_l4",
+          "surahNumber": 112,
+          "surahNameLatin": "Al-Ikhlas",
+          "ayahNumber": 3,
+          "lineNumber": 4,
+          "arabicSnippet": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.2399,
+            "right": 0.9222,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.2543,
+            "right": 0.5489,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p604_s112_a4_l4",
+          "surahNumber": 112,
+          "surahNameLatin": "Al-Ikhlas",
+          "ayahNumber": 4,
+          "lineNumber": 4,
+          "arabicSnippet": "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.2399,
+            "right": 0.4956,
+            "bottom": 0.2937
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.2543,
+            "right": 0.1222,
+            "bottom": 0.2793
+          }
+        },
+        {
+          "id": "p604_s113_a1_l7",
+          "surahNumber": 113,
+          "surahNameLatin": "Al-Falaq",
+          "ayahNumber": 1,
+          "lineNumber": 7,
+          "arabicSnippet": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.4137,
+            "right": 0.9222,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.4281,
+            "right": 0.5489,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p604_s113_a2_l7",
+          "surahNumber": 113,
+          "surahNameLatin": "Al-Falaq",
+          "ayahNumber": 2,
+          "lineNumber": 7,
+          "arabicSnippet": "مِنْ شَرِّ مَا خَلَقَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4137,
+            "right": 0.4956,
+            "bottom": 0.4675
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4281,
+            "right": 0.1222,
+            "bottom": 0.4531
+          }
+        },
+        {
+          "id": "p604_s113_a3_l8",
+          "surahNumber": 113,
+          "surahNameLatin": "Al-Falaq",
+          "ayahNumber": 3,
+          "lineNumber": 8,
+          "arabicSnippet": "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.4717,
+            "right": 0.9222,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.4861,
+            "right": 0.5489,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p604_s113_a4_l8",
+          "surahNumber": 113,
+          "surahNameLatin": "Al-Falaq",
+          "ayahNumber": 4,
+          "lineNumber": 8,
+          "arabicSnippet": "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.4717,
+            "right": 0.4956,
+            "bottom": 0.5255
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.4861,
+            "right": 0.1222,
+            "bottom": 0.5111
+          }
+        },
+        {
+          "id": "p604_s113_a5_l9",
+          "surahNumber": 113,
+          "surahNameLatin": "Al-Falaq",
+          "ayahNumber": 5,
+          "lineNumber": 9,
+          "arabicSnippet": "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.5297,
+            "right": 0.9222,
+            "bottom": 0.5835
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.5441,
+            "right": 0.1222,
+            "bottom": 0.5691
+          }
+        },
+        {
+          "id": "p604_s114_a1_l12",
+          "surahNumber": 114,
+          "surahNameLatin": "An-Nas",
+          "ayahNumber": 1,
+          "lineNumber": 12,
+          "arabicSnippet": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.7036,
+            "right": 0.9222,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.718,
+            "right": 0.5489,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p604_s114_a2_l12",
+          "surahNumber": 114,
+          "surahNameLatin": "An-Nas",
+          "ayahNumber": 2,
+          "lineNumber": 12,
+          "arabicSnippet": "مَلِكِ النَّاسِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7036,
+            "right": 0.4956,
+            "bottom": 0.7574
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.718,
+            "right": 0.1222,
+            "bottom": 0.743
+          }
+        },
+        {
+          "id": "p604_s114_a3_l13",
+          "surahNumber": 114,
+          "surahNameLatin": "An-Nas",
+          "ayahNumber": 3,
+          "lineNumber": 13,
+          "arabicSnippet": "إِلَٰهِ النَّاسِ",
+          "box": {
+            "left": 0.5044,
+            "top": 0.7615,
+            "right": 0.9222,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.5089,
+            "top": 0.7759,
+            "right": 0.5489,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p604_s114_a4_l13",
+          "surahNumber": 114,
+          "surahNameLatin": "An-Nas",
+          "ayahNumber": 4,
+          "lineNumber": 13,
+          "arabicSnippet": "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.7615,
+            "right": 0.4956,
+            "bottom": 0.8153
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.7759,
+            "right": 0.1222,
+            "bottom": 0.8009
+          }
+        },
+        {
+          "id": "p604_s114_a5_l14",
+          "surahNumber": 114,
+          "surahNameLatin": "An-Nas",
+          "ayahNumber": 5,
+          "lineNumber": 14,
+          "arabicSnippet": "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8195,
+            "right": 0.9222,
+            "bottom": 0.8733
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8339,
+            "right": 0.1222,
+            "bottom": 0.8589
+          }
+        },
+        {
+          "id": "p604_s114_a6_l15",
+          "surahNumber": 114,
+          "surahNameLatin": "An-Nas",
+          "ayahNumber": 6,
+          "lineNumber": 15,
+          "arabicSnippet": "مِنَ الْجِنَّةِ وَالنَّاسِ",
+          "box": {
+            "left": 0.0778,
+            "top": 0.8775,
+            "right": 0.9222,
+            "bottom": 0.9313
+          },
+          "badgeBox": {
+            "left": 0.0822,
+            "top": 0.8919,
+            "right": 0.1222,
+            "bottom": 0.9169
+          }
+        }
+      ]
+    }
+  ]
+}

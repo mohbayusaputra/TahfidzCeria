@@ -1,0 +1,60 @@
+name: tahfidz_ceria
+description: "HafidzCeria - Aplikasi pendamping tahfidz Al-Qur'an ramah anak SD (Offline-First)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.3.2
+  go_router: ^17.0.0
+  just_audio: ^0.10.6
+  record: ^6.2.1
+  path_provider: ^2.1.5
+  shared_preferences: ^2.5.3
+  flutter_local_notifications: ^20.1.0
+  timezone: ^0.10.1
+  geolocator: ^14.0.2
+  flutter_compass: ^0.8.1
+  speech_to_text: ^7.4.0
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/mushaf/
+    - assets/mushaf/pages/
+    - assets/mushaf/pages_tajwid/
+    - assets/mushaf/pages_tajwid_dark/
+    - assets/audio/sfx/
+    - assets/audio/murottal/
+    - assets/audio/murottal/child_qari/
+    - assets/audio/murottal/adult_qari/
+    - assets/audio/duas/
+
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka-Variable.ttf
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Variable.ttf
+        - asset: assets/fonts/Nunito-Italic.ttf
+          style: italic
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Amiri-Bold.ttf
+          weight: 700
