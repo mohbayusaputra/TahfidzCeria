@@ -153,6 +153,7 @@ class _SambungAyatScreenState extends ConsumerState<SambungAyatScreen> {
         gameId: 'sambung_ayat',
         correctCount: _correctCount,
         totalQuestions: _questions.length,
+        isDailyChallenge: widget.isDailyChallenge,
       );
       bool gotBonus = false;
       if (widget.isDailyChallenge) {

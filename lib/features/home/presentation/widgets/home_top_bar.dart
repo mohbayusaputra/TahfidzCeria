@@ -50,27 +50,18 @@ class HomeTopBar extends ConsumerWidget {
                     ],
                   ),
                   child: ClipOval(
-                    child: presetIdx == 0
-                        ? Image.asset(
-                            'assets/images/mascot_sahabat_tahfidz.png',
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => ColoredBox(
-                              color: preset.backgroundColor,
-                              child: Icon(
-                                preset.icon,
-                                color: preset.iconColor,
-                                size: 28,
-                              ),
-                            ),
-                          )
-                        : ColoredBox(
-                            color: preset.backgroundColor,
-                            child: Icon(
-                              preset.icon,
-                              color: preset.iconColor,
-                              size: 28,
-                            ),
-                          ),
+                    child: Image.asset(
+                      preset.imageAsset,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => ColoredBox(
+                        color: preset.backgroundColor,
+                        child: Icon(
+                          preset.icon,
+                          color: preset.iconColor,
+                          size: 28,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -220,18 +211,16 @@ class HomeTopBar extends ConsumerWidget {
                                       width: 3,
                                     ),
                                   ),
-                                  child: i == 0
-                                      ? ClipOval(
-                                          child: Image.asset(
-                                            'assets/images/mascot_sahabat_tahfidz.png',
-                                            fit: BoxFit.cover,
-                                            errorBuilder: (_, __, ___) => Icon(
-                                              item.icon,
-                                              color: item.iconColor,
-                                            ),
-                                          ),
-                                        )
-                                      : Icon(item.icon, color: item.iconColor),
+                                  child: ClipOval(
+                                    child: Image.asset(
+                                      item.imageAsset,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (_, __, ___) => Icon(
+                                        item.icon,
+                                        color: item.iconColor,
+                                      ),
+                                    ),
+                                  ),
                                 ),
                                 if (!isUnlocked)
                                   const Positioned(

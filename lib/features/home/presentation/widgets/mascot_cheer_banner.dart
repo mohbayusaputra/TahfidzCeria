@@ -4,9 +4,10 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/utils/streak_date_helper.dart';
 
-/// Kartu Maskot Penyemangat di Beranda ("Sahabat Tahfidz" — Fase 5B).
-/// Menampilkan ilustrasi 3D Anak Muslim Berpeci ceria yang memeluk Mushaf,
-/// balon sapaan hangat, dan tombol CTA utama untuk mulai menghafal.
+/// Kartu Maskot Penyemangat & Akses Cepat Lanjut Mengaji di Beranda (Fase 6A):
+/// - Tombol utama `'Mulai Hafalan Yuk!'` langsung mengarah ke fitur aktif **Mushaf** (`/mushaf`).
+/// - Tombol pendamping mengarah ke **Mode Ustadz & Open Mic** (`/ustadz-ngaji`).
+/// - Bebas dari tombol klik manual penambah bintang.
 class MascotCheerBanner extends StatelessWidget {
   const MascotCheerBanner({
     super.key,
@@ -14,16 +15,16 @@ class MascotCheerBanner extends StatelessWidget {
     required this.lastSurahName,
     required this.lastMushafPage,
     required this.completedToday,
-    required this.onStartSimai,
-    required this.onQuickCheerTap,
+    required this.onStartMushaf,
+    required this.onOpenUstadzNgaji,
   });
 
   final String childNickname;
   final String lastSurahName;
   final int lastMushafPage;
   final bool completedToday;
-  final VoidCallback onStartSimai;
-  final VoidCallback onQuickCheerTap;
+  final VoidCallback onStartMushaf;
+  final VoidCallback onOpenUstadzNgaji;
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +32,8 @@ class MascotCheerBanner extends StatelessWidget {
     final timeGreeting = StreakDateHelper.greetingForHour(DateTime.now().hour);
 
     final speechMessage = completedToday
-        ? 'MasyaAllah $childNickname! Kamu sudah murajaah hari ini. Mau lanjut Surah $lastSurahName (Hal. $lastMushafPage)?'
-        : '$timeGreeting, $childNickname! Yuk dengarkan Surah $lastSurahName (Hal. $lastMushafPage) 5 menit saja bersama Sahabat Tahfidz!';
+        ? 'MasyaAllah $childNickname! Kamu sudah murajaah hari ini. Yuk lanjutkan Surah $lastSurahName (Hal. $lastMushafPage)!'
+        : '$timeGreeting, $childNickname! Yuk lanjutkan bacaan Surah $lastSurahName (Hal. $lastMushafPage) bersama Sahabat Tahfidz!';
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -57,12 +58,11 @@ class MascotCheerBanner extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Ilustrasi 3D Anak Muslim Berpeci Ceria ('Sahabat Tahfidz')
               Semantics(
                 label: 'Maskot Sahabat Tahfidz',
                 child: Container(
-                  width: 96,
-                  height: 96,
+                  width: 94,
+                  height: 94,
                   padding: const EdgeInsets.all(3.5),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
@@ -170,7 +170,7 @@ class MascotCheerBanner extends StatelessWidget {
             runSpacing: 10,
             children: [
               ElevatedButton.icon(
-                onPressed: onStartSimai,
+                onPressed: onStartMushaf,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.accent,
                   foregroundColor: Colors.white,
@@ -179,11 +179,11 @@ class MascotCheerBanner extends StatelessWidget {
                     vertical: 12,
                   ),
                 ),
-                icon: const Icon(Icons.play_circle_fill_rounded, size: 21),
+                icon: const Icon(Icons.menu_book_rounded, size: 21),
                 label: const Text(AppStrings.mascotPrimaryCta),
               ),
               OutlinedButton.icon(
-                onPressed: onQuickCheerTap,
+                onPressed: onOpenUstadzNgaji,
                 style: OutlinedButton.styleFrom(
                   backgroundColor: Colors.white.withValues(alpha: 0.16),
                   foregroundColor: Colors.white,
@@ -207,17 +207,8 @@ class MascotCheerBanner extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                icon: Icon(
-                  completedToday
-                      ? Icons.celebration_rounded
-                      : Icons.bolt_rounded,
-                  size: 19,
-                ),
-                label: Text(
-                  completedToday
-                      ? 'Tambah Bintang (+10)'
-                      : 'Klaim Semangat (+10 ⭐)',
-                ),
+                icon: const Icon(Icons.record_voice_over_rounded, size: 19),
+                label: const Text('Ustadz & Mic'),
               ),
             ],
           ),

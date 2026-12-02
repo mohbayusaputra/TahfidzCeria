@@ -33,6 +33,9 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/images/avatars/
+    - assets/images/cards/
+    - assets/images/doa_categories/
     - assets/mushaf/
     - assets/mushaf/pages/
     - assets/mushaf/pages_tajwid/

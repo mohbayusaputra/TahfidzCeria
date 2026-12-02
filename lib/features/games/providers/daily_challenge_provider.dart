@@ -210,6 +210,7 @@ class DailyChallengeNotifier extends Notifier<DailyChallengeState> {
     ref.read(gamificationProvider.notifier).completeDailySession(
       earnedStars: bonusStars,
       earnedCoins: bonusCoins,
+      fromDailyChallenge: true,
     );
     return true;
   }

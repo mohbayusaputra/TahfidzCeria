@@ -394,13 +394,7 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
         memorizedDateIso: StreakDateHelper.toIsoDate(DateTime.now()),
       ),
     );
-    ref
-        .read(gamificationProvider.notifier)
-        .completeDailySession(
-          earnedStars: 5,
-          earnedCoins: 2,
-          fromMemorizedAyah: true,
-        );
+    ref.read(gamificationProvider.notifier).rewardFirstTimeMemorizedAyah(key);
     return true;
   }
 

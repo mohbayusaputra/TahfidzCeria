@@ -134,9 +134,9 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Buka Mushaf (Halaman 604)
-        await tester.ensureVisible(find.text('Baca Mushaf'));
-        await tester.tap(find.text('Baca Mushaf'));
+        // Buka Mushaf (Halaman 604) lewat tombol utama Beranda
+        await tester.ensureVisible(find.text('Mulai Hafalan Yuk!'));
+        await tester.tap(find.text('Mulai Hafalan Yuk!'));
         await tester.pump();
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 80)),

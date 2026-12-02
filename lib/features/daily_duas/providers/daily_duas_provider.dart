@@ -11,6 +11,7 @@ import '../domain/dua_item.dart';
 class DailyDuasState {
   const DailyDuasState({
     required this.selectedCategory,
+    required this.isBrowsingCategories,
     required this.memorizationFilter,
     required this.searchQuery,
     required this.memorizedDuaIds,
@@ -20,6 +21,9 @@ class DailyDuasState {
   });
 
   final DuaCategory selectedCategory;
+
+  /// Saat `true` (dan kolom pencarian kosong), menampilkan Grid Kartu Kategori 3D terlebih dahulu.
+  final bool isBrowsingCategories;
   final DuaMemorizationFilter memorizationFilter;
   final String searchQuery;
   final Set<String> memorizedDuaIds;
@@ -30,6 +34,7 @@ class DailyDuasState {
   factory DailyDuasState.initial() {
     return const DailyDuasState(
       selectedCategory: DuaCategory.all,
+      isBrowsingCategories: true,
       memorizationFilter: DuaMemorizationFilter.all,
       searchQuery: '',
       memorizedDuaIds: <String>{},
@@ -40,6 +45,7 @@ class DailyDuasState {
 
   DailyDuasState copyWith({
     DuaCategory? selectedCategory,
+    bool? isBrowsingCategories,
     DuaMemorizationFilter? memorizationFilter,
     String? searchQuery,
     Set<String>? memorizedDuaIds,
@@ -50,6 +56,7 @@ class DailyDuasState {
   }) {
     return DailyDuasState(
       selectedCategory: selectedCategory ?? this.selectedCategory,
+      isBrowsingCategories: isBrowsingCategories ?? this.isBrowsingCategories,
       memorizationFilter: memorizationFilter ?? this.memorizationFilter,
       searchQuery: searchQuery ?? this.searchQuery,
       memorizedDuaIds: memorizedDuaIds ?? this.memorizedDuaIds,
@@ -115,8 +122,28 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
     }
   }
 
+  /// Membuka daftar judul doa di dalam kategori 3D yang dipilih anak.
+  void openCategory(DuaCategory category) {
+    state = state.copyWith(
+      selectedCategory: category,
+      isBrowsingCategories: false,
+    );
+  }
+
+  /// Kembali ke tampilan Grid Kartu Kategori 3D.
+  void backToCategoryExplorer() {
+    state = state.copyWith(
+      isBrowsingCategories: true,
+      selectedCategory: DuaCategory.all,
+      searchQuery: '',
+    );
+  }
+
   void setCategory(DuaCategory category) {
-    state = state.copyWith(selectedCategory: category);
+    state = state.copyWith(
+      selectedCategory: category,
+      isBrowsingCategories: false,
+    );
   }
 
   void setMemorizationFilter(DuaMemorizationFilter filter) {
@@ -181,9 +208,7 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
     } else {
       updated.add(duaId);
       newlyAdded = true;
-      ref
-          .read(gamificationProvider.notifier)
-          .completeDailySession(earnedStars: 5, earnedCoins: 2);
+      ref.read(gamificationProvider.notifier).rewardFirstTimeMemorizedDua(duaId);
     }
     state = state.copyWith(memorizedDuaIds: updated);
     try {

@@ -116,7 +116,8 @@ void main() {
         expect(find.text('Muhammad Al-Fatih!'), findsOneWidget);
         expect(find.text('Sahabat Tahfidz'), findsOneWidget);
         expect(find.text('Bintang'), findsOneWidget);
-        expect(find.text('Baca Mushaf'), findsOneWidget);
+        expect(find.text('Mulai Hafalan Yuk!'), findsOneWidget);
+        expect(find.text('Target Hafalan Hari Ini'), findsOneWidget);
         expect(find.byType(CeriaBottomNavBar), findsOneWidget);
       },
     );
@@ -151,7 +152,7 @@ void main() {
         // Cari doa hujan & klik tombol ceklis cepat di kartu daftar
         await tester.enterText(find.byType(TextField), 'hujan');
         await tester.pumpAndSettle();
-        expect(find.text('Doa Ketika Turun Hujan'), findsOneWidget);
+        expect(find.textContaining('Doa Ketika Turun Hujan'), findsOneWidget);
 
         await tester.tap(
           find.bySemanticsLabel('Ceklis hafal Doa Ketika Turun Hujan'),

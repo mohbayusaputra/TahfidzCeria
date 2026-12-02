@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,7 +15,11 @@ import 'package:tahfidz_ceria/main.dart';
 
 void main() {
   setUp(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
     SharedPreferences.setMockInitialValues({});
+    const compassChannel = MethodChannel('hemanthraj/flutter_compass');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(compassChannel, (call) async => null);
   });
 
   group('Fase 3 — Gamifikasi Offline, 3 Mini-Games Juz 30 & Pengingat Ceria', () {
@@ -100,12 +105,12 @@ void main() {
         expect(find.textContaining('Woi'), findsNothing);
         expect(find.text('Pengingat Murajaah Ceria'), findsOneWidget);
 
-        // Masuk ke halaman Koleksi Avatar & Lencana
-        await tester.ensureVisible(find.text('Koleksi Hadiah'));
-        await tester.tap(find.text('Koleksi Hadiah'));
+        // Masuk ke tab Kiblat/Profil lewat Bottom Navbar -> sub-tab Profil & Hadiah
+        await tester.tap(find.bySemanticsLabel('Tab Kiblat dan Profil Anak'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Profil & Hadiah'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Koleksi Avatar & Lencana'), findsOneWidget);
         expect(find.text('Pelindung Streak (1/3)'), findsOneWidget);
 
         // Beli +1 Pelindung Streak (30 Bintang: 125 -> 95)
@@ -120,8 +125,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('65 Bintang'), findsOneWidget);
 
-        // Kembali ke Beranda lalu buka Pengingat Murajaah Ceria
-        await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+        // Kembali ke Beranda lewat Bottom Navbar (tunggu SnackBar selesai agar tidak menghalangi tap)
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+        await tester.tap(find.bySemanticsLabel('Tab Beranda'));
         await tester.pumpAndSettle();
 
         await tester.ensureVisible(find.text('Pengingat Murajaah Ceria'));

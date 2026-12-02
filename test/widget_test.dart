@@ -44,6 +44,9 @@ void main() {
         await tester.pumpWidget(
           const ProviderScope(child: HafidzCeriaApp()),
         );
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 220)),
+        );
         await tester.pumpAndSettle();
 
         expect(find.byType(SafeArea), findsWidgets);
@@ -96,21 +99,19 @@ void main() {
         await tester.pumpWidget(
           const ProviderScope(child: HafidzCeriaApp()),
         );
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 220)),
+        );
         await tester.pumpAndSettle();
 
         expect(find.text('3 Hari Streak!'), findsOneWidget);
         expect(find.text('125'), findsOneWidget);
         expect(find.text('Sahabat Tahfidz'), findsOneWidget);
 
-        await tester.tap(find.text('Klaim Semangat (+10 ⭐)'));
-        await tester.pumpAndSettle();
-
-        expect(find.text('4 Hari Streak!'), findsOneWidget);
-        expect(find.text('135'), findsOneWidget);
-
-        // Navigasi ke layar Mushaf 15 Baris (Fase 2)
-        await tester.ensureVisible(find.text('Baca Mushaf'));
-        await tester.tap(find.text('Baca Mushaf'));
+        // Fase 6A: Tidak ada tombol klaim bintang manual; tombol utama langsung ke Mushaf!
+        expect(find.textContaining('Klaim Semangat'), findsNothing);
+        await tester.ensureVisible(find.text('Mulai Hafalan Yuk!'));
+        await tester.tap(find.text('Mulai Hafalan Yuk!'));
         await tester.pump();
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 80)),
@@ -120,11 +121,16 @@ void main() {
         expect(find.byType(MushafScreen), findsOneWidget);
         expect(find.textContaining('Hal. 604'), findsOneWidget);
 
+        // Tandai hafal 1 ayat di Mushaf -> otomatis menambah +5 Bintang & +1 Hari Streak
+        await tester.tap(find.text('Tandai Hafal'));
+        await tester.pumpAndSettle();
+
         // Kembali ke Beranda
         await tester.tap(find.byIcon(Icons.arrow_back_rounded));
         await tester.pumpAndSettle();
 
         expect(find.text('4 Hari Streak!'), findsOneWidget);
+        expect(find.text('130'), findsOneWidget);
       },
     );
   });

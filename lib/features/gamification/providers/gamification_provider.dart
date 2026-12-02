@@ -4,11 +4,12 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/utils/streak_date_helper.dart';
+import '../../parent_mode/data/quiz_history_service.dart';
 import '../domain/gamification_state.dart';
 import '../domain/reward_catalog.dart';
 
-/// Provider Riverpod untuk mengelola Daily Streak, Bintang, Koin, Streak Freeze,
-/// Koleksi Avatar, dan Lencana secara offline di penyimpanan lokal.
+/// Provider Riverpod untuk mengelola Daily Streak, Bintang Otomatis, Koin,
+/// Target Harian, Streak Freeze, Avatar, dan Lencana secara offline.
 final gamificationProvider =
     NotifierProvider<GamificationNotifier, GamificationState>(
       GamificationNotifier.new,
@@ -16,6 +17,8 @@ final gamificationProvider =
 
 class GamificationNotifier extends Notifier<GamificationState> {
   static const String storageKey = 'hafidz_ceria_gamification_v3';
+  static const int dailyTargetBonusStars = 15;
+  static const int dailyTargetBonusCoins = 5;
 
   @override
   GamificationState build() {
@@ -32,6 +35,7 @@ class GamificationNotifier extends Notifier<GamificationState> {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
       final loaded = GamificationState.fromJson(decoded);
       final evaluated = evaluateDailyRollover(loaded, DateTime.now());
+      if (!ref.mounted) return;
       state = _withEvaluatedBadges(evaluated);
       if (evaluated != loaded) {
         await _saveToDisk(state);
@@ -46,40 +50,77 @@ class GamificationNotifier extends Notifier<GamificationState> {
     } catch (_) {}
   }
 
-  /// Mengevaluasi pergantian hari untuk menentukan kelanjutan Daily Streak
-  /// atau penggunaan otomatis Pelindung Streak (Streak Freeze).
+  /// Mengevaluasi pergantian hari untuk menentukan kelanjutan Daily Streak,
+  /// penggunaan otomatis Pelindung Streak, serta me-reset penghitung Target Harian.
   static GamificationState evaluateDailyRollover(
     GamificationState input,
     DateTime now,
   ) {
+    final todayIso = StreakDateHelper.toIsoDate(now);
+    final isNewActivityDay =
+        input.todayActivityDateIso != null &&
+        input.todayActivityDateIso != todayIso;
+
+    GamificationState rolled = isNewActivityDay
+        ? input.copyWith(
+            todayActivityDateIso: todayIso,
+            todayCompletedActivities: 0,
+            dailyTargetBonusClaimedToday: false,
+            todayDidMushafOrNgaji: false,
+            todayDidDua: false,
+            todayDidGame: false,
+          )
+        : input;
+
     final lastDate = StreakDateHelper.tryParseIsoDate(
-      input.lastCompletedDateIso,
+      rolled.lastCompletedDateIso,
     );
     if (lastDate == null) {
-      return input;
+      return rolled;
     }
 
     final diff = StreakDateHelper.calendarDayDiff(lastDate, now);
     if (diff <= 0) {
-      return input.copyWith(completedToday: true);
+      return rolled.copyWith(completedToday: true);
     } else if (diff == 1) {
       // Kemarin sudah murajaah -> hari ini siap melanjutkan streak!
-      return input.copyWith(completedToday: false, usedFreezeToday: false);
-    } else if (diff == 2 && input.streakFreezeCount > 0) {
+      return rolled.copyWith(
+        completedToday: false,
+        usedFreezeToday: false,
+        todayActivityDateIso: todayIso,
+        todayCompletedActivities: 0,
+        dailyTargetBonusClaimedToday: false,
+        todayDidMushafOrNgaji: false,
+        todayDidDua: false,
+        todayDidGame: false,
+      );
+    } else if (diff == 2 && rolled.streakFreezeCount > 0) {
       // Terlewat 1 hari penuh -> 1 Streak Freeze otomatis menyelamatkan streak!
       final yesterday = now.subtract(const Duration(days: 1));
-      return input.copyWith(
-        streakFreezeCount: input.streakFreezeCount - 1,
+      return rolled.copyWith(
+        streakFreezeCount: rolled.streakFreezeCount - 1,
         completedToday: false,
         usedFreezeToday: true,
         lastCompletedDateIso: StreakDateHelper.toIsoDate(yesterday),
+        todayActivityDateIso: todayIso,
+        todayCompletedActivities: 0,
+        dailyTargetBonusClaimedToday: false,
+        todayDidMushafOrNgaji: false,
+        todayDidDua: false,
+        todayDidGame: false,
       );
     } else {
       // Terlewat banyak hari tanpa pelindung -> mulai semangat baru dari 0
-      return input.copyWith(
+      return rolled.copyWith(
         streakDays: 0,
         completedToday: false,
         usedFreezeToday: false,
+        todayActivityDateIso: todayIso,
+        todayCompletedActivities: 0,
+        dailyTargetBonusClaimedToday: false,
+        todayDidMushafOrNgaji: false,
+        todayDidDua: false,
+        todayDidGame: false,
       );
     }
   }
@@ -111,28 +152,133 @@ class GamificationNotifier extends Notifier<GamificationState> {
     return candidate.copyWith(earnedBadgeIds: badges);
   }
 
-  /// Menandai sesi murajaah harian selesai (+1 hari jika belum selesai hari ini,
-  /// serta hadiah Bintang & Koin).
+  GamificationState _applyDailyActivityAndTargetBonus(
+    GamificationState base, {
+    required String todayIso,
+    required int addedStars,
+    required int addedCoins,
+    bool didMushafOrNgaji = false,
+    bool didDua = false,
+    bool didGame = false,
+    bool incrementActivityCount = true,
+  }) {
+    final sameDay = base.todayActivityDateIso == todayIso;
+    final prevCount = sameDay ? base.todayCompletedActivities : 0;
+    final alreadyBonus = sameDay && base.dailyTargetBonusClaimedToday;
+    final nextCount = incrementActivityCount ? prevCount + 1 : prevCount;
+
+    final hitTargetNow =
+        !alreadyBonus && nextCount >= base.dailyTargetActivities;
+    final totalAddedStars =
+        addedStars + (hitTargetNow ? dailyTargetBonusStars : 0);
+    final totalAddedCoins =
+        addedCoins + (hitTargetNow ? dailyTargetBonusCoins : 0);
+
+    final nextStreak = base.completedToday ? base.streakDays : base.streakDays + 1;
+
+    return base.copyWith(
+      streakDays: nextStreak,
+      stars: base.stars + totalAddedStars,
+      coins: base.coins + totalAddedCoins,
+      completedToday: true,
+      totalSessionsCompleted: base.totalSessionsCompleted + 1,
+      lastCompletedDateIso: todayIso,
+      todayActivityDateIso: todayIso,
+      todayCompletedActivities: nextCount,
+      dailyTargetBonusClaimedToday: alreadyBonus || hitTargetNow,
+      todayDidMushafOrNgaji:
+          (sameDay ? base.todayDidMushafOrNgaji : false) || didMushafOrNgaji,
+      todayDidDua: (sameDay ? base.todayDidDua : false) || didDua,
+      todayDidGame: (sameDay ? base.todayDidGame : false) || didGame,
+    );
+  }
+
+  /// Mencatat perolehan Bintang otomatis ketika anak pertama kali menghafal ayat baru.
+  /// Mengembalikan `true` bila bintang baru diberikan (anti toggle-farming).
+  bool rewardFirstTimeMemorizedAyah(
+    String ayahKey, {
+    int earnedStars = 5,
+    int earnedCoins = 2,
+    DateTime? nowOverride,
+  }) {
+    final now = nowOverride ?? DateTime.now();
+    final current = evaluateDailyRollover(state, now);
+    if (current.rewardedAyahKeys.contains(ayahKey)) {
+      return false;
+    }
+
+    final todayIso = StreakDateHelper.toIsoDate(now);
+    final withReward = _applyDailyActivityAndTargetBonus(
+      current.copyWith(
+        rewardedAyahKeys: {...current.rewardedAyahKeys, ayahKey},
+      ),
+      todayIso: todayIso,
+      addedStars: earnedStars,
+      addedCoins: earnedCoins,
+      didMushafOrNgaji: true,
+    );
+    final updated = _withEvaluatedBadges(withReward, markedMemorizedAyah: true);
+    state = updated;
+    unawaited(_saveToDisk(updated));
+    return true;
+  }
+
+  /// Mencatat perolehan Bintang otomatis ketika anak pertama kali menghafal doa baru.
+  /// Mengembalikan `true` bila bintang baru diberikan (anti toggle-farming).
+  bool rewardFirstTimeMemorizedDua(
+    String duaId, {
+    int earnedStars = 5,
+    int earnedCoins = 2,
+    DateTime? nowOverride,
+  }) {
+    final now = nowOverride ?? DateTime.now();
+    final current = evaluateDailyRollover(state, now);
+    if (current.rewardedDuaIds.contains(duaId)) {
+      return false;
+    }
+
+    final todayIso = StreakDateHelper.toIsoDate(now);
+    final withReward = _applyDailyActivityAndTargetBonus(
+      current.copyWith(
+        rewardedDuaIds: {...current.rewardedDuaIds, duaId},
+      ),
+      todayIso: todayIso,
+      addedStars: earnedStars,
+      addedCoins: earnedCoins,
+      didDua: true,
+    );
+    final updated = _withEvaluatedBadges(withReward);
+    state = updated;
+    unawaited(_saveToDisk(updated));
+    return true;
+  }
+
+  /// Menandai sesi evaluasi bacaan (Mode Ngaji) atau bonus Tantangan Harian selesai.
   void completeDailySession({
     int earnedStars = 10,
     int earnedCoins = 5,
     bool fromMemorizedAyah = false,
+    bool fromDailyChallenge = false,
     DateTime? nowOverride,
   }) {
     final now = nowOverride ?? DateTime.now();
-    final nextStreak = state.completedToday
-        ? state.streakDays
-        : state.streakDays + 1;
+    final current = evaluateDailyRollover(state, now);
+    final todayIso = StreakDateHelper.toIsoDate(now);
+
+    final withReward = _applyDailyActivityAndTargetBonus(
+      current,
+      todayIso: todayIso,
+      addedStars: earnedStars,
+      addedCoins: earnedCoins,
+      didMushafOrNgaji: !fromDailyChallenge,
+      didGame: fromDailyChallenge,
+      // Jangan menggandakan hitungan aktivitas bila dipanggil dari bonus Tantangan Harian
+      // setelah `recordMiniGameResult` pada ronde yang sama.
+      incrementActivityCount: !fromDailyChallenge,
+    );
 
     final updated = _withEvaluatedBadges(
-      state.copyWith(
-        streakDays: nextStreak,
-        stars: state.stars + earnedStars,
-        coins: state.coins + earnedCoins,
-        completedToday: true,
-        totalSessionsCompleted: state.totalSessionsCompleted + 1,
-        lastCompletedDateIso: StreakDateHelper.toIsoDate(now),
-      ),
+      withReward,
       markedMemorizedAyah: fromMemorizedAyah,
     );
 
@@ -140,12 +286,17 @@ class GamificationNotifier extends Notifier<GamificationState> {
     unawaited(_saveToDisk(updated));
   }
 
-  /// Mencatat hasil menyelesaikan salah satu dari 3 Mini-Games Juz 30.
+  /// Mencatat hasil menyelesaikan salah satu dari 3 Mini-Games Juz 30 & menyimpan riwayat kuis.
   void recordMiniGameResult({
     required String gameId,
     required int correctCount,
     required int totalQuestions,
+    bool isDailyChallenge = false,
   }) {
+    final now = DateTime.now();
+    final current = evaluateDailyRollover(state, now);
+    final todayIso = StreakDateHelper.toIsoDate(now);
+
     final starsEarned = math.max(5, correctCount * 5);
     final coinsEarned = math.max(2, correctCount * 2);
     final percent = totalQuestions > 0
@@ -153,31 +304,55 @@ class GamificationNotifier extends Notifier<GamificationState> {
         : 0;
     final isPerfect = totalQuestions > 0 && correctCount == totalQuestions;
 
-    final nextStreak = state.completedToday
-        ? state.streakDays
-        : state.streakDays + 1;
-
-    final updated = _withEvaluatedBadges(
-      state.copyWith(
-        streakDays: nextStreak,
-        stars: state.stars + starsEarned,
-        coins: state.coins + coinsEarned,
-        completedToday: true,
-        totalSessionsCompleted: state.totalSessionsCompleted + 1,
-        lastCompletedDateIso: StreakDateHelper.toIsoDate(DateTime.now()),
+    final withReward = _applyDailyActivityAndTargetBonus(
+      current.copyWith(
         bestSambungAyatScore: gameId == 'sambung_ayat'
-            ? math.max(state.bestSambungAyatScore, percent)
-            : state.bestSambungAyatScore,
+            ? math.max(current.bestSambungAyatScore, percent)
+            : current.bestSambungAyatScore,
         bestTebakSurahScore: gameId == 'tebak_surah'
-            ? math.max(state.bestTebakSurahScore, percent)
-            : state.bestTebakSurahScore,
+            ? math.max(current.bestTebakSurahScore, percent)
+            : current.bestTebakSurahScore,
         bestPuzzleAyatScore: gameId == 'puzzle_ayat'
-            ? math.max(state.bestPuzzleAyatScore, percent)
-            : state.bestPuzzleAyatScore,
+            ? math.max(current.bestPuzzleAyatScore, percent)
+            : current.bestPuzzleAyatScore,
       ),
-      gotPerfectQuiz: isPerfect,
+      todayIso: todayIso,
+      addedStars: starsEarned,
+      addedCoins: coinsEarned,
+      didGame: true,
     );
 
+    final updated = _withEvaluatedBadges(withReward, gotPerfectQuiz: isPerfect);
+    state = updated;
+    unawaited(_saveToDisk(updated));
+
+    // Simpan ke riwayat kuis untuk ditampilkan pada Mode Orang Tua
+    final gameTitle = switch (gameId) {
+      'sambung_ayat' => 'Sambung Ayat',
+      'tebak_surah' => 'Tebak Nama Surah',
+      'puzzle_ayat' => 'Susun Puzzle Ayat',
+      _ => 'Mini-Game',
+    };
+    unawaited(
+      ref.read(quizHistoryServiceProvider).appendEntry(
+        QuizHistoryEntry(
+          gameId: gameId,
+          gameTitle: gameTitle,
+          correctCount: correctCount,
+          totalQuestions: totalQuestions,
+          scorePercent: percent,
+          earnedStars: starsEarned,
+          isDailyChallenge: isDailyChallenge,
+          playedAtIso: now.toIso8601String(),
+        ),
+      ),
+    );
+  }
+
+  /// Mengatur kuota Target Harian anak dari Mode Orang Tua (`2`, `3`, atau `5` aktivitas).
+  void setDailyTargetActivities(int target) {
+    final clamped = target.clamp(1, 10);
+    final updated = state.copyWith(dailyTargetActivities: clamped);
     state = updated;
     unawaited(_saveToDisk(updated));
   }

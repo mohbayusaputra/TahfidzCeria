@@ -4,8 +4,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/widgets/bouncy_tap_wrapper.dart';
 
-/// Widget Daily Streak ("Api Semangat") di Beranda (PRD Bab 3.5).
-/// Menampilkan jumlah hari berturut-turut beserta indikator Streak Freeze.
+/// Kartu 3D Daily Streak ("Api Semangat") di Beranda (Fase 6B — Upgrade Visual 3D).
 class StreakFlameCard extends StatelessWidget {
   const StreakFlameCard({
     super.key,
@@ -29,10 +28,10 @@ class StreakFlameCard extends StatelessWidget {
           '${AppStrings.streakTitle}: $streakDays ${AppStrings.streakUnit}',
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFFFFF4E6), Color(0xFFFFE5C2)],
+            colors: [Color(0xFFFFF8EC), Color(0xFFFFEAD0)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -54,20 +53,30 @@ class StreakFlameCard extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 52,
-              height: 52,
+              width: 58,
+              height: 58,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.accent, AppColors.streakFlame],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: const Icon(
-                Icons.local_fire_department_rounded,
                 color: Colors.white,
-                size: 32,
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.accent.withValues(alpha: 0.16),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Image.asset(
+                  'assets/images/cards/icon3d_streak_flame.png',
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const Icon(
+                    Icons.local_fire_department_rounded,
+                    color: AppColors.streakFlame,
+                    size: 32,
+                  ),
+                ),
               ),
             ),
             const SizedBox(width: 12),
@@ -136,7 +145,8 @@ class StreakFlameCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textPrimary.withValues(alpha: 0.80),
+                      fontSize: 12.5,
+                      color: AppColors.textPrimary.withValues(alpha: 0.82),
                     ),
                   ),
                 ],

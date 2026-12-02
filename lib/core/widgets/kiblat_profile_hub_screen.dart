@@ -64,20 +64,28 @@ class _KiblatProfileHubScreenState
                 Row(
                   children: [
                     Container(
-                      width: 48,
-                      height: 48,
+                      width: 52,
+                      height: 52,
+                      padding: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
-                        color: preset.backgroundColor,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: preset.iconColor.withValues(alpha: 0.4),
-                          width: 2,
+                        gradient: const LinearGradient(
+                          colors: [AppColors.primary, AppColors.secondary],
                         ),
+                        shape: BoxShape.circle,
                       ),
-                      child: Icon(
-                        preset.icon,
-                        color: preset.iconColor,
-                        size: 26,
+                      child: ClipOval(
+                        child: Image.asset(
+                          preset.imageAsset,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => ColoredBox(
+                            color: preset.backgroundColor,
+                            child: Icon(
+                              preset.icon,
+                              color: preset.iconColor,
+                              size: 26,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),

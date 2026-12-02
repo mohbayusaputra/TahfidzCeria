@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// State gamifikasi lengkap anak yang disimpan secara lokal/offline (PRD Bab 3.5).
+/// State gamifikasi lengkap anak yang disimpan secara lokal/offline (PRD Bab 3.5 & Fase 6A).
 @immutable
 class GamificationState {
   const GamificationState({
@@ -17,6 +17,15 @@ class GamificationState {
     required this.bestPuzzleAyatScore,
     this.lastCompletedDateIso,
     this.usedFreezeToday = false,
+    this.dailyTargetActivities = 3,
+    this.todayCompletedActivities = 0,
+    this.todayActivityDateIso,
+    this.dailyTargetBonusClaimedToday = false,
+    this.todayDidMushafOrNgaji = false,
+    this.todayDidDua = false,
+    this.todayDidGame = false,
+    this.rewardedAyahKeys = const <String>{},
+    this.rewardedDuaIds = const <String>{},
   });
 
   final int streakDays;
@@ -33,7 +42,26 @@ class GamificationState {
   final String? lastCompletedDateIso;
   final bool usedFreezeToday;
 
+  // Pelacak Target Harian & Proteksi Anti-Farming Bintang (Fase 6A)
+  final int dailyTargetActivities;
+  final int todayCompletedActivities;
+  final String? todayActivityDateIso;
+  final bool dailyTargetBonusClaimedToday;
+  final bool todayDidMushafOrNgaji;
+  final bool todayDidDua;
+  final bool todayDidGame;
+  final Set<String> rewardedAyahKeys;
+  final Set<String> rewardedDuaIds;
+
   bool get hasStreakFreeze => streakFreezeCount > 0;
+
+  double get dailyTargetProgressRatio {
+    if (dailyTargetActivities <= 0) return 1.0;
+    return (todayCompletedActivities / dailyTargetActivities).clamp(0.0, 1.0);
+  }
+
+  bool get isDailyTargetReached =>
+      todayCompletedActivities >= dailyTargetActivities;
 
   factory GamificationState.initial() {
     return const GamificationState(
@@ -65,6 +93,15 @@ class GamificationState {
     int? bestPuzzleAyatScore,
     String? lastCompletedDateIso,
     bool? usedFreezeToday,
+    int? dailyTargetActivities,
+    int? todayCompletedActivities,
+    String? todayActivityDateIso,
+    bool? dailyTargetBonusClaimedToday,
+    bool? todayDidMushafOrNgaji,
+    bool? todayDidDua,
+    bool? todayDidGame,
+    Set<String>? rewardedAyahKeys,
+    Set<String>? rewardedDuaIds,
   }) {
     return GamificationState(
       streakDays: streakDays ?? this.streakDays,
@@ -81,6 +118,19 @@ class GamificationState {
       bestPuzzleAyatScore: bestPuzzleAyatScore ?? this.bestPuzzleAyatScore,
       lastCompletedDateIso: lastCompletedDateIso ?? this.lastCompletedDateIso,
       usedFreezeToday: usedFreezeToday ?? this.usedFreezeToday,
+      dailyTargetActivities:
+          dailyTargetActivities ?? this.dailyTargetActivities,
+      todayCompletedActivities:
+          todayCompletedActivities ?? this.todayCompletedActivities,
+      todayActivityDateIso: todayActivityDateIso ?? this.todayActivityDateIso,
+      dailyTargetBonusClaimedToday:
+          dailyTargetBonusClaimedToday ?? this.dailyTargetBonusClaimedToday,
+      todayDidMushafOrNgaji:
+          todayDidMushafOrNgaji ?? this.todayDidMushafOrNgaji,
+      todayDidDua: todayDidDua ?? this.todayDidDua,
+      todayDidGame: todayDidGame ?? this.todayDidGame,
+      rewardedAyahKeys: rewardedAyahKeys ?? this.rewardedAyahKeys,
+      rewardedDuaIds: rewardedDuaIds ?? this.rewardedDuaIds,
     );
   }
 
@@ -99,6 +149,15 @@ class GamificationState {
       'bestPuzzleAyatScore': bestPuzzleAyatScore,
       'lastCompletedDateIso': lastCompletedDateIso,
       'usedFreezeToday': usedFreezeToday,
+      'dailyTargetActivities': dailyTargetActivities,
+      'todayCompletedActivities': todayCompletedActivities,
+      'todayActivityDateIso': todayActivityDateIso,
+      'dailyTargetBonusClaimedToday': dailyTargetBonusClaimedToday,
+      'todayDidMushafOrNgaji': todayDidMushafOrNgaji,
+      'todayDidDua': todayDidDua,
+      'todayDidGame': todayDidGame,
+      'rewardedAyahKeys': rewardedAyahKeys.toList(),
+      'rewardedDuaIds': rewardedDuaIds.toList(),
     };
   }
 
@@ -127,6 +186,23 @@ class GamificationState {
       bestPuzzleAyatScore: (json['bestPuzzleAyatScore'] as int?) ?? 0,
       lastCompletedDateIso: json['lastCompletedDateIso'] as String?,
       usedFreezeToday: (json['usedFreezeToday'] as bool?) ?? false,
+      dailyTargetActivities: (json['dailyTargetActivities'] as int?) ?? 3,
+      todayCompletedActivities: (json['todayCompletedActivities'] as int?) ?? 0,
+      todayActivityDateIso: json['todayActivityDateIso'] as String?,
+      dailyTargetBonusClaimedToday:
+          (json['dailyTargetBonusClaimedToday'] as bool?) ?? false,
+      todayDidMushafOrNgaji:
+          (json['todayDidMushafOrNgaji'] as bool?) ?? false,
+      todayDidDua: (json['todayDidDua'] as bool?) ?? false,
+      todayDidGame: (json['todayDidGame'] as bool?) ?? false,
+      rewardedAyahKeys: {
+        ...((json['rewardedAyahKeys'] as List<dynamic>?)?.cast<String>() ??
+            const <String>[]),
+      },
+      rewardedDuaIds: {
+        ...((json['rewardedDuaIds'] as List<dynamic>?)?.cast<String>() ??
+            const <String>[]),
+      },
     );
   }
 }

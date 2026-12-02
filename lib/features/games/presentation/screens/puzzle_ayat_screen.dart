@@ -191,6 +191,7 @@ class _PuzzleAyatScreenState extends ConsumerState<PuzzleAyatScreen> {
         gameId: 'puzzle_ayat',
         correctCount: _correctCount,
         totalQuestions: _questions.length,
+        isDailyChallenge: widget.isDailyChallenge,
       );
       bool gotBonus = false;
       if (widget.isDailyChallenge) {

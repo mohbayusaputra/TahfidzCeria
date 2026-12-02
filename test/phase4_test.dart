@@ -121,19 +121,26 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // 1. Buka Doa Harian Anak
-        await tester.ensureVisible(find.text('Doa Harian Anak'));
-        await tester.tap(find.text('Doa Harian Anak'));
+        // 1. Buka Doa Harian Anak lewat Bottom Navigation Bar (Grid Kategori 3D muncul lebih dulu)
+        await tester.tap(find.bySemanticsLabel('Tab 100 Doa Harian'));
         await tester.pumpAndSettle();
 
         expect(find.byType(DailyDuasScreen), findsOneWidget);
+        expect(find.text('Pilih Kategori Doa'), findsOneWidget);
+
+        // Pilih kartu kategori 3D 'Belajar & Hati' untuk melihat daftar judul doanya
+        await tester.tap(find.text('Belajar & Hati'));
+        await tester.pumpAndSettle();
+
         expect(
-          find.text('Doa Kelapangan Hati Sebelum Belajar'),
+          find.textContaining('Doa Kelapangan Hati Sebelum Belajar'),
           findsOneWidget,
         );
 
-        // Fase 5A: Ketuk kartu judul doa untuk membuka halaman detail terlebih dahulu
-        await tester.tap(find.text('Doa Kelapangan Hati Sebelum Belajar'));
+        // Ketuk kartu judul doa untuk membuka halaman detail
+        await tester.tap(
+          find.textContaining('Doa Kelapangan Hati Sebelum Belajar'),
+        );
         await tester.pumpAndSettle();
         expect(find.byType(DuaDetailScreen), findsOneWidget);
 
@@ -142,29 +149,26 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Sudah Hafal ✓'), findsOneWidget);
 
-        // Kembali ke daftar doa, lalu kembali ke Beranda
+        // Kembali ke daftar doa
         await tester.tap(find.byIcon(Icons.arrow_back_rounded));
         await tester.pumpAndSettle();
         expect(find.byType(DailyDuasScreen), findsOneWidget);
 
-        await tester.tap(find.byIcon(Icons.arrow_back_rounded));
-        await tester.pumpAndSettle();
-
-        // 2. Buka Kompas Kiblat
-        await tester.ensureVisible(find.text('Kompas Kiblat'));
-        await tester.tap(find.text('Kompas Kiblat'));
+        // 2. Buka Kompas Kiblat lewat Bottom Navigation Bar
+        await tester.tap(find.bySemanticsLabel('Tab Kiblat dan Profil Anak'));
         await tester.pumpAndSettle();
 
         expect(find.byType(QiblaCompassScreen), findsOneWidget);
         expect(find.text('Kompas Arah Kiblat'), findsOneWidget);
         expect(find.textContaining('Sudut Kiblat:'), findsOneWidget);
 
-        await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+        // Kembali ke Beranda lewat Bottom Navigation Bar
+        await tester.tap(find.bySemanticsLabel('Tab Beranda'));
         await tester.pumpAndSettle();
 
-        // 3. Buka Mode Ustadz & Ngaji
-        await tester.ensureVisible(find.text('Ustadz & Ngaji'));
-        await tester.tap(find.text('Ustadz & Ngaji'));
+        // 3. Buka Mode Ustadz & Ngaji dari tombol pendamping di Beranda
+        await tester.ensureVisible(find.text('Ustadz & Mic'));
+        await tester.tap(find.text('Ustadz & Mic'));
         await tester.pump();
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 60)),

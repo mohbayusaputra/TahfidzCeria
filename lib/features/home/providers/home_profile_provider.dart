@@ -5,11 +5,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../gamification/domain/reward_catalog.dart';
 import '../domain/child_profile.dart';
 
-/// Pilihan avatar ramah anak (tersinkron penuh dengan 8 avatar RewardCatalog).
+/// Pilihan avatar 3D ramah anak (tersinkron penuh dengan 8 avatar RewardCatalog).
 class KidAvatarPreset {
   const KidAvatarPreset({
     required this.id,
     required this.label,
+    required this.imageAsset,
     required this.icon,
     required this.backgroundColor,
     required this.iconColor,
@@ -17,6 +18,7 @@ class KidAvatarPreset {
 
   final String id;
   final String label;
+  final String imageAsset;
   final IconData icon;
   final Color backgroundColor;
   final Color iconColor;
@@ -27,6 +29,7 @@ final List<KidAvatarPreset> kKidAvatarPresets = RewardCatalog.avatars
       (a) => KidAvatarPreset(
         id: a.id,
         label: a.label,
+        imageAsset: a.imageAsset,
         icon: a.icon,
         backgroundColor: a.backgroundColor,
         iconColor: a.iconColor,
@@ -54,6 +57,7 @@ class HomeProfileNotifier extends Notifier<ChildProfile> {
       final savedName = prefs.getString(_keyNickname);
       final savedAvatar = prefs.getInt(_keyAvatarIdx);
       if (savedName != null || savedAvatar != null) {
+        if (!ref.mounted) return;
         state = state.copyWith(
           nickname: savedName,
           avatarEmojiIndex: savedAvatar,

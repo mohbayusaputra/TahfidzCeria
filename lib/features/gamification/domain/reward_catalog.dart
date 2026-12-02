@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 
-/// Item katalog Avatar ramah anak yang dapat dibuka dengan Bintang (PRD Bab 3.5).
+/// Item katalog Avatar 3D ramah anak yang dapat dibuka dengan Bintang (Fase 6B).
 class AvatarCatalogItem {
   const AvatarCatalogItem({
     required this.id,
     required this.index,
     required this.label,
     required this.description,
+    required this.imageAsset,
     required this.icon,
     required this.backgroundColor,
     required this.iconColor,
@@ -18,6 +19,7 @@ class AvatarCatalogItem {
   final int index;
   final String label;
   final String description;
+  final String imageAsset;
   final IconData icon;
   final Color backgroundColor;
   final Color iconColor;
@@ -51,8 +53,9 @@ abstract final class RewardCatalog {
     AvatarCatalogItem(
       id: 'avatar_0',
       index: 0,
-      label: 'Bintang Ceria',
-      description: 'Sahabat senyum hangat setiap pagi',
+      label: 'Sahabat Tahfidz',
+      description: 'Santri ceria berpeci putih penuh semangat',
+      imageAsset: 'assets/images/avatars/avatar_0.png',
       icon: Icons.sentiment_very_satisfied_rounded,
       backgroundColor: AppColors.primarySoft,
       iconColor: AppColors.primaryDark,
@@ -61,9 +64,10 @@ abstract final class RewardCatalog {
     AvatarCatalogItem(
       id: 'avatar_1',
       index: 1,
-      label: 'Roket Semangat',
-      description: 'Melaju cepat menghafal Juz 30',
-      icon: Icons.rocket_launch_rounded,
+      label: 'Hafidzah Ceria',
+      description: 'Sahabat shalihah pembawa bintang kebaikan',
+      imageAsset: 'assets/images/avatars/avatar_1.png',
+      icon: Icons.auto_awesome_rounded,
       backgroundColor: AppColors.secondarySoft,
       iconColor: AppColors.accentDark,
       costStars: 0,
@@ -72,7 +76,8 @@ abstract final class RewardCatalog {
       id: 'avatar_2',
       index: 2,
       label: 'Sahabat Taman',
-      description: 'Ceria seperti bunga mekar di taman',
+      description: 'Ceria seperti bunga mekar di taman surga',
+      imageAsset: 'assets/images/avatars/avatar_2.png',
       icon: Icons.emoji_nature_rounded,
       backgroundColor: AppColors.accentSoft,
       iconColor: AppColors.streakFlame,
@@ -82,7 +87,8 @@ abstract final class RewardCatalog {
       id: 'avatar_3',
       index: 3,
       label: 'Juara Mahkota',
-      description: 'Mahkota kemuliaan penghafal Al-Qur\'an',
+      description: 'Mahkota cahaya penghafal Al-Qur\'an',
+      imageAsset: 'assets/images/avatars/avatar_3.png',
       icon: Icons.workspace_premium_rounded,
       backgroundColor: AppColors.purpleSoft,
       iconColor: AppColors.purplePlayful,
@@ -92,7 +98,8 @@ abstract final class RewardCatalog {
       id: 'avatar_4',
       index: 4,
       label: 'Penjelajah Bulan',
-      description: 'Bersinar terang di malam murajaah',
+      description: 'Bersinar terang di waktu murajaah',
+      imageAsset: 'assets/images/avatars/avatar_4.png',
       icon: Icons.nights_stay_rounded,
       backgroundColor: Color(0xFFE3F2FD),
       iconColor: Color(0xFF1D4ED8),
@@ -102,7 +109,8 @@ abstract final class RewardCatalog {
       id: 'avatar_5',
       index: 5,
       label: 'Pelita Ilmu',
-      description: 'Cahaya ilmu yang menerangi hati',
+      description: 'Lentera ilmu yang menerangi hati',
+      imageAsset: 'assets/images/avatars/avatar_5.png',
       icon: Icons.lightbulb_rounded,
       backgroundColor: Color(0xFFFFF8E1),
       iconColor: Color(0xFFD97706),
@@ -113,6 +121,7 @@ abstract final class RewardCatalog {
       index: 6,
       label: 'Ksatria Hati',
       description: 'Istiqamah menjaga hafalan setiap hari',
+      imageAsset: 'assets/images/avatars/avatar_6.png',
       icon: Icons.shield_moon_rounded,
       backgroundColor: AppColors.coralSoft,
       iconColor: AppColors.coralReminder,
@@ -123,7 +132,8 @@ abstract final class RewardCatalog {
       index: 7,
       label: 'Al-Hafidz Cilik',
       description: 'Kebanggaan Ayah & Bunda tercinta',
-      icon: Icons.auto_awesome_rounded,
+      imageAsset: 'assets/images/avatars/avatar_7.png',
+      icon: Icons.stars_rounded,
       backgroundColor: Color(0xFFE0F7FA),
       iconColor: Color(0xFF00838F),
       costStars: 90,

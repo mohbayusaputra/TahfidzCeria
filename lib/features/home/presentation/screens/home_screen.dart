@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/widgets/curved_safe_scaffold.dart';
 import '../../../gamification/providers/gamification_provider.dart';
+import '../../../mushaf/providers/mushaf_providers.dart';
 import '../../providers/home_profile_provider.dart';
-import '../widgets/home_menu_grid.dart';
+import '../widgets/daily_recommendation_section.dart';
+import '../widgets/daily_target_progress_card.dart';
 import '../widgets/home_top_bar.dart';
 import '../widgets/mascot_cheer_banner.dart';
 import '../widgets/star_counter_pill.dart';
 import '../widgets/streak_flame_card.dart';
 
-/// Halaman Beranda utama HafidzCeria (Fase 1 — Fondasi & UI).
-///
-/// Mematuhi aturan wajib Curved-Screen Safe Layout (`SafeArea` penuh +
-/// minimum `20.0 dp` padding horizontal) dan beradaptasi rapi di mode
-/// portrait maupun landscape.
+/// Halaman Beranda utama TahfidzCeria (Fase 6A — Dashboard Progres Murni):
+/// - Fokus menampilkan progres harian (Streak, Bintang Otomatis, Target Harian,
+///   akses cepat lanjut mengaji, & rekomendasi kontekstual) tanpa menduplikasi
+///   menu fitur utama yang sudah terpusat rapi di Bottom Navigation Bar.
+/// - Mematuhi aturan wajib Curved-Screen Safe Layout (`SafeArea` penuh +
+///   minimum `20.0 dp` padding horizontal).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -24,6 +26,11 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(homeProfileProvider);
     final gamification = ref.watch(gamificationProvider);
+    final mushaf = ref.watch(mushafSessionProvider);
+
+    final activeSurahName =
+        mushaf.selectedHotspot?.surahNameLatin ?? profile.lastSurahName;
+    final activePage = mushaf.currentPage;
 
     return CurvedSafeScaffold(
       body: LayoutBuilder(
@@ -38,7 +45,7 @@ class HomeScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const HomeTopBar(),
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 if (isWide)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,7 +55,6 @@ class HomeScreen extends ConsumerWidget {
                           streakDays: gamification.streakDays,
                           hasStreakFreeze: gamification.hasStreakFreeze,
                           completedToday: gamification.completedToday,
-                          onTap: () => context.push('/gamification'),
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -56,7 +62,6 @@ class HomeScreen extends ConsumerWidget {
                         child: StarCounterPill(
                           stars: gamification.stars,
                           coins: gamification.coins,
-                          onTap: () => context.push('/gamification'),
                         ),
                       ),
                     ],
@@ -66,52 +71,26 @@ class HomeScreen extends ConsumerWidget {
                     streakDays: gamification.streakDays,
                     hasStreakFreeze: gamification.hasStreakFreeze,
                     completedToday: gamification.completedToday,
-                    onTap: () => context.push('/gamification'),
                   ),
                   const SizedBox(height: 12),
                   StarCounterPill(
                     stars: gamification.stars,
                     coins: gamification.coins,
-                    onTap: () => context.push('/gamification'),
                   ),
                 ],
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 MascotCheerBanner(
                   childNickname: profile.nickname,
-                  lastSurahName: profile.lastSurahName,
-                  lastMushafPage: profile.lastMushafPage,
+                  lastSurahName: activeSurahName,
+                  lastMushafPage: activePage,
                   completedToday: gamification.completedToday,
-                  onStartSimai: () => context.push('/simai'),
-                  onQuickCheerTap: () {
-                    final wasDone = gamification.completedToday;
-                    ref
-                        .read(gamificationProvider.notifier)
-                        .completeDailySession(earnedStars: 10, earnedCoins: 5);
-
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(
-                        SnackBar(
-                          behavior: SnackBarBehavior.floating,
-                          backgroundColor: AppColors.textPrimary,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          content: Text(
-                            wasDone
-                                ? 'Alhamdulillah! Kamu dapat tambahan +10 Bintang & +5 Koin!'
-                                : 'Barakallah! Api Streak naik +1 hari & kamu dapat +10 Bintang!',
-                            style: const TextStyle(
-                              fontFamily: 'Nunito',
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      );
-                  },
+                  onStartMushaf: () => context.push('/mushaf'),
+                  onOpenUstadzNgaji: () => context.push('/ustadz-ngaji'),
                 ),
-                const SizedBox(height: 22),
-                const HomeMenuGrid(),
+                const SizedBox(height: 16),
+                DailyTargetProgressCard(gamification: gamification),
+                const SizedBox(height: 18),
+                const DailyRecommendationSection(),
                 const SizedBox(height: 12),
               ],
             ),

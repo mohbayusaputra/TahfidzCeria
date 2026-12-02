@@ -8,8 +8,9 @@ import '../../features/games/presentation/screens/sambung_ayat_screen.dart';
 import '../../features/games/presentation/screens/tebak_surah_screen.dart';
 import '../../features/gamification/presentation/screens/gamification_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/lafal_trainer/presentation/screens/lafal_trainer_screen.dart';
 import '../../features/mushaf/presentation/screens/mushaf_screen.dart';
-import '../../features/parent_mode/presentation/screens/parent_mode_placeholder_screen.dart';
+import '../../features/parent_mode/presentation/screens/parent_mode_screen.dart';
 import '../../features/qibla/presentation/screens/qibla_compass_screen.dart';
 import '../../features/reminder/presentation/screens/reminder_screen.dart';
 import '../../features/simai/presentation/screens/simai_placeholder_screen.dart';
@@ -112,6 +113,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const UstadzNgajiScreen(),
           ),
           GoRoute(
+            path: '/latihan-lafal',
+            name: 'latihan_lafal',
+            builder: (context, state) => const LafalTrainerScreen(),
+          ),
+          GoRoute(
             path: '/simai',
             name: 'simai',
             builder: (context, state) => const SimaiPlaceholderScreen(),
@@ -124,7 +130,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/parent-mode',
             name: 'parent_mode',
-            builder: (context, state) => const ParentModePlaceholderScreen(),
+            builder: (context, state) => const ParentModeScreen(),
           ),
         ],
       ),

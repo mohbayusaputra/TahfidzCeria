@@ -348,16 +348,48 @@ class GamificationScreen extends ConsumerWidget {
                               child: Column(
                                 children: [
                                   Container(
-                                    width: 64,
-                                    height: 64,
+                                    width: 78,
+                                    height: 78,
+                                    padding: const EdgeInsets.all(3),
                                     decoration: BoxDecoration(
-                                      color: avatar.backgroundColor,
+                                      gradient: LinearGradient(
+                                        colors: isEquipped
+                                            ? const [
+                                                AppColors.primary,
+                                                AppColors.secondary,
+                                              ]
+                                            : [
+                                                avatar.backgroundColor,
+                                                avatar.iconColor.withValues(
+                                                  alpha: 0.35,
+                                                ),
+                                              ],
+                                      ),
                                       shape: BoxShape.circle,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: avatar.iconColor.withValues(
+                                            alpha: 0.16,
+                                          ),
+                                          blurRadius: 10,
+                                          offset: const Offset(0, 4),
+                                        ),
+                                      ],
                                     ),
-                                    child: Icon(
-                                      avatar.icon,
-                                      color: avatar.iconColor,
-                                      size: 34,
+                                    child: ClipOval(
+                                      child: Image.asset(
+                                        avatar.imageAsset,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            ColoredBox(
+                                              color: avatar.backgroundColor,
+                                              child: Icon(
+                                                avatar.icon,
+                                                color: avatar.iconColor,
+                                                size: 34,
+                                              ),
+                                            ),
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(height: 10),

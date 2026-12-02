@@ -39,6 +39,7 @@ class MushafRepository {
   static const int juz30EndPage = 604;
 
   final AssetBundle _bundle;
+  static Map<int, MushafPageData>? _sharedDefaultCache;
   Map<int, MushafPageData>? _bundledCache;
 
   /// Daftar kode `SSSAAA` yang dibundel sebagai MP3 murottal asli offline.
@@ -63,6 +64,10 @@ class MushafRepository {
   /// Memuat metadata & koordinat ayat Juz 30 dari aset lokal sekali saja.
   Future<void> ensureInitialized() async {
     if (_bundledCache != null) return;
+    if (identical(_bundle, rootBundle) && _sharedDefaultCache != null) {
+      _bundledCache = _sharedDefaultCache;
+      return;
+    }
     final rawJson = await _bundle.loadString('assets/mushaf/juz30_pages.json');
     final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
     final pagesList = decoded['pages'] as List<dynamic>;
@@ -73,6 +78,9 @@ class MushafRepository {
       map[page.pageNumber] = page;
     }
     _bundledCache = map;
+    if (identical(_bundle, rootBundle)) {
+      _sharedDefaultCache = map;
+    }
   }
 
   /// Mengambil data halaman untuk nomor halaman apa pun dalam rentang `1..604`.

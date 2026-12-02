@@ -146,6 +146,7 @@ class _TebakSurahScreenState extends ConsumerState<TebakSurahScreen> {
         gameId: 'tebak_surah',
         correctCount: _correctCount,
         totalQuestions: _questions.length,
+        isDailyChallenge: widget.isDailyChallenge,
       );
       bool gotBonus = false;
       if (widget.isDailyChallenge) {
