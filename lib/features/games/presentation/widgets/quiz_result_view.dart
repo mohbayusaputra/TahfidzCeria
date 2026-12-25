@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
 import '../../providers/daily_challenge_provider.dart';
+import '../../../avatar/presentation/painters/avatar_painter.dart';
+import '../../../avatar/presentation/widgets/animated_muslim_avatar.dart';
 
 /// Tampilan perayaan hasil akhir Mini-Game ramah anak beserta hadiah Bintang & Koin
 /// (mendukung bonus ekstra untuk mode Tantangan Harian Fase 5B).
@@ -61,20 +63,10 @@ class QuizResultView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 88,
-                height: 88,
-                decoration: const BoxDecoration(
-                  color: AppColors.secondarySoft,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  isPerfect
-                      ? Icons.emoji_events_rounded
-                      : Icons.celebration_rounded,
-                  size: 48,
-                  color: AppColors.accent,
-                ),
+              AnimatedMuslimAvatar(
+                size: 128,
+                frame: AvatarFrame.circle,
+                celebrate: true,
               ),
               const SizedBox(height: 14),
               if (earnedDailyBonus)

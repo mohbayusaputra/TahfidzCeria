@@ -5,7 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/utils/arabic_tajwid_analyzer.dart';
 import '../../gamification/providers/gamification_provider.dart';
 import '../../mushaf/data/models/ayah_hotspot_model.dart';
+import '../../mushaf/data/repositories/mushaf_repository.dart';
 import '../../mushaf/providers/mushaf_providers.dart';
+import '../../mushaf/services/mushaf_audio_service.dart';
 import '../data/tajwid_lessons_catalog.dart';
 import '../domain/recitation_evaluation.dart';
 import '../domain/tajwid_lesson_models.dart';
@@ -27,6 +29,9 @@ class UstadzNgajiState {
     required this.isPlayingMyVoice,
     required this.micLevel,
     required this.hasConfiguredAiKey,
+    this.scopePage,
+    this.audioNoticeMessage,
+    this.audioNoticeSerial = 0,
     this.latestAudioPath,
     this.evaluationResult,
   });
@@ -43,13 +48,18 @@ class UstadzNgajiState {
   final bool isPlayingMyVoice;
   final double micLevel;
   final bool hasConfiguredAiKey;
+  final int? scopePage;
+  final String? audioNoticeMessage;
+  final int audioNoticeSerial;
   final String? latestAudioPath;
   final RecitationEvaluationResult? evaluationResult;
 
-  bool get canGoPreviousAyah => currentHotspotIndex > 0;
+  bool get canGoPreviousAyah =>
+      currentHotspotIndex > 0 || (scopePage != null && scopePage! > 1);
   bool get canGoNextAyah =>
-      availableHotspots.isNotEmpty &&
-      currentHotspotIndex < availableHotspots.length - 1;
+      (availableHotspots.isNotEmpty &&
+          currentHotspotIndex < availableHotspots.length - 1) ||
+      (scopePage != null && scopePage! < 604);
 
   factory UstadzNgajiState.initial() {
     return UstadzNgajiState(
@@ -81,6 +91,10 @@ class UstadzNgajiState {
     bool? isPlayingMyVoice,
     double? micLevel,
     bool? hasConfiguredAiKey,
+    int? scopePage,
+    bool clearScopePage = false,
+    String? audioNoticeMessage,
+    int? audioNoticeSerial,
     String? latestAudioPath,
     RecitationEvaluationResult? evaluationResult,
     bool clearEvaluation = false,
@@ -98,6 +112,9 @@ class UstadzNgajiState {
       isPlayingMyVoice: isPlayingMyVoice ?? this.isPlayingMyVoice,
       micLevel: micLevel ?? this.micLevel,
       hasConfiguredAiKey: hasConfiguredAiKey ?? this.hasConfiguredAiKey,
+      scopePage: clearScopePage ? null : (scopePage ?? this.scopePage),
+      audioNoticeMessage: audioNoticeMessage ?? this.audioNoticeMessage,
+      audioNoticeSerial: audioNoticeSerial ?? this.audioNoticeSerial,
       latestAudioPath: latestAudioPath ?? this.latestAudioPath,
       evaluationResult: clearEvaluation
           ? null
@@ -145,6 +162,16 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
       unawaited(_micService.dispose());
     });
 
+    // Sinkron dengan posisi terakhir dibaca di Mushaf (1–604).
+    ref.listen<int>(mushafSessionProvider.select((s) => s.currentPage), (
+      prev,
+      next,
+    ) {
+      if (next != state.sourceMushafPage) {
+        unawaited(loadPage(next, syncMushaf: false));
+      }
+    });
+
     Future.microtask(() {
       if (!ref.mounted) return;
       unawaited(_initializeAllMushafAyahsAndConfig());
@@ -152,13 +179,18 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     return UstadzNgajiState.initial();
   }
 
+  UstadzAyahLesson _lessonFor(AyahHotspot h) {
+    return ArabicTajwidAnalyzer.buildLessonForAyah(
+      surahNumber: h.surahNumber,
+      surahName: h.surahNameLatin,
+      ayahNumber: h.ayahNumber,
+      arabicText: h.arabicSnippet,
+    );
+  }
+
   Future<void> _initializeAllMushafAyahsAndConfig() async {
     final repo = ref.read(mushafRepositoryProvider);
     await repo.ensureInitialized();
-    final pages = repo.getBundledJuz30PagesSync();
-    final allHotspots = <AyahHotspot>[
-      for (final p in pages) ...p.hotspots,
-    ];
 
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -169,78 +201,129 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     } catch (_) {}
 
     if (!ref.mounted) return;
-    final current = state.currentLesson;
-    int matchedIdx = allHotspots.indexWhere(
-      (h) =>
-          h.surahNumber == current.surahNumber &&
-          h.ayahNumber == current.ayahNumber,
-    );
-    if (matchedIdx < 0) matchedIdx = 0;
+    state = state.copyWith(hasConfiguredAiKey: _aiApiKey.trim().isNotEmpty);
 
-    state = state.copyWith(
-      availableHotspots: allHotspots,
-      currentHotspotIndex: matchedIdx,
-      hasConfiguredAiKey: _aiApiKey.trim().isNotEmpty,
-    );
+    // Mulai dari posisi terakhir dibaca di Mushaf (bebas halaman 1\u2013604).
+    if (state.sourceMushafPage == null) {
+      await loadPage(
+        ref.read(mushafSessionProvider).currentPage,
+        syncMushaf: false,
+      );
+    }
   }
 
-  /// Dipanggil langsung saat anak menekan tombol "Ngaji" dari ayat aktif di Mushaf!
-  void openFromMushafHotspot({
-    required int pageNumber,
-    required AyahHotspot hotspot,
+  void _applyScope(
+    List<AyahHotspot> hotspots, {
+    required int index,
+    required int sourcePage,
+    int? scopePage,
   }) {
     unawaited(_micService.stopUstadzExample());
     unawaited(_micService.stopRecordedPlayback());
-
-    final lesson = ArabicTajwidAnalyzer.buildLessonForAyah(
-      surahNumber: hotspot.surahNumber,
-      surahName: hotspot.surahNameLatin,
-      ayahNumber: hotspot.ayahNumber,
-      arabicText: hotspot.arabicSnippet,
-    );
-
-    final idx = state.availableHotspots.indexWhere((h) => h.id == hotspot.id);
-
+    final safeIdx = index.clamp(0, hotspots.length - 1);
     state = state.copyWith(
-      currentLesson: lesson,
-      currentHotspotIndex: idx >= 0 ? idx : state.currentHotspotIndex,
-      sourceMushafPage: pageNumber,
+      currentLesson: _lessonFor(hotspots[safeIdx]),
+      availableHotspots: hotspots,
+      currentHotspotIndex: safeIdx,
+      sourceMushafPage: sourcePage,
+      scopePage: scopePage,
+      clearScopePage: scopePage == null,
       selectedWordIndex: 0,
       clearEvaluation: true,
     );
   }
 
-  /// Memilih ayat mana saja dari daftar seluruh Juz 30.
+  /// Memuat seluruh ayat pada halaman Mushaf [page] (1\u2013604).
+  Future<void> loadPage(
+    int page, {
+    bool selectLast = false,
+    bool syncMushaf = true,
+    AyahHotspot? focus,
+  }) async {
+    final p = page.clamp(1, 604);
+    final repo = ref.read(mushafRepositoryProvider);
+    final pages = await repo.getStitchedPages(p, p);
+    if (!ref.mounted || pages.isEmpty) return;
+    final hs = pages.first.hotspots;
+    if (hs.isEmpty) return;
+    var idx = selectLast ? hs.length - 1 : 0;
+    if (focus != null) {
+      final f = hs.indexWhere(
+        (h) =>
+            h.surahNumber == focus.surahNumber &&
+            h.ayahNumber == focus.ayahNumber,
+      );
+      if (f >= 0) idx = f;
+    }
+    _applyScope(hs, index: idx, sourcePage: p, scopePage: p);
+    if (syncMushaf) {
+      ref.read(mushafSessionProvider.notifier).setPage(p, playSfx: false);
+    }
+  }
+
+  /// Memuat seluruh ayat satu surah (1\u2013114).
+  Future<void> loadSurah(int surahNumber) async {
+    final repo = ref.read(mushafRepositoryProvider);
+    await repo.ensureInitialized();
+    final info = repo.surahByNumber(surahNumber);
+    if (info == null) return;
+    final pages = await repo.getStitchedPages(info.startPage, info.endPage);
+    if (!ref.mounted) return;
+    final seen = <String>{};
+    final hs = <AyahHotspot>[
+      for (final pg in pages)
+        for (final h in pg.hotspots)
+          if (h.surahNumber == surahNumber && seen.add(h.ayahKey)) h,
+    ];
+    if (hs.isEmpty) return;
+    _applyScope(hs, index: 0, sourcePage: info.startPage);
+    ref
+        .read(mushafSessionProvider.notifier)
+        .setPage(info.startPage, playSfx: false);
+  }
+
+  /// Dipanggil langsung saat anak menekan tombol "Ngaji" dari ayat aktif di Mushaf.
+  void openFromMushafHotspot({
+    required int pageNumber,
+    required AyahHotspot hotspot,
+    List<AyahHotspot> pageHotspots = const [],
+  }) {
+    final hs = pageHotspots.isNotEmpty ? pageHotspots : [hotspot];
+    var idx = hs.indexWhere(
+      (h) =>
+          h.surahNumber == hotspot.surahNumber &&
+          h.ayahNumber == hotspot.ayahNumber,
+    );
+    if (idx < 0) idx = 0;
+    _applyScope(hs, index: idx, sourcePage: pageNumber, scopePage: pageNumber);
+    // Muat ulang dengan teks ayat lengkap (ayat lintas halaman tergabung).
+    unawaited(loadPage(pageNumber, syncMushaf: false, focus: hotspot));
+  }
+
+  /// Memilih ayat mana saja dari daftar latihan.
   void selectHotspotByIndex(int index) {
     if (index < 0 || index >= state.availableHotspots.length) return;
-    unawaited(_micService.stopUstadzExample());
-    unawaited(_micService.stopRecordedPlayback());
-
-    final h = state.availableHotspots[index];
-    final lesson = ArabicTajwidAnalyzer.buildLessonForAyah(
-      surahNumber: h.surahNumber,
-      surahName: h.surahNameLatin,
-      ayahNumber: h.ayahNumber,
-      arabicText: h.arabicSnippet,
-    );
-
-    state = state.copyWith(
-      currentLesson: lesson,
-      currentHotspotIndex: index,
-      selectedWordIndex: 0,
-      clearEvaluation: true,
+    _applyScope(
+      state.availableHotspots,
+      index: index,
+      sourcePage: state.sourceMushafPage ?? 1,
+      scopePage: state.scopePage,
     );
   }
 
   void nextAyah() {
-    if (state.canGoNextAyah) {
+    if (state.currentHotspotIndex < state.availableHotspots.length - 1) {
       selectHotspotByIndex(state.currentHotspotIndex + 1);
+    } else if (state.scopePage != null && state.scopePage! < 604) {
+      unawaited(loadPage(state.scopePage! + 1));
     }
   }
 
   void previousAyah() {
-    if (state.canGoPreviousAyah) {
+    if (state.currentHotspotIndex > 0) {
       selectHotspotByIndex(state.currentHotspotIndex - 1);
+    } else if (state.scopePage != null && state.scopePage! > 1) {
+      unawaited(loadPage(state.scopePage! - 1, selectLast: true));
     }
   }
 
@@ -277,11 +360,25 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
       return;
     }
     final lesson = state.currentLesson;
-    await _micService.playUstadzExample(
+    final qari = ref.read(mushafSessionProvider).qariProfile;
+    final result = await _micService.playUstadzExample(
       surahNumber: lesson.surahNumber,
       ayahNumber: lesson.ayahNumber,
       speed: state.tartilSlowMode ? 0.75 : 1.0,
+      qari: qari,
     );
+
+    if (!ref.mounted) return;
+    if (result == AyahAudioPlayResult.unavailableOffline) {
+      state = state.copyWith(
+        isPlayingUstadz: false,
+        audioNoticeMessage: MushafRepository.buildOfflineAudioNotice(
+          surahLabel: lesson.surahName,
+          ayahNumber: lesson.ayahNumber,
+        ),
+        audioNoticeSerial: state.audioNoticeSerial + 1,
+      );
+    }
   }
 
   Future<bool> startOpenMic() async {
@@ -352,7 +449,6 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
         .read(gamificationProvider.notifier)
         .completeDailySession(earnedStars: earnedStars, earnedCoins: 3);
 
-    // Jika bacaan anak sangat baik (>=85), catat pula ke riwayat hafalan hari ini!
     if (result.score >= 85) {
       final lesson = state.currentLesson;
       await ref

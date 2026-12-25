@@ -85,20 +85,19 @@ class StreakFlameCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Flexible(
-                        child: Text(
-                          '$streakDays Hari Streak!',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.titleLarge?.copyWith(
-                            color: AppColors.textPrimary,
-                          ),
+                      Text(
+                        '$streakDays Hari Streak!',
+                        softWrap: true,
+                        style: textTheme.titleLarge?.copyWith(
+                          color: AppColors.textPrimary,
                         ),
                       ),
-                      if (hasStreakFreeze) ...[
-                        const SizedBox(width: 6),
+                      if (hasStreakFreeze)
                         Tooltip(
                           message: AppStrings.streakFreezeActive,
                           child: Container(
@@ -134,7 +133,6 @@ class StreakFlameCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                      ],
                     ],
                   ),
                   const SizedBox(height: 3),
@@ -142,8 +140,7 @@ class StreakFlameCard extends StatelessWidget {
                     completedToday
                         ? 'Hebat! Api semangatmu menyala terang hari ini!'
                         : 'Yuk murajaah sebentar agar apimu makin besar!',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                     style: textTheme.bodyMedium?.copyWith(
                       fontSize: 12.5,
                       color: AppColors.textPrimary.withValues(alpha: 0.82),

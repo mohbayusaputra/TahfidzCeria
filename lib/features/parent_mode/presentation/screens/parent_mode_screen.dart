@@ -115,16 +115,14 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                   children: [
                     Text(
                       'Mode Orang Tua',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: textTheme.headlineMedium?.copyWith(fontSize: 20),
                     ),
                     Text(
                       _isUnlocked
                           ? 'Pantau capaian hafalan, kuis & jadwal murajaah ananda'
                           : 'Verifikasi singkat khusus Ayah & Bunda',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: textTheme.bodyMedium?.copyWith(fontSize: 12),
                     ),
                   ],
@@ -789,8 +787,7 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                           Expanded(
                             child: Text(
                               sch.label,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
+                              softWrap: true,
                               style: textTheme.bodyLarge?.copyWith(
                                 fontSize: 13.5,
                               ),
@@ -935,26 +932,22 @@ class _SummaryMetricTile extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    value,
-                    maxLines: 1,
-                    style: const TextStyle(
-                      fontFamily: 'Fredoka',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
+                Text(
+                  value,
+                  softWrap: true,
+                  style: const TextStyle(
+                    fontFamily: 'Fredoka',
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 Text(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   style: const TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 11.5,

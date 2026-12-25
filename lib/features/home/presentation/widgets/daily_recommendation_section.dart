@@ -13,9 +13,10 @@ import '../../../lafal_trainer/providers/lafal_trainer_provider.dart';
 import '../../../mushaf/providers/mushaf_providers.dart';
 import '../../../reminder/providers/reminder_provider.dart';
 
-/// Bagian Ringkasan Capaian 3D & Rekomendasi Harian Pintar di Beranda (Fase 6B):
-/// Menampilkan ilustrasi 3D ceria termasuk pintasan ke **Studio Lafal Ceria**
-/// tanpa menduplikasi menu utama di Bottom Navigation Bar.
+/// Bagian Ringkasan Capaian 3D & Rekomendasi Harian Pintar di Beranda:
+/// - 2 Kartu Statistik Kumulatif di atas "Latihan Interaktif" memakai
+///   `IntrinsicHeight` + tinggi dinamis (`mainAxisSize: MainAxisSize.min`)
+///   dan `softWrap: true` agar judul & deskripsi tidak pernah terpotong.
 class DailyRecommendationSection extends ConsumerWidget {
   const DailyRecommendationSection({super.key});
 
@@ -56,43 +57,36 @@ class DailyRecommendationSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Ikhtisar Progres Kumulatif 3D (Juz 30 & 100 Doa)
-        LayoutBuilder(
-          builder: (context, constraints) {
-            if (constraints.maxWidth <= 0) return const SizedBox.shrink();
-            const gap = 12.0;
-            final halfW = (constraints.maxWidth - gap) / 2;
-
-            return Row(
-              children: [
-                SizedBox(
-                  width: halfW,
-                  child: _CumulativeStatCard3D(
-                    title: '${mushaf.memorizedAyahKeys.length} Ayat',
-                    subtitle: 'Hafalan Juz 30',
-                    imageAsset: 'assets/images/app_icon_master.png',
-                    fallbackIcon: Icons.auto_stories_rounded,
-                    accentColor: AppColors.primaryDark,
-                  ),
+        // 1. 2 Card View di Atas Bagian "Latihan Interaktif" (Tinggi Adaptif & Anti-Terpotong)
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _CumulativeStatCard3D(
+                  title: '${mushaf.memorizedAyahKeys.length} Ayat',
+                  subtitle: 'Hafalan Al-Qur\'an',
+                  imageAsset: 'assets/images/app_icon_master.png',
+                  fallbackIcon: Icons.auto_stories_rounded,
+                  accentColor: AppColors.primaryDark,
                 ),
-                const SizedBox(width: gap),
-                SizedBox(
-                  width: halfW,
-                  child: _CumulativeStatCard3D(
-                    title: '${duas.memorizedDuaIds.length}/100 Doa',
-                    subtitle: 'Doa Harian Hafal',
-                    imageAsset: 'assets/images/illus_doa_anak.png',
-                    fallbackIcon: Icons.volunteer_activism_rounded,
-                    accentColor: AppColors.accentDark,
-                  ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _CumulativeStatCard3D(
+                  title: '${duas.memorizedDuaIds.length}/100 Doa',
+                  subtitle: 'Doa Harian Hafal',
+                  imageAsset: 'assets/images/illus_doa_anak.png',
+                  fallbackIcon: Icons.volunteer_activism_rounded,
+                  accentColor: AppColors.accentDark,
                 ),
-              ],
-            );
-          },
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 16),
 
-        // 2. Kartu Unggulan 3D: Studio Lafal Ceria (Latihan Huruf, Kata & Ayat)
+        // 2. Kartu Unggulan 3D: Latihan Interaktif — Studio Lafal Ceria
         BouncyTapWrapper(
           semanticLabel: 'Buka Studio Lafal Ceria',
           onTap: () => context.push('/latihan-lafal'),
@@ -120,17 +114,18 @@ class DailyRecommendationSection extends ConsumerWidget {
               ],
             ),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(18),
                   child: Image.asset(
                     'assets/images/cards/icon3d_lafal_mic.png',
-                    width: 66,
-                    height: 66,
+                    width: 64,
+                    height: 64,
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => Container(
-                      width: 66,
-                      height: 66,
+                      width: 64,
+                      height: 64,
                       color: AppColors.primarySoft,
                       child: const Icon(
                         Icons.mic_rounded,
@@ -143,12 +138,13 @@ class DailyRecommendationSection extends ConsumerWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
+                          horizontal: 9,
+                          vertical: 3,
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.primary,
@@ -156,28 +152,28 @@ class DailyRecommendationSection extends ConsumerWidget {
                         ),
                         child: Text(
                           'Latihan Interaktif • ${lafal.completedCardIds.length}/${LafalPracticeCatalog.cards.length} Lulus',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          softWrap: true,
                           style: const TextStyle(
                             fontFamily: 'Fredoka',
-                            fontSize: 10.5,
+                            fontSize: 11,
                             color: Colors.white,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 5),
+                      const SizedBox(height: 6),
                       Text(
                         'Studio Lafal Ceria',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        softWrap: true,
                         style: textTheme.titleLarge?.copyWith(fontSize: 17),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 3),
                       Text(
                         'Latih makhraj huruf, potongan kata tajwid & ayat pendek dengan feedback suara real-time!',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.bodyMedium?.copyWith(fontSize: 12),
+                        softWrap: true,
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontSize: 12.5,
+                          height: 1.35,
+                        ),
                       ),
                     ],
                   ),
@@ -196,6 +192,7 @@ class DailyRecommendationSection extends ConsumerWidget {
 
         Text(
           'Rekomendasi Hari Ini Untukmu',
+          softWrap: true,
           style: textTheme.headlineMedium?.copyWith(fontSize: 19.5),
         ),
         const SizedBox(height: 12),
@@ -283,18 +280,18 @@ class DailyRecommendationSection extends ConsumerWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Pengingat Murajaah Ceria',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        softWrap: true,
                         style: textTheme.titleMedium?.copyWith(fontSize: 15),
                       ),
+                      const SizedBox(height: 2),
                       Text(
                         reminderSummary,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        softWrap: true,
                         style: textTheme.bodyMedium?.copyWith(fontSize: 12),
                       ),
                     ],
@@ -331,7 +328,7 @@ class _CumulativeStatCard3D extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.surfaceCard,
         borderRadius: BorderRadius.circular(20),
@@ -347,54 +344,60 @@ class _CumulativeStatCard3D extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: Image.asset(
-              imageAsset,
-              width: 46,
-              height: 46,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
-                width: 46,
-                height: 46,
-                color: accentColor.withValues(alpha: 0.14),
-                child: Icon(fallbackIcon, color: accentColor, size: 22),
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  imageAsset,
+                  width: 44,
+                  height: 44,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                    width: 44,
+                    height: 44,
+                    color: accentColor.withValues(alpha: 0.14),
+                    child: Icon(fallbackIcon, color: accentColor, size: 22),
+                  ),
+                ),
               ),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: accentColor.withValues(alpha: 0.10),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(fallbackIcon, size: 15, color: accentColor),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            title,
+            softWrap: true,
+            style: const TextStyle(
+              fontFamily: 'Fredoka',
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+              height: 1.2,
             ),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    style: const TextStyle(
-                      fontFamily: 'Fredoka',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
+          const SizedBox(height: 3),
+          Text(
+            subtitle,
+            softWrap: true,
+            style: const TextStyle(
+              fontFamily: 'Nunito',
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textSecondary,
+              height: 1.25,
             ),
           ),
         ],
@@ -470,6 +473,7 @@ class _ActionRecommendationTile3D extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
@@ -483,8 +487,7 @@ class _ActionRecommendationTile3D extends StatelessWidget {
                     ),
                     child: Text(
                       badgeText,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Fredoka',
                         fontSize: 10.5,
@@ -496,19 +499,20 @@ class _ActionRecommendationTile3D extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                     style: textTheme.titleLarge?.copyWith(
                       fontSize: 15.5,
-                      height: 1.2,
+                      height: 1.25,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: textTheme.bodyMedium?.copyWith(fontSize: 12),
+                    softWrap: true,
+                    style: textTheme.bodyMedium?.copyWith(
+                      fontSize: 12,
+                      height: 1.3,
+                    ),
                   ),
                 ],
               ),

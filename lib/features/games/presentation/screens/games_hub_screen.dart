@@ -69,8 +69,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                 child: Text(
                   'Mini-Game Juz 30',
                   style: textTheme.headlineMedium?.copyWith(fontSize: 20),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                 ),
               ),
               Container(
@@ -185,8 +184,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                                       challenge.isCompletedToday
                                           ? 'Tuntas Hari Ini ✓ • Reset Besok'
                                           : 'Tantangan Harian • Reset Tiap Hari',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                      softWrap: true,
                                       style: const TextStyle(
                                         fontFamily: 'Fredoka',
                                         fontSize: 11,
@@ -198,8 +196,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                                   const SizedBox(height: 6),
                                   Text(
                                     challenge.featuredGameMode.title,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
                                     style: textTheme.titleLarge?.copyWith(
                                       fontSize: 18,
                                       height: 1.2,
@@ -258,8 +255,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                       Expanded(
                         child: Text(
                           'Latihan Bebas Tanpa Batas',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          softWrap: true,
                           style: textTheme.titleLarge?.copyWith(fontSize: 18),
                         ),
                       ),
@@ -378,18 +374,17 @@ class _GameModeCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Flexible(
-                        child: Text(
-                          title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.titleLarge?.copyWith(fontSize: 17),
-                        ),
+                      Text(
+                        title,
+                        softWrap: true,
+                        style: textTheme.titleLarge?.copyWith(fontSize: 17),
                       ),
-                      if (bestScore > 0) ...[
-                        const SizedBox(width: 8),
+                      if (bestScore > 0)
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
@@ -408,7 +403,6 @@ class _GameModeCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                      ],
                     ],
                   ),
                   const SizedBox(height: 4),

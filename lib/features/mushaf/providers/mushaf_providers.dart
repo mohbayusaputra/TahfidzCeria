@@ -30,6 +30,9 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
   static const _prefKeyUse3dFlip = 'mushaf_use_3d_flip';
   static const _prefKeyPaperSfx = 'mushaf_paper_sfx';
   static const _prefKeyTajwidMode = 'mushaf_tajwid_color_mode';
+  static const _prefKeyTranslationPanel = 'mushaf_show_translation_panel_v2';
+  static const _prefKeyKeywordColumn = 'mushaf_show_keyword_column_v2';
+  static const _prefKeyMurajaah = 'mushaf_murajaah_checks';
 
   late final MushafAudioService _audioService;
   late final VoiceRecorderService _recorderService;
@@ -77,9 +80,10 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
           .loadRecordsMap();
 
       final initialPage = savedPage.clamp(
-        MushafRepository.juz30StartPage,
-        MushafRepository.juz30EndPage,
+        MushafRepository.minMushafPage,
+        MushafRepository.maxMushafPage,
       );
+      await repo.preload(initialPage);
       final pageData = repo.getPageSync(initialPage);
 
       if (!ref.mounted) return;
@@ -91,6 +95,10 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
         use3dPageFlip: use3d,
         enablePaperSfx: sfx,
         tajwidColorMode: tajwidMode,
+        showTranslationPanel: prefs.getBool(_prefKeyTranslationPanel) ?? false,
+        showKeywordColumn: prefs.getBool(_prefKeyKeywordColumn) ?? false,
+        murajaahChecks: (prefs.getStringList(_prefKeyMurajaah) ?? const [])
+            .toSet(),
         memorizedAyahKeys: historyMap.keys.toSet(),
         selectedHotspot: pageData.hotspots.isNotEmpty
             ? pageData.hotspots.first
@@ -132,6 +140,14 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
     }
   }
 
+  void _emitAudioNotice(String message) {
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      audioNoticeMessage: message,
+      audioNoticeSerial: state.audioNoticeSerial + 1,
+    );
+  }
+
   Future<void> _persistString(String key, String value) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -155,13 +171,26 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
 
   void setPage(int pageNumber, {bool playSfx = true}) {
     final target = pageNumber.clamp(
-      MushafRepository.juz30StartPage,
-      MushafRepository.juz30EndPage,
+      MushafRepository.minMushafPage,
+      MushafRepository.maxMushafPage,
     );
     if (target == state.currentPage) return;
 
     final repo = ref.read(mushafRepositoryProvider);
     final pageData = repo.getPageSync(target);
+    if (!pageData.isReadyOffline) {
+      unawaited(
+        repo.preload(target).then((_) {
+          if (!ref.mounted || state.currentPage != target) return;
+          final loaded = repo.getPageSync(target);
+          if (loaded.hotspots.isNotEmpty) {
+            state = state.copyWith(selectedHotspot: loaded.hotspots.first);
+          }
+        }),
+      );
+    } else {
+      unawaited(repo.preload(target));
+    }
 
     state = state.copyWith(
       currentPage: target,
@@ -179,6 +208,82 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
       unawaited(_audioService.playPaperFlipSfx());
     }
     unawaited(_persistInt(_prefKeyLastPage, target));
+  }
+
+  /// Memutar suara kertas (dipanggil Flipbook saat lembaran dibalik).
+  void playFlipSound() {
+    if (state.enablePaperSfx) {
+      unawaited(_audioService.playPaperFlipSfx());
+    }
+  }
+
+  void toggleControlsVisibility() {
+    state = state.copyWith(isControlsVisible: !state.isControlsVisible);
+  }
+
+  void setControlsVisible(bool visible) {
+    if (state.isControlsVisible != visible) {
+      state = state.copyWith(isControlsVisible: visible);
+    }
+  }
+
+  void toggleTranslationPanel() {
+    final next = !state.showTranslationPanel;
+    state = state.copyWith(
+      showTranslationPanel: next,
+      isControlsVisible: true,
+    );
+    unawaited(_persistBool(_prefKeyTranslationPanel, next));
+  }
+
+  void toggleKeywordColumn() {
+    final next = !state.showKeywordColumn;
+    state = state.copyWith(showKeywordColumn: next);
+    unawaited(_persistBool(_prefKeyKeywordColumn, next));
+  }
+
+  /// Centang / hapus ceklis murajaah untuk blok (1–3) pada suatu halaman.
+  Future<void> toggleMurajaahCheck(int page, int block) async {
+    final key = '$page:$block';
+    final updated = {...state.murajaahChecks};
+    if (!updated.add(key)) updated.remove(key);
+    state = state.copyWith(murajaahChecks: updated);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_prefKeyMurajaah, updated.toList());
+    } catch (_) {}
+  }
+
+  Future<void> _playHotspotSmart(AyahHotspot hotspot) async {
+    final repo = ref.read(mushafRepositoryProvider);
+    final bundledAsset = repo.resolveBundledAyahMp3(
+      qari: state.qariProfile,
+      surahNumber: hotspot.surahNumber,
+      ayahNumber: hotspot.ayahNumber,
+    );
+    final streamUrls = repo.resolveStreamingAyahUrls(
+      qari: state.qariProfile,
+      surahNumber: hotspot.surahNumber,
+      ayahNumber: hotspot.ayahNumber,
+    );
+
+    final result = await _audioService.playAyahSmart(
+      surahNumber: hotspot.surahNumber,
+      ayahNumber: hotspot.ayahNumber,
+      bundledAssetPath: bundledAsset,
+      streamingUrls: streamUrls,
+      repeatCount: state.repeatCount,
+      speed: state.playbackSpeed,
+    );
+
+    if (result == AyahAudioPlayResult.unavailableOffline) {
+      _emitAudioNotice(
+        MushafRepository.buildOfflineAudioNotice(
+          surahLabel: hotspot.surahNameLatin,
+          ayahNumber: hotspot.ayahNumber,
+        ),
+      );
+    }
   }
 
   Future<void> onTapHotspot(AyahHotspot hotspot) async {
@@ -200,40 +305,48 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
       clearRange: true,
     );
 
-    final repo = ref.read(mushafRepositoryProvider);
-    final assetPath = repo.resolveAyahAudioAsset(
-      qari: state.qariProfile,
-      surahNumber: hotspot.surahNumber,
-      ayahNumber: hotspot.ayahNumber,
-    );
+    if (state.hideVersesMode) {
+      // Mode Intip Hening: hanya tampilkan teks visual, tanpa audio apa pun.
+      unawaited(_audioService.stopMurottal());
+      return;
+    }
+    await _playHotspotSmart(hotspot);
+  }
 
-    await _audioService.playSingleAyah(
-      assetPath: assetPath,
-      repeatCount: state.repeatCount,
-      speed: state.playbackSpeed,
-    );
+  /// Dipanggil Mode Murottal agar halaman & ayat aktif Mushaf mengikuti audio.
+  void followMurottal({required int page, required int surah, required int ayah}) {
+    if (!ref.mounted) return;
+    if (page != state.currentPage) {
+      setPage(page, playSfx: false);
+    }
+    final data = ref.read(mushafRepositoryProvider).getPageSync(page);
+    for (final h in data.hotspots) {
+      if (h.surahNumber == surah && h.ayahNumber == ayah) {
+        state = state.copyWith(selectedHotspot: h);
+        break;
+      }
+    }
   }
 
   Future<void> togglePlayPauseCurrent() async {
     if (state.isPlayingAudio) {
-      await _audioService.togglePlayPause();
+      await _audioService.pauseOrStopMurottal();
       return;
     }
 
-    final current = state.selectedHotspot;
+    AyahHotspot? current = state.selectedHotspot;
+    if (current == null) {
+      final repo = ref.read(mushafRepositoryProvider);
+      final pageData = await repo.getPage(state.currentPage);
+      if (!ref.mounted) return;
+      if (pageData.hotspots.isNotEmpty) {
+        current = pageData.hotspots.first;
+        state = state.copyWith(selectedHotspot: current);
+      }
+    }
     if (current == null) return;
 
-    final repo = ref.read(mushafRepositoryProvider);
-    final assetPath = repo.resolveAyahAudioAsset(
-      qari: state.qariProfile,
-      surahNumber: current.surahNumber,
-      ayahNumber: current.ayahNumber,
-    );
-    await _audioService.playSingleAyah(
-      assetPath: assetPath,
-      repeatCount: state.repeatCount,
-      speed: state.playbackSpeed,
-    );
+    await _playHotspotSmart(current);
   }
 
   Future<void> startRangeRepeat({
@@ -264,20 +377,39 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
     );
 
     final repo = ref.read(mushafRepositoryProvider);
-    final paths = filtered
-        .map(
-          (h) => repo.resolveAyahAudioAsset(
-            qari: state.qariProfile,
-            surahNumber: h.surahNumber,
-            ayahNumber: h.ayahNumber,
-          ),
-        )
-        .toList();
+    final items = filtered.map((h) {
+      final bundled = repo.resolveBundledAyahMp3(
+        qari: state.qariProfile,
+        surahNumber: h.surahNumber,
+        ayahNumber: h.ayahNumber,
+      );
+      final streamUrls = repo.resolveStreamingAyahUrls(
+        qari: state.qariProfile,
+        surahNumber: h.surahNumber,
+        ayahNumber: h.ayahNumber,
+      );
+      return (
+        surah: h.surahNumber,
+        ayah: h.ayahNumber,
+        bundledAsset: bundled,
+        urls: streamUrls,
+      );
+    }).toList();
 
-    await _audioService.playAyahRange(
-      assetPaths: paths,
+    final result = await _audioService.playAyahRangeSmart(
+      items: items,
       speed: state.playbackSpeed,
     );
+
+    if (result == AyahAudioPlayResult.unavailableOffline) {
+      state = state.copyWith(isRangeLoopActive: false, clearRange: true);
+      _emitAudioNotice(
+        MushafRepository.buildOfflineAudioNotice(
+          surahLabel: filtered.first.surahNameLatin,
+          ayahNumber: filtered.first.ayahNumber,
+        ),
+      );
+    }
   }
 
   Future<void> stopAudio() async {
@@ -365,7 +497,6 @@ class MushafSessionNotifier extends Notifier<MushafSessionState> {
 
     if (updated.contains(key)) {
       if (!toggleIfAlreadyPresent) {
-        // Perbarui tanggal menjadi hari ini agar naik ke prioritas utama murajaah
         await historyService.upsertRecord(
           MemorizationRecord(
             ayahKey: key,

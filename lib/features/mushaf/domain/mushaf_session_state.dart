@@ -87,6 +87,12 @@ class MushafSessionState {
     required this.isZoomedOrMultiTouch,
     required this.isRecordingVoice,
     required this.isPlayingRecordedVoice,
+    required this.showTranslationPanel,
+    required this.showKeywordColumn,
+    required this.murajaahChecks,
+    this.isControlsVisible = true,
+    this.audioNoticeMessage,
+    this.audioNoticeSerial = 0,
     this.selectedHotspot,
     this.rangeStartAyah,
     this.rangeEndAyah,
@@ -110,6 +116,14 @@ class MushafSessionState {
   final bool isZoomedOrMultiTouch;
   final bool isRecordingVoice;
   final bool isPlayingRecordedVoice;
+  final bool showTranslationPanel;
+  final bool showKeywordColumn;
+  final bool isControlsVisible;
+  final String? audioNoticeMessage;
+  final int audioNoticeSerial;
+
+  /// Kotak ceklis murajaah, kunci `halaman:blok` (blok 1–3).
+  final Set<String> murajaahChecks;
   final AyahHotspot? selectedHotspot;
   final int? rangeStartAyah;
   final int? rangeEndAyah;
@@ -134,6 +148,10 @@ class MushafSessionState {
       isZoomedOrMultiTouch: false,
       isRecordingVoice: false,
       isPlayingRecordedVoice: false,
+      showTranslationPanel: false,
+      showKeywordColumn: false,
+      isControlsVisible: true,
+      murajaahChecks: <String>{},
     );
   }
 
@@ -155,6 +173,12 @@ class MushafSessionState {
     bool? isZoomedOrMultiTouch,
     bool? isRecordingVoice,
     bool? isPlayingRecordedVoice,
+    bool? showTranslationPanel,
+    bool? showKeywordColumn,
+    bool? isControlsVisible,
+    String? audioNoticeMessage,
+    int? audioNoticeSerial,
+    Set<String>? murajaahChecks,
     AyahHotspot? selectedHotspot,
     bool clearSelectedHotspot = false,
     int? rangeStartAyah,
@@ -181,6 +205,12 @@ class MushafSessionState {
       isRecordingVoice: isRecordingVoice ?? this.isRecordingVoice,
       isPlayingRecordedVoice:
           isPlayingRecordedVoice ?? this.isPlayingRecordedVoice,
+      showTranslationPanel: showTranslationPanel ?? this.showTranslationPanel,
+      showKeywordColumn: showKeywordColumn ?? this.showKeywordColumn,
+      isControlsVisible: isControlsVisible ?? this.isControlsVisible,
+      audioNoticeMessage: audioNoticeMessage ?? this.audioNoticeMessage,
+      audioNoticeSerial: audioNoticeSerial ?? this.audioNoticeSerial,
+      murajaahChecks: murajaahChecks ?? this.murajaahChecks,
       selectedHotspot: clearSelectedHotspot
           ? null
           : (selectedHotspot ?? this.selectedHotspot),

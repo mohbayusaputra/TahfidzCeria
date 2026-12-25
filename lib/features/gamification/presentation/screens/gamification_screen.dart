@@ -6,6 +6,7 @@ import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/widgets/bouncy_tap_wrapper.dart';
 import '../../../../core/widgets/curved_safe_scaffold.dart';
 import '../../../home/providers/home_profile_provider.dart';
+import '../../../avatar/presentation/widgets/animated_muslim_avatar.dart';
 import '../../domain/reward_catalog.dart';
 import '../../providers/gamification_provider.dart';
 
@@ -58,8 +59,7 @@ class GamificationScreen extends ConsumerWidget {
                 child: Text(
                   'Koleksi Avatar & Lencana',
                   style: textTheme.headlineMedium,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                 ),
               ),
             ],
@@ -277,8 +277,7 @@ class GamificationScreen extends ConsumerWidget {
                                   const SizedBox(height: 10),
                                   Text(
                                     badge.title,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
                                     style: textTheme.titleMedium?.copyWith(
                                       color: unlocked
                                           ? AppColors.textPrimary
@@ -288,8 +287,7 @@ class GamificationScreen extends ConsumerWidget {
                                   const SizedBox(height: 4),
                                   Text(
                                     badge.subtitle,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
                                     style: textTheme.bodyMedium?.copyWith(
                                       fontSize: 12,
                                     ),
@@ -301,6 +299,43 @@ class GamificationScreen extends ConsumerWidget {
                         }).toList(),
                       );
                     },
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Banner Avatar Studio (Mix & Match avatar animasi)
+                  BouncyTapWrapper(
+                    semanticLabel: 'Buka Avatar Studio',
+                    onTap: () => context.push('/avatar-studio'),
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.purpleSoft,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: AppColors.purplePlayful.withValues(alpha: 0.5),
+                          width: 1.6,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          const AnimatedMuslimAvatar(size: 72, interactive: false),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Avatar Studio', style: textTheme.titleLarge),
+                                Text(
+                                  'Dandani avatarmu: peci, hijab, baju & latar!',
+                                  style: textTheme.bodyMedium,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.chevron_right_rounded),
+                        ],
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 24),
 
@@ -396,16 +431,14 @@ class GamificationScreen extends ConsumerWidget {
                                   Text(
                                     avatar.label,
                                     textAlign: TextAlign.center,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
                                     style: textTheme.titleMedium,
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
                                     avatar.description,
                                     textAlign: TextAlign.center,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
                                     style: textTheme.bodyMedium?.copyWith(
                                       fontSize: 12,
                                     ),

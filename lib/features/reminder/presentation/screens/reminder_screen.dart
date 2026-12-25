@@ -55,8 +55,7 @@ class ReminderScreen extends ConsumerWidget {
                 child: Text(
                   'Pengingat Murajaah Ceria',
                   style: textTheme.headlineMedium,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                 ),
               ),
             ],

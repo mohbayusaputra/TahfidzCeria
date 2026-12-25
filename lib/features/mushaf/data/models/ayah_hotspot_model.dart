@@ -16,6 +16,14 @@ class NormalizedRect {
   final double right;
   final double bottom;
 
+  /// Kotak kosong (hotspot berbasis teks tidak memakai koordinat gambar).
+  static const NormalizedRect zero = NormalizedRect(
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+  );
+
   factory NormalizedRect.fromJson(Map<String, dynamic> json) {
     return NormalizedRect(
       left: (json['left'] as num).toDouble(),

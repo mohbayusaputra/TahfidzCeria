@@ -65,8 +65,7 @@ class FeaturePlaceholderScreen extends StatelessWidget {
                 child: Text(
                   title,
                   style: textTheme.headlineMedium,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                 ),
               ),
             ],

@@ -372,6 +372,15 @@ class GamificationNotifier extends Notifier<GamificationState> {
     return true;
   }
 
+  /// Membelanjakan Bintang (mis. Toko Avatar). `false` bila saldo kurang.
+  bool spendStars(int amount) {
+    if (amount < 0 || state.stars < amount) return false;
+    final updated = state.copyWith(stars: state.stars - amount);
+    state = updated;
+    unawaited(_saveToDisk(updated));
+    return true;
+  }
+
   /// Membuka karakter Avatar baru menggunakan Bintang.
   bool unlockAvatar(AvatarCatalogItem avatar) {
     if (state.unlockedAvatarIds.contains(avatar.id)) {

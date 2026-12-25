@@ -1,19 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'ayah_hotspot_model.dart';
+import 'quran_page_model.dart';
 
-/// Status ketersediaan halaman Mushaf untuk skalabilitas penuh 1–604 (PRD Bab 2).
+/// Status ketersediaan halaman Mushaf (Fase 7: seluruh 604 halaman offline).
 enum MushafPageAvailability {
-  /// Terbundel langsung di dalam APK (MVP Juz 30: Halaman 582–604).
+  /// Terbundel langsung di dalam APK (`assets/quran/pages`).
   bundledOffline,
 
-  /// Diunduh secara lokal ke penyimpanan perangkat (siap ekspansi Juz 1–29).
-  downloadedLocal,
-
-  /// Belum diunduh (tersedia via on-demand download di masa depan).
-  availableOnDemand,
+  /// Data halaman sedang dimuat dari aset.
+  loading,
 }
 
-/// Representasi satu halaman Mushaf 15 Baris Standar Indonesia (indeks 1–604).
+/// Representasi satu halaman Mushaf 15 Baris (indeks 1–604).
 @immutable
 class MushafPageData {
   const MushafPageData({
@@ -22,8 +20,7 @@ class MushafPageData {
     required this.surahNameLatin,
     required this.surahNameArabic,
     required this.availability,
-    this.imageAsset,
-    this.localFilePath,
+    this.quran,
     this.hotspots = const [],
   }) : assert(
          pageNumber >= 1 && pageNumber <= 604,
@@ -35,39 +32,20 @@ class MushafPageData {
   final String surahNameLatin;
   final String surahNameArabic;
   final MushafPageAvailability availability;
-  final String? imageAsset;
-  final String? localFilePath;
+  final QuranPage? quran;
   final List<AyahHotspot> hotspots;
 
   bool get isReadyOffline =>
-      availability == MushafPageAvailability.bundledOffline ||
-      availability == MushafPageAvailability.downloadedLocal;
+      availability == MushafPageAvailability.bundledOffline && quran != null;
 
-  factory MushafPageData.fromBundledJson(Map<String, dynamic> json) {
-    final rawHotspots = (json['hotspots'] as List<dynamic>? ?? const []);
-    return MushafPageData(
-      pageNumber: json['pageNumber'] as int,
-      juzNumber: json['juzNumber'] as int,
-      surahNameLatin: json['surahNameLatin'] as String,
-      surahNameArabic: json['surahNameArabic'] as String,
-      imageAsset: json['imageAsset'] as String?,
-      availability: MushafPageAvailability.bundledOffline,
-      hotspots: rawHotspots
-          .map((item) => AyahHotspot.fromJson(item as Map<String, dynamic>))
-          .toList(growable: false),
-    );
-  }
-
-  /// Placeholder terstruktur untuk halaman 1–581 (Juz 1–29) agar arsitektur
-  /// mendukung penuh indeks 1–604 tanpa merombak struktur data.
-  factory MushafPageData.onDemandPlaceholder(int pageNumber) {
-    final estimatedJuz = (((pageNumber - 2) ~/ 20) + 1).clamp(1, 30);
+  /// Placeholder saat data halaman belum selesai dimuat.
+  factory MushafPageData.loading(int pageNumber, int juz) {
     return MushafPageData(
       pageNumber: pageNumber,
-      juzNumber: estimatedJuz,
-      surahNameLatin: 'Juz $estimatedJuz (Unduh Sesuai Kebutuhan)',
-      surahNameArabic: 'الجزء $estimatedJuz',
-      availability: MushafPageAvailability.availableOnDemand,
+      juzNumber: juz,
+      surahNameLatin: 'Memuat halaman $pageNumber...',
+      surahNameArabic: '',
+      availability: MushafPageAvailability.loading,
     );
   }
 }

@@ -6,6 +6,8 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import '../../mushaf/data/repositories/mushaf_repository.dart';
+import '../../mushaf/services/ayah_audio_cache.dart';
+import '../../mushaf/services/mushaf_audio_service.dart';
 
 /// Layanan mikrofon Open Mic & pemutaran contoh Ustadz / hasil rekaman anak.
 class OpenMicSessionService {
@@ -20,52 +22,160 @@ class OpenMicSessionService {
 
   DateTime? _recordStartTime;
   double _peakDb = -60.0;
+  int _ustadzPlayToken = 0;
 
   void Function(double normalizedLevel)? onAmplitudeLevel;
   void Function(bool playing)? onUstadzPlayingChanged;
   void Function(bool playing)? onRecordedPlayingChanged;
 
-  Future<void> playUstadzExample({
+  AudioPlayer? _ensureUstadzPlayer() {
+    if (_ustadzPlayer != null) return _ustadzPlayer;
+    try {
+      final p = AudioPlayer();
+      _ustadzPlayer = p;
+      _ustadzStateSub = p.playerStateStream.listen((st) {
+        final completed = st.processingState == ProcessingState.completed;
+        final active = st.playing && !completed;
+        onUstadzPlayingChanged?.call(active);
+      });
+      return p;
+    } on MissingPluginException {
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<AyahAudioPlayResult> playUstadzExample({
     required int surahNumber,
     required int ayahNumber,
     required double speed,
+    QariProfile qari = QariProfile.childFriendly,
   }) async {
+    final token = ++_ustadzPlayToken;
     await stopRecordedPlayback();
-    final asset = _repo.resolveAyahAudioAsset(
-      qari: QariProfile.childFriendly,
+    final player = _ensureUstadzPlayer();
+    if (player == null) {
+      return AyahAudioPlayResult.pluginUnavailable;
+    }
+
+    final bundledAsset = _repo.resolveBundledAyahMp3(
+      qari: qari,
       surahNumber: surahNumber,
       ayahNumber: ayahNumber,
     );
 
-    try {
-      if (_ustadzPlayer == null) {
-        final p = AudioPlayer();
-        _ustadzPlayer = p;
-        _ustadzStateSub = p.playerStateStream.listen((st) {
-          final active =
-              st.playing && st.processingState != ProcessingState.completed;
-          if (st.processingState == ProcessingState.completed) {
-            p.pause();
-          }
-          onUstadzPlayingChanged?.call(active);
-        });
+    if (bundledAsset != null) {
+      try {
+        await player.stop();
+        if (token != _ustadzPlayToken) {
+          return AyahAudioPlayResult.playedOfflineBundled;
+        }
+        await player.setVolume(1.0);
+        await player.setSpeed(speed);
+        await player.setAsset(bundledAsset);
+        await player.setLoopMode(LoopMode.off);
+
+        if (token != _ustadzPlayToken) {
+          return AyahAudioPlayResult.playedOfflineBundled;
+        }
+        onUstadzPlayingChanged?.call(true);
+        unawaited(
+          player.play().catchError((Object _) {
+            if (token == _ustadzPlayToken) {
+              onUstadzPlayingChanged?.call(false);
+            }
+          }),
+        );
+        return AyahAudioPlayResult.playedOfflineBundled;
+      } on MissingPluginException {
+        return AyahAudioPlayResult.pluginUnavailable;
+      } catch (_) {
+        // Lanjut coba streaming online bila terjadi kendala aset
       }
-      await _ustadzPlayer!.stop();
-      await _ustadzPlayer!.setSpeed(speed);
-      await _ustadzPlayer!.setAsset(asset);
-      await _ustadzPlayer!.play();
-    } on MissingPluginException {
-      // Aman di dalam widget test.
-    } catch (_) {
-      onUstadzPlayingChanged?.call(false);
     }
+
+    final cachedPath = await AyahAudioCache.cachedPath(
+      surahNumber,
+      ayahNumber,
+    );
+    if (cachedPath != null && token == _ustadzPlayToken) {
+      try {
+        await player.stop();
+        await player.setVolume(1.0);
+        await player.setSpeed(speed);
+        await player.setFilePath(cachedPath);
+        await player.setLoopMode(LoopMode.off);
+        if (token != _ustadzPlayToken) {
+          return AyahAudioPlayResult.playedOfflineBundled;
+        }
+        onUstadzPlayingChanged?.call(true);
+        unawaited(
+          player.play().catchError((Object _) {
+            if (token == _ustadzPlayToken) {
+              onUstadzPlayingChanged?.call(false);
+            }
+          }),
+        );
+        return AyahAudioPlayResult.playedOfflineBundled;
+      } on MissingPluginException {
+        return AyahAudioPlayResult.pluginUnavailable;
+      } catch (_) {
+        // Cache rusak: lanjut streaming online
+      }
+    }
+
+    final streamUrls = _repo.resolveStreamingAyahUrls(
+      qari: qari,
+      surahNumber: surahNumber,
+      ayahNumber: ayahNumber,
+    );
+
+    for (final url in streamUrls) {
+      if (token != _ustadzPlayToken) {
+        return AyahAudioPlayResult.playedOnlineStream;
+      }
+      try {
+        await player.stop();
+        await player.setVolume(1.0);
+        await player.setSpeed(speed);
+        await player
+            .setUrl(url)
+            .timeout(const Duration(milliseconds: 6000));
+        AyahAudioCache.cacheInBackground(surahNumber, ayahNumber, url);
+        await player.setLoopMode(LoopMode.off);
+
+        if (token != _ustadzPlayToken) {
+          return AyahAudioPlayResult.playedOnlineStream;
+        }
+        onUstadzPlayingChanged?.call(true);
+        unawaited(
+          player.play().catchError((Object _) {
+            if (token == _ustadzPlayToken) {
+              onUstadzPlayingChanged?.call(false);
+            }
+          }),
+        );
+        return AyahAudioPlayResult.playedOnlineStream;
+      } on MissingPluginException {
+        return AyahAudioPlayResult.pluginUnavailable;
+      } catch (_) {
+        // Coba URL cadangan berikutnya
+      }
+    }
+
+    onUstadzPlayingChanged?.call(false);
+    return AyahAudioPlayResult.unavailableOffline;
   }
 
   Future<void> stopUstadzExample() async {
+    _ustadzPlayToken++;
     try {
       await _ustadzPlayer?.stop();
       onUstadzPlayingChanged?.call(false);
-    } catch (_) {}
+    } catch (_) {
+      onUstadzPlayingChanged?.call(false);
+    }
   }
 
   Future<bool> startOpenMicRecording() async {
@@ -103,7 +213,6 @@ class OpenMicSessionService {
           .listen((amp) {
             final db = amp.current;
             if (db > _peakDb) _peakDb = db;
-            // Konversi -50..0 dB ke skala 0.08..1.0 untuk visualisasi batang suara
             final normalized = ((db + 50.0) / 50.0).clamp(0.08, 1.0);
             onAmplitudeLevel?.call(normalized);
           });
@@ -145,17 +254,20 @@ class OpenMicSessionService {
         final rp = AudioPlayer();
         _recordedPlayer = rp;
         _recordedStateSub = rp.playerStateStream.listen((st) {
-          final active =
-              st.playing && st.processingState != ProcessingState.completed;
-          if (st.processingState == ProcessingState.completed) {
-            rp.pause();
-          }
+          final completed = st.processingState == ProcessingState.completed;
+          final active = st.playing && !completed;
           onRecordedPlayingChanged?.call(active);
         });
       }
       await _recordedPlayer!.stop();
+      await _recordedPlayer!.setVolume(1.0);
       await _recordedPlayer!.setFilePath(filePath);
-      await _recordedPlayer!.play();
+      onRecordedPlayingChanged?.call(true);
+      unawaited(
+        _recordedPlayer!.play().catchError((Object _) {
+          onRecordedPlayingChanged?.call(false);
+        }),
+      );
     } on MissingPluginException {
       // Aman di widget test.
     } catch (_) {
@@ -171,6 +283,7 @@ class OpenMicSessionService {
   }
 
   Future<void> dispose() async {
+    _ustadzPlayToken++;
     await _ampSub?.cancel();
     await _ustadzStateSub?.cancel();
     await _recordedStateSub?.cancel();

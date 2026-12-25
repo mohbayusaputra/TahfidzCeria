@@ -37,11 +37,11 @@ class HafidzCeriaApp extends ConsumerWidget {
       routerConfig: router,
       builder: (context, child) {
         final mediaQuery = MediaQuery.of(context);
-        // Jaga skala font sistem agar tetap ramah keterbacaan tanpa memecah kata
-        // di layar lengkung (misal ColorOS Large Font 1.15x-1.35x).
-        final clampedScaler = mediaQuery.textScaler.clamp(
-          minScaleFactor: 0.90,
-          maxScaleFactor: 1.12,
+        // Jaga skala font sistem Android agar tetap ramah keterbacaan tanpa
+        // merusak tata letak atau memecah kata di HP Android (0.9x - 1.15x).
+        final clampedScaler = MediaQuery.textScalerOf(context).clamp(
+          minScaleFactor: 0.9,
+          maxScaleFactor: 1.15,
         );
         return MediaQuery(
           data: mediaQuery.copyWith(textScaler: clampedScaler),

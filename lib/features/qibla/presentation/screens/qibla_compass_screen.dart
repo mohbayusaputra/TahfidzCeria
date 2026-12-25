@@ -60,8 +60,7 @@ class QiblaCompassScreen extends ConsumerWidget {
               child: Text(
                 'Kompas Arah Kiblat',
                 style: textTheme.headlineMedium,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                softWrap: true,
               ),
             ),
             BouncyTapWrapper(

@@ -16,6 +16,28 @@ class UstadzNgajiScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen<int>(
+      ustadzNgajiProvider.select((s) => s.audioNoticeSerial),
+      (prev, next) {
+        if (prev == next) return;
+        final msg = ref.read(ustadzNgajiProvider).audioNoticeMessage;
+        if (msg == null || msg.isEmpty || !context.mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: AppColors.textPrimary,
+              duration: const Duration(seconds: 4),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              content: Text(msg),
+            ),
+          );
+      },
+    );
+
     final state = ref.watch(ustadzNgajiProvider);
     final notifier = ref.read(ustadzNgajiProvider.notifier);
     final lesson = state.currentLesson;
@@ -67,8 +89,11 @@ class UstadzNgajiScreen extends ConsumerWidget {
                       notifier,
                     ),
                     child: Container(
-                      height: 48,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      constraints: const BoxConstraints(minHeight: 48),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.surfaceCard,
                         borderRadius: BorderRadius.circular(16),
@@ -87,25 +112,26 @@ class UstadzNgajiScreen extends ConsumerWidget {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Column(
+                              mainAxisSize: MainAxisSize.min,
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   '${lesson.surahName} • Ayat ${lesson.ayahNumber}',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                   style: textTheme.titleMedium?.copyWith(
-                                    height: 1.1,
+                                    height: 1.15,
                                   ),
                                 ),
+                                const SizedBox(height: 2),
                                 Text(
                                   state.sourceMushafPage != null
                                       ? 'Dari Mushaf Hal. ${state.sourceMushafPage} • Ketuk ganti ayat'
-                                      : 'Ketuk untuk pilih ayat mana saja di Juz 30',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                      : 'Ketuk untuk pilih ayat latihan',
+                                  softWrap: true,
                                   style: textTheme.bodyMedium?.copyWith(
-                                    fontSize: 10.5,
+                                    fontSize: 11,
+                                    height: 1.2,
                                   ),
                                 ),
                               ],
@@ -195,8 +221,8 @@ class UstadzNgajiScreen extends ConsumerWidget {
                           Flexible(
                             child: Text(
                               'Studio Lafal Huruf & Kata →',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              softWrap: true,
+                              textAlign: TextAlign.center,
                               style: textTheme.bodyMedium?.copyWith(
                                 fontSize: 12,
                                 color: AppColors.textPrimary,
@@ -345,12 +371,13 @@ class UstadzNgajiScreen extends ConsumerWidget {
                               ),
                               subtitle: Text(
                                 h.arabicSnippet,
-                                maxLines: 1,
+                                maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 textDirection: TextDirection.rtl,
                                 style: const TextStyle(
                                   fontFamily: 'Amiri',
                                   fontSize: 18,
+                                  height: 1.6,
                                 ),
                               ),
                               onTap: () {
@@ -826,10 +853,10 @@ class _ModeNgajiOpenMicTab extends StatelessWidget {
                     textDirection: TextDirection.rtl,
                     style: const TextStyle(
                       fontFamily: 'Amiri',
-                      fontSize: 30,
+                      fontSize: 28,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
-                      height: 1.6,
+                      height: 1.75,
                     ),
                   )
                 else

@@ -3,24 +3,50 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
-import '../../../../core/widgets/curved_safe_scaffold.dart';
 import '../../../ustadz_ngaji/providers/ustadz_ngaji_provider.dart';
 import '../../data/models/ayah_hotspot_model.dart';
 import '../../data/repositories/mushaf_repository.dart';
 import '../../domain/mushaf_session_state.dart';
 import '../../providers/mushaf_providers.dart';
-import '../widgets/book_flip_rtl_pager.dart';
+import '../widgets/mushaf_flipbook.dart';
+import '../widgets/mushaf_hafalan_page.dart';
 import '../widgets/mushaf_tahfidz_dock.dart';
 import '../widgets/mushaf_top_toolbar.dart';
+import '../widgets/murottal_widgets.dart';
+import '../widgets/mushaf_translation_panel.dart';
 import '../widgets/tajwid_legend_bar.dart';
 
-/// Layar utama Mushaf 15 Baris Standar Indonesia (Fase 5A: Tajwid Warna,
-/// Legenda, Page-Curl RTL Realistis, & Integrasi langsung Mode Ustadz/Ngaji).
+/// Layar utama Mushaf 15 Baris Standar Indonesia (30 Juz Penuh, 604 Halaman):
+/// - Portrait: 1 halaman tunggal penuh (~88–95% tinggi & lebar layar).
+/// - Landscape: 2 halaman RTL berdampingan.
+/// - Header & kontrol bawah super ringkas dengan dukungan tap-to-toggle layar penuh.
 class MushafScreen extends ConsumerWidget {
   const MushafScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen<int>(
+      mushafSessionProvider.select((s) => s.audioNoticeSerial),
+      (prev, next) {
+        if (prev == next) return;
+        final msg = ref.read(mushafSessionProvider).audioNoticeMessage;
+        if (msg == null || msg.isEmpty || !context.mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: AppColors.textPrimary,
+              duration: const Duration(seconds: 4),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              content: Text(msg),
+            ),
+          );
+      },
+    );
+
     final session = ref.watch(mushafSessionProvider);
     final notifier = ref.read(mushafSessionProvider.notifier);
     final repo = ref.watch(mushafRepositoryProvider);
@@ -30,27 +56,29 @@ class MushafScreen extends ConsumerWidget {
         : AppColors.background;
 
     if (!session.isInitialized) {
-      return CurvedSafeScaffold(
+      return Scaffold(
         backgroundColor: bgColor,
-        body: const Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.auto_stories_rounded,
-                size: 48,
-                color: AppColors.primary,
-              ),
-              SizedBox(height: 12),
-              Text(
-                'Membuka Mushaf Juz 30...',
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 16,
-                  color: AppColors.textPrimary,
+        body: const SafeArea(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.auto_stories_rounded,
+                  size: 48,
+                  color: AppColors.primary,
                 ),
-              ),
-            ],
+                SizedBox(height: 12),
+                Text(
+                  'Membuka Mushaf 30 Juz...',
+                  style: TextStyle(
+                    fontFamily: 'Fredoka',
+                    fontSize: 16,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -61,132 +89,239 @@ class MushafScreen extends ConsumerWidget {
     final isCurrentMemorized =
         selected != null && session.memorizedAyahKeys.contains(selected.ayahKey);
 
-    return CurvedSafeScaffold(
+    return Scaffold(
       backgroundColor: bgColor,
-      horizontalPadding: CurvedSafePadding.horizontalMin,
-      verticalPadding: 8.0,
-      body: OrientationBuilder(
-        builder: (context, orientation) {
-          final isLandscape = orientation == Orientation.landscape;
+      body: SafeArea(
+        child: OrientationBuilder(
+          builder: (context, orientation) {
+            final isLandscape = orientation == Orientation.landscape;
+            final showChrome = session.isControlsVisible;
 
-          return Column(
-            children: [
-              MushafTopToolbar(
-                pageData: currentPageData,
-                isLandscape: isLandscape,
-                paperTheme: session.paperTheme,
-                tajwidColorMode: session.tajwidColorMode,
-                hideVersesMode: session.hideVersesMode,
-                hasPeekedVerses: session.peekedHotspotIds.isNotEmpty,
-                onToggleTajwidColor: notifier.toggleTajwidColorMode,
-                onToggleHideVerses: notifier.toggleHideVersesMode,
-                onCloseAllPeeked: notifier.closeAllPeekedVerses,
-                onOpenPageJumpPicker: () =>
-                    _showPageJumpSheet(context, ref, session.currentPage),
-                onOpenDisplaySettings: () =>
-                    _showDisplayAndAudioSettingsSheet(context),
-              ),
-              if (session.tajwidColorMode) ...[
-                const SizedBox(height: 6),
-                TajwidLegendBar(isDark: session.paperTheme.isDark),
-              ],
-              SizedBox(height: isLandscape ? 4 : 6),
-              Expanded(
-                child: BookFlipRtlPager(
-                  isLandscape: isLandscape,
-                  currentPage: session.currentPage,
-                  use3dPageFlip: session.use3dPageFlip,
-                  tajwidColorMode: session.tajwidColorMode,
-                  isZoomLocked: session.isZoomedOrMultiTouch,
-                  paperTheme: session.paperTheme,
-                  hideVersesMode: session.hideVersesMode,
-                  peekedHotspotIds: session.peekedHotspotIds,
-                  memorizedAyahKeys: session.memorizedAyahKeys,
-                  selectedHotspotId: selected?.id,
-                  pageResolver: repo.getPageSync,
-                  onPageChanged: notifier.setPage,
-                  onTapHotspot: notifier.onTapHotspot,
-                  onZoomStateChanged: notifier.setZoomedOrMultiTouch,
-                ),
-              ),
-              SizedBox(height: isLandscape ? 4 : 6),
-              MushafTahfidzDock(
-                isLandscape: isLandscape,
-                currentPage: session.currentPage,
-                paperTheme: session.paperTheme,
-                isPlayingAudio: session.isPlayingAudio,
-                isRangeLoopActive: session.isRangeLoopActive,
-                repeatCount: session.repeatCount,
-                isCurrentAyahMemorized: isCurrentMemorized,
-                selectedHotspot: selected,
-                rangeStartAyah: session.rangeStartAyah,
-                rangeEndAyah: session.rangeEndAyah,
-                onNextMushafPage: () => notifier.setPage(
-                  isLandscape
-                      ? (session.currentPage + 2).clamp(
-                          MushafRepository.juz30StartPage,
-                          MushafRepository.juz30EndPage,
-                        )
-                      : session.currentPage + 1,
-                ),
-                onPrevMushafPage: () => notifier.setPage(
-                  isLandscape
-                      ? (session.currentPage - 2).clamp(
-                          MushafRepository.juz30StartPage,
-                          MushafRepository.juz30EndPage,
-                        )
-                      : session.currentPage - 1,
-                ),
-                onTogglePlayPause: notifier.togglePlayPauseCurrent,
-                onCycleRepeat: notifier.cycleRepeatCount,
-                onOpenRangeRepeatDialog: () => _showRangeRepeatDialog(
-                  context,
-                  ref,
-                  currentPageData.hotspots,
-                  selected,
-                ),
-                onOpenUstadzNgajiForAyah: () {
-                  notifier.stopAudio();
-                  final targetHotspot =
-                      selected ??
-                      (currentPageData.hotspots.isNotEmpty
-                          ? currentPageData.hotspots.first
-                          : null);
-                  if (targetHotspot != null) {
-                    ref
-                        .read(ustadzNgajiProvider.notifier)
-                        .openFromMushafHotspot(
-                          pageNumber: session.currentPage,
-                          hotspot: targetHotspot,
-                        );
-                  }
-                  context.push('/ustadz-ngaji');
-                },
-                onToggleMemorized: () async {
-                  final added = await notifier.toggleMemorizedCurrentAyah();
-                  if (!context.mounted || selected == null) return;
-                  ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(
-                      SnackBar(
-                        behavior: SnackBarBehavior.floating,
-                        backgroundColor: AppColors.textPrimary,
-                        duration: const Duration(seconds: 2),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        content: Text(
-                          added
-                              ? 'MasyaAllah! ${selected.surahNameLatin} Ayat ${selected.ayahNumber} ditandai Hafal (+5 ⭐ & masuk Mini-Game)!'
-                              : 'Status hafal ${selected.surahNameLatin} Ayat ${selected.ayahNumber} dibatalkan.',
-                        ),
+            return Column(
+              children: [
+                if (showChrome) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 2),
+                    child: MushafTopToolbar(
+                      pageData: currentPageData,
+                      isLandscape: isLandscape,
+                      paperTheme: session.paperTheme,
+                      tajwidColorMode: session.tajwidColorMode,
+                      hideVersesMode: session.hideVersesMode,
+                      hasPeekedVerses: session.peekedHotspotIds.isNotEmpty,
+                      showTranslationPanel: session.showTranslationPanel,
+                      onToggleTajwidColor: notifier.toggleTajwidColorMode,
+                      onToggleHideVerses: notifier.toggleHideVersesMode,
+                      onCloseAllPeeked: notifier.closeAllPeekedVerses,
+                      onToggleTranslationPanel: notifier.toggleTranslationPanel,
+                      onHideControls: notifier.toggleControlsVisibility,
+                      onOpenPageJumpPicker: () =>
+                          _showPageJumpSheet(context, ref, session.currentPage),
+                      onOpenDisplaySettings: () =>
+                          _showDisplayAndAudioSettingsSheet(context),
+                    ),
+                  ),
+                  if (session.tajwidColorMode)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
+                      child: TajwidLegendBar(isDark: session.paperTheme.isDark),
+                    ),
+                ],
+
+                Expanded(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ValueListenableBuilder<int>(
+                        valueListenable: repo.revision,
+                        builder: (context, revision, _) {
+                          return MushafFlipbook(
+                            isLandscape: isLandscape,
+                            currentPage: session.currentPage,
+                            enableCurl: session.use3dPageFlip,
+                            contentVersion: Object.hash(
+                              revision,
+                              session.paperTheme,
+                              session.tajwidColorMode,
+                              session.hideVersesMode,
+                              session.showKeywordColumn,
+                              showChrome,
+                            ),
+                            backgroundColor: bgColor,
+                            paperColor: session.paperTheme.paperColor,
+                            isDark: session.paperTheme.isDark,
+                            isZoomLocked: session.isZoomedOrMultiTouch,
+                            onZoomStateChanged: notifier.setZoomedOrMultiTouch,
+                            onFlipSound: notifier.playFlipSound,
+                            onPageChanged: (p) =>
+                                notifier.setPage(p, playSfx: false),
+                            pageBuilder: (ctx, page) => Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: isLandscape ? 8 : 7,
+                                vertical: 2,
+                              ),
+                              child: MushafHafalanPage(
+                                pageData: repo.getPageSync(page),
+                                paperTheme: session.paperTheme,
+                                tajwidColorMode: session.tajwidColorMode,
+                                hideVersesMode: session.hideVersesMode,
+                                showKeywordColumn: session.showKeywordColumn,
+                                peekedHotspotIds: session.peekedHotspotIds,
+                                memorizedAyahKeys: session.memorizedAyahKeys,
+                                selectedAyahKey: selected?.ayahKey,
+                                surahResolver: repo.surahByNumber,
+                                onTapHotspot: notifier.onTapHotspot,
+                                onTapEmptyArea:
+                                    notifier.toggleControlsVisibility,
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                    );
-                },
-              ),
-            ],
-          );
-        },
+                      const Positioned(
+                        bottom: 10,
+                        left: 12,
+                        child: MurottalEntryButton(followMushaf: true),
+                      ),
+                      if (!showChrome)
+                        Positioned(
+                          top: 6,
+                          right: 12,
+                          child: Material(
+                            color: Colors.black.withValues(alpha: 0.65),
+                            borderRadius: BorderRadius.circular(999),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(999),
+                              onTap: () => notifier.setControlsVisible(true),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.close_fullscreen_rounded,
+                                      size: 14,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      'Hal. ${session.currentPage} • Tampilkan Kontrol',
+                                      style: const TextStyle(
+                                        fontFamily: 'Fredoka',
+                                        fontSize: 11,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+
+                const MurottalMiniPlayer(),
+                if (showChrome && session.showTranslationPanel)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
+                    child: AnimatedSize(
+                      duration: const Duration(milliseconds: 200),
+                      alignment: Alignment.bottomCenter,
+                      child: MushafTranslationPanel(
+                        pageData: currentPageData,
+                        selectedHotspot: selected,
+                        paperTheme: session.paperTheme,
+                        murajaahChecks: session.murajaahChecks,
+                        isLandscape: isLandscape,
+                        onToggleCheck: notifier.toggleMurajaahCheck,
+                        onClose: notifier.toggleTranslationPanel,
+                      ),
+                    ),
+                  ),
+
+                if (showChrome)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 2, 12, 4),
+                    child: MushafTahfidzDock(
+                      isLandscape: isLandscape,
+                      currentPage: session.currentPage,
+                      paperTheme: session.paperTheme,
+                      isPlayingAudio: session.isPlayingAudio,
+                      isRangeLoopActive: session.isRangeLoopActive,
+                      repeatCount: session.repeatCount,
+                      isCurrentAyahMemorized: isCurrentMemorized,
+                      selectedHotspot: selected,
+                      rangeStartAyah: session.rangeStartAyah,
+                      rangeEndAyah: session.rangeEndAyah,
+                      onNextMushafPage: () => notifier.setPage(
+                        isLandscape
+                            ? ((session.currentPage - 1) ~/ 2) * 2 + 3
+                            : session.currentPage + 1,
+                      ),
+                      onPrevMushafPage: () => notifier.setPage(
+                        isLandscape
+                            ? ((session.currentPage - 1) ~/ 2) * 2 - 1
+                            : session.currentPage - 1,
+                      ),
+                      onTogglePlayPause: notifier.togglePlayPauseCurrent,
+                      onCycleRepeat: notifier.cycleRepeatCount,
+                      onOpenRangeRepeatDialog: () => _showRangeRepeatDialog(
+                        context,
+                        ref,
+                        currentPageData.hotspots,
+                        selected,
+                      ),
+                      onOpenUstadzNgajiForAyah: () {
+                        notifier.stopAudio();
+                        final targetHotspot =
+                            selected ??
+                            (currentPageData.hotspots.isNotEmpty
+                                ? currentPageData.hotspots.first
+                                : null);
+                        if (targetHotspot != null) {
+                          ref
+                              .read(ustadzNgajiProvider.notifier)
+                              .openFromMushafHotspot(
+                                pageNumber: session.currentPage,
+                                hotspot: targetHotspot,
+                                pageHotspots: currentPageData.hotspots,
+                              );
+                        }
+                        context.push('/ustadz-ngaji');
+                      },
+                      onToggleMemorized: () async {
+                        final added =
+                            await notifier.toggleMemorizedCurrentAyah();
+                        if (!context.mounted || selected == null) return;
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            SnackBar(
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: AppColors.textPrimary,
+                              duration: const Duration(seconds: 2),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              content: Text(
+                                added
+                                    ? 'MasyaAllah! ${selected.surahNameLatin} Ayat ${selected.ayahNumber} ditandai Hafal (+5 ⭐ & masuk Mini-Game)!'
+                                    : 'Status hafal ${selected.surahNameLatin} Ayat ${selected.ayahNumber} dibatalkan.',
+                              ),
+                            ),
+                          );
+                      },
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -196,90 +331,197 @@ class MushafScreen extends ConsumerWidget {
     WidgetRef ref,
     int activePage,
   ) {
-    final pages = ref.read(mushafRepositoryProvider).getBundledJuz30PagesSync();
+    final repo = ref.read(mushafRepositoryProvider);
+    final surahs = repo.surahs;
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (sheetCtx) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: CurvedSafePadding.horizontalMin,
-              vertical: 16,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Pilih Halaman Juz 30 (Hal. 582–604)',
-                  style: Theme.of(context).textTheme.titleLarge,
+        void jump(int page) {
+          Navigator.of(sheetCtx).pop();
+          ref.read(mushafSessionProvider.notifier).setPage(page);
+        }
+
+        final pageController = TextEditingController();
+        return DefaultTabController(
+          length: 3,
+          child: SafeArea(
+            child: SizedBox(
+              height: MediaQuery.of(sheetCtx).size.height * 0.78,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: CurvedSafePadding.horizontalMin,
+                  vertical: 14,
                 ),
-                const SizedBox(height: 12),
-                Expanded(
-                  child: ListView.separated(
-                    itemCount: pages.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 8),
-                    itemBuilder: (ctx, idx) {
-                      final page = pages[pages.length - 1 - idx];
-                      final isSelected = page.pageNumber == activePage;
-                      return ListTile(
-                        tileColor: isSelected
-                            ? AppColors.primarySoft
-                            : AppColors.surfaceCard,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          side: BorderSide(
-                            color: isSelected
-                                ? AppColors.primary
-                                : AppColors.cardBorder,
-                            width: 1.5,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Lompat ke... (604 Halaman, 30 Juz)',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    const TabBar(
+                      tabs: [
+                        Tab(text: 'Surah'),
+                        Tab(text: 'Juz'),
+                        Tab(text: 'Halaman'),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Expanded(
+                      child: TabBarView(
+                        children: [
+                          ListView.builder(
+                            itemCount: surahs.length,
+                            itemBuilder: (ctx, i) {
+                              final s = surahs[i];
+                              final isHere =
+                                  activePage >= s.startPage &&
+                                  activePage <= s.endPage;
+                              return ListTile(
+                                dense: true,
+                                selected: isHere,
+                                leading: CircleAvatar(
+                                  radius: 16,
+                                  backgroundColor: AppColors.secondarySoft,
+                                  child: Text(
+                                    '${s.number}',
+                                    style: const TextStyle(
+                                      fontFamily: 'Fredoka',
+                                      fontSize: 12,
+                                      color: AppColors.textPrimary,
+                                    ),
+                                  ),
+                                ),
+                                title: Text(
+                                  s.latin,
+                                  style: const TextStyle(
+                                    fontFamily: 'Fredoka',
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                subtitle: Text(
+                                  '${s.meaningId} • ${s.verses} ayat • Hal. ${s.startPage}',
+                                ),
+                                trailing: Text(
+                                  s.arabic,
+                                  textDirection: TextDirection.rtl,
+                                  style: const TextStyle(
+                                    fontFamily: kMushafFont,
+                                    fontSize: 20,
+                                  ),
+                                ),
+                                onTap: () => jump(s.startPage),
+                              );
+                            },
                           ),
-                        ),
-                        leading: CircleAvatar(
-                          backgroundColor: isSelected
-                              ? AppColors.primary
-                              : AppColors.secondarySoft,
-                          child: Text(
-                            '${page.pageNumber}',
-                            style: TextStyle(
-                              fontFamily: 'Fredoka',
-                              fontSize: 13,
-                              color: isSelected
-                                  ? Colors.white
-                                  : AppColors.textPrimary,
+                          GridView.builder(
+                            gridDelegate:
+                                const SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 105,
+                                  mainAxisExtent: 64,
+                                  mainAxisSpacing: 8,
+                                  crossAxisSpacing: 8,
+                                ),
+                            itemCount: 30,
+                            itemBuilder: (ctx, index) {
+                              final j = index + 1;
+                              final startPg =
+                                  MushafRepository.juzStartPages[index];
+                              final isCurrJuz =
+                                  MushafRepository.juzForPage(activePage) == j;
+                              return InkWell(
+                                borderRadius: BorderRadius.circular(14),
+                                onTap: () => jump(startPg),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: isCurrJuz
+                                        ? AppColors.primarySoft
+                                        : AppColors.surfaceCard,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: isCurrJuz
+                                          ? AppColors.primary
+                                          : AppColors.cardBorder,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          'Juz $j',
+                                          style: const TextStyle(
+                                            fontFamily: 'Fredoka',
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 13.5,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          'Hal. $startPg',
+                                          style: const TextStyle(fontSize: 11),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                const SizedBox(height: 12),
+                                TextField(
+                                  controller: pageController,
+                                  keyboardType: TextInputType.number,
+                                  decoration: InputDecoration(
+                                    labelText: 'Nomor halaman (1–604)',
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                  ),
+                                  onSubmitted: (v) {
+                                    final n = int.tryParse(v);
+                                    if (n != null && n >= 1 && n <= 604) {
+                                      jump(n);
+                                    }
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    final n = int.tryParse(pageController.text);
+                                    if (n != null && n >= 1 && n <= 604) {
+                                      jump(n);
+                                    }
+                                  },
+                                  child: const Text('Buka Halaman'),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                        title: Text(
-                          page.surahNameLatin,
-                          style: const TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        trailing: Text(
-                          page.surahNameArabic,
-                          textDirection: TextDirection.rtl,
-                          style: const TextStyle(
-                            fontFamily: 'Amiri',
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        onTap: () {
-                          Navigator.of(sheetCtx).pop();
-                          ref
-                              .read(mushafSessionProvider.notifier)
-                              .setPage(page.pageNumber);
-                        },
-                      );
-                    },
-                  ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         );
@@ -439,57 +681,64 @@ class _MushafSettingsSheet extends ConsumerWidget {
 
             Text('Tema Kertas Mushaf:', style: textTheme.titleMedium),
             const SizedBox(height: 8),
-            Row(
-              children: MushafPaperTheme.values.map((theme) {
-                final selected = session.paperTheme == theme;
-                return Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
-                      onTap: () => notifier.setPaperTheme(theme),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: theme.paperColor,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: selected
-                                ? AppColors.primary
-                                : theme.borderColor,
-                            width: selected ? 2.5 : 1.5,
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: MushafPaperTheme.values.map((theme) {
+                  final selected = session.paperTheme == theme;
+                  return Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(16),
+                        onTap: () => notifier.setPaperTheme(theme),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 12,
+                            horizontal: 6,
                           ),
-                        ),
-                        child: Column(
-                          children: [
-                            Icon(
-                              theme.isDark
-                                  ? Icons.nightlight_round
-                                  : Icons.wb_sunny_rounded,
-                              size: 20,
-                              color: theme.isDark
-                                  ? AppColors.secondary
-                                  : AppColors.accent,
+                          decoration: BoxDecoration(
+                            color: theme.paperColor,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: selected
+                                  ? AppColors.primary
+                                  : theme.borderColor,
+                              width: selected ? 2.5 : 1.5,
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              theme.label,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontFamily: 'Fredoka',
-                                fontSize: 12,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                theme.isDark
+                                    ? Icons.nightlight_round
+                                    : Icons.wb_sunny_rounded,
+                                size: 20,
                                 color: theme.isDark
-                                    ? Colors.white
-                                    : AppColors.textPrimary,
+                                    ? AppColors.secondary
+                                    : AppColors.accent,
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 4),
+                              Text(
+                                theme.label,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Fredoka',
+                                  fontSize: 12,
+                                  color: theme.isDark
+                                      ? Colors.white
+                                      : AppColors.textPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              }).toList(),
+                  );
+                }).toList(),
+              ),
             ),
             const SizedBox(height: 16),
 
@@ -538,19 +787,17 @@ class _MushafSettingsSheet extends ConsumerWidget {
             }),
             const SizedBox(height: 8),
 
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: Text('Kecepatan Baca:', style: textTheme.titleMedium),
-                ),
+                Text('Kecepatan Baca:', style: textTheme.titleMedium),
                 for (final spd in const [0.75, 1.0, 1.25])
-                  Padding(
-                    padding: const EdgeInsets.only(left: 6),
-                    child: ChoiceChip(
-                      label: Text('${spd}x'),
-                      selected: session.playbackSpeed == spd,
-                      onSelected: (_) => notifier.setPlaybackSpeed(spd),
-                    ),
+                  ChoiceChip(
+                    label: Text('${spd}x'),
+                    selected: session.playbackSpeed == spd,
+                    onSelected: (_) => notifier.setPlaybackSpeed(spd),
                   ),
               ],
             ),
@@ -570,6 +817,34 @@ class _MushafSettingsSheet extends ConsumerWidget {
               ),
               value: session.tajwidColorMode,
               onChanged: (_) => notifier.toggleTajwidColorMode(),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text(
+                'Kolom Kata Kunci Ayat',
+                style: TextStyle(
+                  fontFamily: 'Fredoka',
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: const Text(
+                'Potongan awal ayat + nomor ayat di samping halaman',
+              ),
+              value: session.showKeywordColumn,
+              onChanged: (_) => notifier.toggleKeywordColumn(),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text(
+                'Panel Terjemahan & Ceklis Murajaah',
+                style: TextStyle(
+                  fontFamily: 'Fredoka',
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: const Text('Terjemahan Indonesia di bawah halaman'),
+              value: session.showTranslationPanel,
+              onChanged: (_) => notifier.toggleTranslationPanel(),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,

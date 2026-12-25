@@ -105,10 +105,9 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
       _player = p;
       _playerSub = p.playerStateStream.listen((st) {
         if (!ref.mounted) return;
-        final active =
-            st.playing && st.processingState != ProcessingState.completed;
-        if (st.processingState == ProcessingState.completed) {
-          p.pause();
+        final completed = st.processingState == ProcessingState.completed;
+        final active = st.playing && !completed;
+        if (completed) {
           state = state.copyWith(isPlaying: false, clearPlayingId: true);
         } else if (state.isPlaying != active) {
           state = state.copyWith(isPlaying: active);
@@ -158,37 +157,50 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
     state = state.copyWith(repeatThreeTimes: !state.repeatThreeTimes);
   }
 
-  Future<void> togglePlayDua(DuaItem dua) async {
+  Future<bool> togglePlayDua(DuaItem dua) async {
     if (state.isPlaying && state.playingDuaId == dua.id) {
       await stopAudio();
-      return;
+      return true;
     }
 
-    final resolvedAsset = dua.hasDedicatedAudio
-        ? dua.audioAsset
-        : 'assets/audio/murottal/fallback_child.wav';
+    if (!dua.hasDedicatedAudio) {
+      await stopAudio();
+      return false;
+    }
 
     state = state.copyWith(playingDuaId: dua.id, isPlaying: true);
     final player = _ensurePlayer();
     if (player == null) {
-      return;
+      return true;
     }
 
     try {
       await player.stop();
-      final count = (state.repeatThreeTimes && dua.hasDedicatedAudio) ? 3 : 1;
-      final sources = List<AudioSource>.generate(
-        count,
-        (_) => AudioSource.asset(resolvedAsset),
-      );
-      await player.setAudioSources(sources);
+      await player.setVolume(1.0);
+      if (state.repeatThreeTimes) {
+        final sources = List<AudioSource>.generate(
+          3,
+          (_) => AudioSource.asset(dua.audioAsset),
+        );
+        await player.setAudioSources(sources);
+      } else {
+        await player.setAsset(dua.audioAsset);
+      }
       await player.setLoopMode(LoopMode.off);
-      await player.play();
+      unawaited(
+        player.play().catchError((Object _) {
+          if (ref.mounted) {
+            state = state.copyWith(isPlaying: false, clearPlayingId: true);
+          }
+        }),
+      );
+      return true;
     } on MissingPluginException {
-      // Aman di widget test.
+      return true;
     } catch (_) {
-      if (!ref.mounted) return;
+      if (!ref.mounted) return false;
       state = state.copyWith(isPlaying: false, clearPlayingId: true);
+      return false;
     }
   }
 

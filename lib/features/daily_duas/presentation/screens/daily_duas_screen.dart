@@ -107,15 +107,13 @@ class DailyDuasScreen extends ConsumerWidget {
                                 ? 'Hasil Pencarian Doa'
                                 : state.selectedCategory.label),
                       style: textTheme.headlineMedium?.copyWith(fontSize: 20),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                     ),
                     Text(
                       showCategoryGrid
                           ? 'Pilih kategori bergambar untuk mulai menghafal!'
                           : 'Ketuk judul untuk detail • Centang bila sudah hafal',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: textTheme.bodyMedium?.copyWith(fontSize: 12),
                     ),
                   ],
@@ -168,20 +166,19 @@ class DailyDuasScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Flexible(
-                            child: Text(
-                              'Progres Hafalan Doamu',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textTheme.titleMedium?.copyWith(
-                                fontSize: 14.5,
-                              ),
+                          Text(
+                            'Progres Hafalan Doamu',
+                            softWrap: true,
+                            style: textTheme.titleMedium?.copyWith(
+                              fontSize: 14.5,
                             ),
                           ),
-                          const SizedBox(width: 6),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,
@@ -277,16 +274,16 @@ class DailyDuasScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
             children: [
-              Flexible(
-                child: Text(
-                  'Pilih Kategori Doa',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleLarge?.copyWith(fontSize: 17.5),
-                ),
+              Text(
+                'Pilih Kategori Doa',
+                softWrap: true,
+                style: textTheme.titleLarge?.copyWith(fontSize: 17.5),
               ),
               TextButton.icon(
                 onPressed: () => notifier.openCategory(DuaCategory.all),
@@ -346,11 +343,10 @@ class DailyDuasScreen extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Baris Navigasi Kembali ke Semua Kategori + Filter Status Hafal
-        SizedBox(
-          height: 38,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
+        // Baris Navigasi Kembali ke Semua Kategori + Filter Status Hafal (Tinggi Adaptif)
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
             children: [
               if (!hasActiveSearch)
                 Padding(
@@ -467,18 +463,16 @@ class DailyDuasScreen extends ConsumerWidget {
                                       children: [
                                         Text(
                                           '${dua.number}. ${dua.title}',
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
+                                          softWrap: true,
                                           style: textTheme.titleLarge?.copyWith(
                                             fontSize: 15.5,
-                                            height: 1.2,
+                                            height: 1.25,
                                           ),
                                         ),
                                         const SizedBox(height: 3),
                                         Text(
                                           '${dua.category.label} • ${dua.sourceNote}',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
+                                          softWrap: true,
                                           style: textTheme.bodyMedium?.copyWith(
                                             fontSize: 11.5,
                                           ),
@@ -636,8 +630,7 @@ class _VisualCategoryCard3D extends StatelessWidget {
                     ),
                     child: Text(
                       '$totalCount Doa',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Fredoka',
                         fontSize: 11,
@@ -652,21 +645,19 @@ class _VisualCategoryCard3D extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               category.label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: textTheme.titleLarge?.copyWith(
                 fontSize: 15.5,
-                height: 1.2,
+                height: 1.25,
               ),
             ),
             const SizedBox(height: 3),
             Text(
               category.shortSubtitle,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: textTheme.bodyMedium?.copyWith(
                 fontSize: 11.5,
-                height: 1.25,
+                height: 1.3,
               ),
             ),
             const SizedBox(height: 10),
@@ -682,8 +673,7 @@ class _VisualCategoryCard3D extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'Hafal $memorizedCount/$totalCount',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: TextStyle(
                 fontFamily: 'Fredoka',
                 fontSize: 11,

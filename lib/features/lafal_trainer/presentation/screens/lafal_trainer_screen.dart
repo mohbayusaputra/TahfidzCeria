@@ -43,6 +43,28 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<int>(
+      lafalTrainerProvider.select((s) => s.audioNoticeSerial),
+      (prev, next) {
+        if (prev == next) return;
+        final msg = ref.read(lafalTrainerProvider).audioNoticeMessage;
+        if (msg == null || msg.isEmpty || !context.mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: AppColors.textPrimary,
+              duration: const Duration(seconds: 4),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              content: Text(msg),
+            ),
+          );
+      },
+    );
+
     final state = ref.watch(lafalTrainerProvider);
     final notifier = ref.read(lafalTrainerProvider.notifier);
     final textTheme = Theme.of(context).textTheme;
@@ -95,14 +117,12 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
                   children: [
                     Text(
                       'Studio Lafal Ceria',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: textTheme.headlineMedium?.copyWith(fontSize: 20),
                     ),
                     Text(
                       'Latihan Huruf, Kata & Ayat Interaktif',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: textTheme.bodyMedium?.copyWith(fontSize: 12),
                     ),
                   ],
@@ -167,17 +187,19 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
                           ),
                           const SizedBox(width: 5),
                           Flexible(
-                            child: Text(
-                              lvl.shortLabel,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Fredoka',
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: selected
-                                    ? Colors.white
-                                    : AppColors.textPrimary,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                lvl.shortLabel,
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontFamily: 'Fredoka',
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: selected
+                                      ? Colors.white
+                                      : AppColors.textPrimary,
+                                ),
                               ),
                             ),
                           ),
@@ -191,66 +213,71 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
           ),
           const SizedBox(height: 10),
 
-          // 3. Pemilih Nomor Materi pada Jenjang Aktif
-          SizedBox(
-            height: 36,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: levelCards.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 6),
-              itemBuilder: (context, idx) {
+          // 3. Pemilih Nomor Materi pada Jenjang Aktif (Tinggi Adaptif)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: List.generate(levelCards.length, (idx) {
                 final item = levelCards[idx];
                 final isCurr = idx == state.cardIndexInLevel;
                 final isDone = state.completedCardIds.contains(item.id);
-                return GestureDetector(
-                  onTap: () => notifier.selectCardIndex(idx),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(
-                      color: isCurr
-                          ? state.selectedLevel.accentColor
-                          : (isDone
-                                ? const Color(0xFFE1F9F2)
-                                : AppColors.surfaceCard),
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(
+                return Padding(
+                  padding: EdgeInsets.only(
+                    right: idx + 1 < levelCards.length ? 6 : 0,
+                  ),
+                  child: GestureDetector(
+                    onTap: () => notifier.selectCardIndex(idx),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      constraints: const BoxConstraints(minHeight: 36),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
                         color: isCurr
                             ? state.selectedLevel.accentColor
                             : (isDone
-                                  ? AppColors.primary
-                                  : AppColors.cardBorder),
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (isDone) ...[
-                          Icon(
-                            Icons.check_circle_rounded,
-                            size: 13,
-                            color: isCurr
-                                ? Colors.white
-                                : AppColors.primaryDark,
-                          ),
-                          const SizedBox(width: 4),
-                        ],
-                        Text(
-                          'Materi ${idx + 1}',
-                          style: TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontSize: 12,
-                            color: isCurr
-                                ? Colors.white
-                                : AppColors.textPrimary,
-                          ),
+                                  ? const Color(0xFFE1F9F2)
+                                  : AppColors.surfaceCard),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: isCurr
+                              ? state.selectedLevel.accentColor
+                              : (isDone
+                                    ? AppColors.primary
+                                    : AppColors.cardBorder),
                         ),
-                      ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (isDone) ...[
+                            Icon(
+                              Icons.check_circle_rounded,
+                              size: 13,
+                              color: isCurr
+                                  ? Colors.white
+                                  : AppColors.primaryDark,
+                            ),
+                            const SizedBox(width: 4),
+                          ],
+                          Text(
+                            'Materi ${idx + 1}',
+                            style: TextStyle(
+                              fontFamily: 'Fredoka',
+                              fontSize: 12,
+                              color: isCurr
+                                  ? Colors.white
+                                  : AppColors.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );
-              },
+              }),
             ),
           ),
           const SizedBox(height: 12),
@@ -760,8 +787,7 @@ class _InfoPill extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: TextStyle(
                 fontFamily: 'Fredoka',
                 fontSize: 11.5,
@@ -961,8 +987,7 @@ class _IndicatorBadge extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: TextStyle(
                 fontFamily: 'Fredoka',
                 fontSize: 11.5,

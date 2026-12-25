@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../../gamification/providers/gamification_provider.dart';
+import '../../mushaf/data/repositories/mushaf_repository.dart';
+import '../../mushaf/services/mushaf_audio_service.dart';
 import '../../ustadz_ngaji/services/open_mic_session_service.dart';
 import '../data/lafal_practice_catalog.dart';
 import '../domain/lafal_models.dart';
@@ -20,6 +22,8 @@ class LafalTrainerState {
     required this.isPlayingMyVoice,
     required this.micLevel,
     required this.celebrationCount,
+    this.audioNoticeMessage,
+    this.audioNoticeSerial = 0,
     this.latestAudioPath,
     this.feedbackResult,
   });
@@ -32,6 +36,8 @@ class LafalTrainerState {
   final bool isPlayingMyVoice;
   final double micLevel;
   final int celebrationCount;
+  final String? audioNoticeMessage;
+  final int audioNoticeSerial;
   final String? latestAudioPath;
   final LafalFeedbackResult? feedbackResult;
 
@@ -66,6 +72,8 @@ class LafalTrainerState {
     bool? isPlayingMyVoice,
     double? micLevel,
     int? celebrationCount,
+    String? audioNoticeMessage,
+    int? audioNoticeSerial,
     String? latestAudioPath,
     LafalFeedbackResult? feedbackResult,
     bool clearFeedback = false,
@@ -79,6 +87,8 @@ class LafalTrainerState {
       isPlayingMyVoice: isPlayingMyVoice ?? this.isPlayingMyVoice,
       micLevel: micLevel ?? this.micLevel,
       celebrationCount: celebrationCount ?? this.celebrationCount,
+      audioNoticeMessage: audioNoticeMessage ?? this.audioNoticeMessage,
+      audioNoticeSerial: audioNoticeSerial ?? this.audioNoticeSerial,
       latestAudioPath: latestAudioPath ?? this.latestAudioPath,
       feedbackResult: clearFeedback
           ? null
@@ -189,12 +199,22 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
       return;
     }
     final card = state.currentCard;
-    state = state.copyWith(isPlayingExample: true);
-    await _micService.playUstadzExample(
+    final result = await _micService.playUstadzExample(
       surahNumber: card.sampleSurahNumber,
       ayahNumber: card.sampleAyahNumber,
       speed: slowMode ? 0.75 : 0.95,
     );
+    if (!ref.mounted) return;
+    if (result == AyahAudioPlayResult.unavailableOffline) {
+      state = state.copyWith(
+        isPlayingExample: false,
+        audioNoticeMessage: MushafRepository.buildOfflineAudioNotice(
+          surahLabel: 'Surah ${card.sampleSurahNumber}',
+          ayahNumber: card.sampleAyahNumber,
+        ),
+        audioNoticeSerial: state.audioNoticeSerial + 1,
+      );
+    }
   }
 
   Future<bool> startListeningPractice() async {
@@ -202,7 +222,6 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
     final ok = await _micService.startOpenMicRecording();
     if (!ok) return false;
 
-    // Jalankan pengenalan suara bahasa Arab opsional di latar jika didukung perangkat
     try {
       _sttAvailable = await _speech.initialize(
         onError: (_) {},

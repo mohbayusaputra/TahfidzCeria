@@ -6,6 +6,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/widgets/bouncy_tap_wrapper.dart';
 import '../../../gamification/providers/gamification_provider.dart';
+import '../../../avatar/presentation/widgets/animated_muslim_avatar.dart';
 import '../../providers/home_profile_provider.dart';
 
 /// Header Beranda ramah anak (Fase 5B — Anti-Truncate):
@@ -17,8 +18,6 @@ class HomeTopBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(homeProfileProvider);
-    final presetIdx = profile.avatarEmojiIndex % kKidAvatarPresets.length;
-    final preset = kKidAvatarPresets[presetIdx];
     final textTheme = Theme.of(context).textTheme;
 
     return Row(
@@ -30,37 +29,31 @@ class HomeTopBar extends ConsumerWidget {
             onTap: () => _showEditProfileSheet(context, ref),
             child: Row(
               children: [
-                Container(
-                  width: 54,
-                  height: 54,
-                  padding: const EdgeInsets.all(2.5),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.primary, AppColors.secondary],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.18),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
+                BouncyTapWrapper(
+                  semanticLabel: 'Buka Avatar Studio',
+                  onTap: () => context.push('/avatar-studio'),
+                  child: Container(
+                    width: 56,
+                    height: 56,
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [AppColors.primary, AppColors.secondary],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
                       ),
-                    ],
-                  ),
-                  child: ClipOval(
-                    child: Image.asset(
-                      preset.imageAsset,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => ColoredBox(
-                        color: preset.backgroundColor,
-                        child: Icon(
-                          preset.icon,
-                          color: preset.iconColor,
-                          size: 28,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withValues(alpha: 0.18),
+                          blurRadius: 10,
+                          offset: const Offset(0, 3),
                         ),
-                      ),
+                      ],
+                    ),
+                    child: const AnimatedMuslimAvatar(
+                      size: 52,
+                      interactive: false,
                     ),
                   ),
                 ),
@@ -72,8 +65,7 @@ class HomeTopBar extends ConsumerWidget {
                     children: [
                       Text(
                         AppStrings.greetingPrefix,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        softWrap: true,
                         style: textTheme.bodyMedium?.copyWith(
                           fontSize: 13,
                           color: AppColors.textSecondary,
@@ -86,8 +78,7 @@ class HomeTopBar extends ConsumerWidget {
                           Flexible(
                             child: Text(
                               '${profile.nickname}!',
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
+                              softWrap: true,
                               style: textTheme.headlineMedium?.copyWith(
                                 fontSize: 20,
                                 height: 1.15,

@@ -6,6 +6,7 @@ import '../../../../core/widgets/curved_safe_scaffold.dart';
 import '../../../gamification/providers/gamification_provider.dart';
 import '../../../mushaf/providers/mushaf_providers.dart';
 import '../../providers/home_profile_provider.dart';
+import '../../../mushaf/presentation/widgets/murottal_widgets.dart';
 import '../widgets/daily_recommendation_section.dart';
 import '../widgets/daily_target_progress_card.dart';
 import '../widgets/home_top_bar.dart';
@@ -87,6 +88,12 @@ class HomeScreen extends ConsumerWidget {
                   onStartMushaf: () => context.push('/mushaf'),
                   onOpenUstadzNgaji: () => context.push('/ustadz-ngaji'),
                 ),
+                const SizedBox(height: 16),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: const MurottalEntryButton(followMushaf: false),
+                ),
+                const MurottalMiniPlayer(),
                 const SizedBox(height: 16),
                 DailyTargetProgressCard(gamification: gamification),
                 const SizedBox(height: 18),

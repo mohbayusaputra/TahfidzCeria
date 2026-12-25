@@ -30,13 +30,12 @@ class MainShellScaffold extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final location = GoRouterState.of(context).uri.path;
     final tabIndex = _resolveTabIndex(location);
-    final isLandscape =
-        MediaQuery.orientationOf(context) == Orientation.landscape;
     final challenge = ref.watch(dailyChallengeProvider);
 
-    // Sembunyikan bottom bar pada layar fokus (sub-route) atau saat Mushaf Landscape
-    final hideBottomBar =
-        tabIndex == null || (location == '/mushaf' && isLandscape);
+    // Sembunyikan bottom bar pada layar fokus (sub-route) serta saat membuka
+    // Mushaf (baik Portrait 1 halaman penuh maupun Landscape 2 halaman) agar
+    // area kanvas Mushaf tampil lega mengisi 85-90%+ layar.
+    final hideBottomBar = tabIndex == null || location == '/mushaf';
 
     return Scaffold(
       backgroundColor: AppColors.background,

@@ -208,8 +208,7 @@ class _TebakSurahScreenState extends ConsumerState<TebakSurahScreen> {
                   widget.isDailyChallenge
                       ? 'Tantangan Harian'
                       : 'Tebak Nama Surah',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   style: textTheme.headlineMedium?.copyWith(fontSize: 20),
                 ),
               ),
@@ -295,12 +294,14 @@ class _TebakSurahScreenState extends ConsumerState<TebakSurahScreen> {
                   q.clueArabic,
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl,
+                  softWrap: true,
                   style: const TextStyle(
-                    fontFamily: 'Amiri',
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
+                    fontFamily: 'UthmanicHafs',
+                    fontFamilyFallback: ['Amiri'],
+                    fontSize: 26,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
-                    height: 1.5,
+                    height: 1.85,
                   ),
                 ),
                 const SizedBox(height: 14),

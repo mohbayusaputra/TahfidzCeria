@@ -40,6 +40,8 @@ flutter:
     - assets/mushaf/pages/
     - assets/mushaf/pages_tajwid/
     - assets/mushaf/pages_tajwid_dark/
+    - assets/quran/
+    - assets/quran/pages/
     - assets/audio/sfx/
     - assets/audio/murottal/
     - assets/audio/murottal/child_qari/
@@ -55,6 +57,9 @@ flutter:
         - asset: assets/fonts/Nunito-Variable.ttf
         - asset: assets/fonts/Nunito-Italic.ttf
           style: italic
+    - family: UthmanicHafs
+      fonts:
+        - asset: assets/fonts/UthmanicHafs.ttf
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri-Regular.ttf

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/avatar/presentation/screens/avatar_studio_screen.dart';
 import '../../features/daily_duas/presentation/screens/daily_duas_screen.dart';
 import '../../features/daily_duas/presentation/screens/dua_detail_screen.dart';
 import '../../features/games/presentation/screens/games_hub_screen.dart';
@@ -101,6 +102,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/qibla',
             name: 'qibla',
             builder: (context, state) => const QiblaCompassScreen(),
+          ),
+          GoRoute(
+            path: '/avatar-studio',
+            name: 'avatar_studio',
+            builder: (context, state) => const AvatarStudioScreen(),
           ),
           GoRoute(
             path: '/gamification',

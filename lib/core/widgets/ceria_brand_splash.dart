@@ -187,8 +187,8 @@ class _CeriaBrandSplashState extends State<CeriaBrandSplash>
                                 Flexible(
                                   child: Text(
                                     '100% Offline • Ramah Anak SD',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                    textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontFamily: 'Fredoka',
                                       fontSize: 12.5,

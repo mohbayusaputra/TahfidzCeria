@@ -268,7 +268,26 @@ class _DuaDetailScreenState extends ConsumerState<DuaDetailScreen> {
                     alignment: WrapAlignment.center,
                     children: [
                       ElevatedButton.icon(
-                        onPressed: () => notifier.togglePlayDua(dua),
+                        onPressed: () async {
+                          final ok = await notifier.togglePlayDua(dua);
+                          if (!ok && context.mounted) {
+                            ScaffoldMessenger.of(context)
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(
+                                SnackBar(
+                                  behavior: SnackBarBehavior.floating,
+                                  backgroundColor: AppColors.textPrimary,
+                                  duration: const Duration(seconds: 3),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  content: const Text(
+                                    'Rekaman suara offline saat ini tersedia untuk 12 Doa Utama Harian (Doa 1–12). Yuk baca bersama teks Arab & Latin di layar!',
+                                  ),
+                                ),
+                              );
+                          }
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: isPlayingThis
                               ? AppColors.accent
@@ -347,10 +366,9 @@ class _DuaDetailScreenState extends ConsumerState<DuaDetailScreen> {
                               ? () => _stepDua(-1)
                               : null,
                           icon: const Icon(Icons.chevron_left_rounded),
-                          label: const Text(
-                            'Doa Sebelumnya',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          label: const FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('Doa Sebelumnya'),
                           ),
                         ),
                       ),
@@ -362,10 +380,9 @@ class _DuaDetailScreenState extends ConsumerState<DuaDetailScreen> {
                               ? () => _stepDua(1)
                               : null,
                           icon: const Icon(Icons.chevron_right_rounded),
-                          label: const Text(
-                            'Doa Berikutnya',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          label: const FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('Doa Berikutnya'),
                           ),
                         ),
                       ),

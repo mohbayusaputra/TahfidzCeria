@@ -51,8 +51,8 @@ abstract final class LafalPracticeCatalog {
           'Sentuhkan ujung lidah sedikit ke ujung gigi seri atas, jangan dibaca seperti huruf S biasa ya!',
       expectedMinMs: 900,
       expectedMaxMs: 3800,
-      sampleSurahNumber: 108,
-      sampleAyahNumber: 1,
+      sampleSurahNumber: 78,
+      sampleAyahNumber: 5,
       rewardStars: 3,
     ),
     LafalPracticeCard(

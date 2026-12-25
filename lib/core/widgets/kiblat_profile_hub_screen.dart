@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../constants/app_colors.dart';
 import '../../features/gamification/presentation/screens/gamification_screen.dart';
 import '../../features/gamification/providers/gamification_provider.dart';
+import '../../features/avatar/presentation/widgets/animated_muslim_avatar.dart';
 import '../../features/home/providers/home_profile_provider.dart';
 import '../../features/qibla/presentation/screens/qibla_compass_screen.dart';
 import 'bouncy_tap_wrapper.dart';
@@ -35,8 +36,6 @@ class _KiblatProfileHubScreenState
   Widget build(BuildContext context) {
     final profile = ref.watch(homeProfileProvider);
     final gamif = ref.watch(gamificationProvider);
-    final preset =
-        kKidAvatarPresets[profile.avatarEmojiIndex % kKidAvatarPresets.length];
     final textTheme = Theme.of(context).textTheme;
 
     return CurvedSafeScaffold(
@@ -63,28 +62,22 @@ class _KiblatProfileHubScreenState
               children: [
                 Row(
                   children: [
-                    Container(
-                      width: 52,
-                      height: 52,
-                      padding: const EdgeInsets.all(2),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [AppColors.primary, AppColors.secondary],
-                        ),
-                        shape: BoxShape.circle,
-                      ),
-                      child: ClipOval(
-                        child: Image.asset(
-                          preset.imageAsset,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => ColoredBox(
-                            color: preset.backgroundColor,
-                            child: Icon(
-                              preset.icon,
-                              color: preset.iconColor,
-                              size: 26,
-                            ),
+                    BouncyTapWrapper(
+                      semanticLabel: 'Buka Avatar Studio',
+                      onTap: () => context.push('/avatar-studio'),
+                      child: Container(
+                        width: 56,
+                        height: 56,
+                        padding: const EdgeInsets.all(2),
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [AppColors.primary, AppColors.secondary],
                           ),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const AnimatedMuslimAvatar(
+                          size: 52,
+                          interactive: false,
                         ),
                       ),
                     ),
@@ -95,14 +88,12 @@ class _KiblatProfileHubScreenState
                         children: [
                           Text(
                             profile.nickname,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            softWrap: true,
                             style: textTheme.titleLarge,
                           ),
                           Text(
                             '🔥 ${gamif.streakDays} Hari • ⭐ ${gamif.stars} • 🪙 ${gamif.coins}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            softWrap: true,
                             style: textTheme.bodyMedium?.copyWith(fontSize: 12.5),
                           ),
                         ],
@@ -218,15 +209,17 @@ class _SubTabPill extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? Colors.white : AppColors.textPrimary,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: 'Fredoka',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: selected ? Colors.white : AppColors.textPrimary,
+                  ),
                 ),
               ),
             ),

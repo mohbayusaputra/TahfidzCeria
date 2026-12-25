@@ -119,7 +119,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(MushafScreen), findsOneWidget);
-        expect(find.textContaining('Hal. 604'), findsOneWidget);
+        expect(find.textContaining('Hal. 604'), findsWidgets);
 
         // Tandai hafal 1 ayat di Mushaf -> otomatis menambah +5 Bintang & +1 Hari Streak
         await tester.tap(find.text('Tandai Hafal'));

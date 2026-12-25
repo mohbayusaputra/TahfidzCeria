@@ -63,16 +63,15 @@ class DailyTargetProgressCard extends StatelessWidget {
                   children: [
                     Text(
                       'Target Hafalan Hari Ini',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: textTheme.titleLarge?.copyWith(fontSize: 17),
                     ),
+                    const SizedBox(height: 2),
                     Text(
                       isReached
                           ? 'Alhamdulillah! Target harian tercapai (+15 ⭐ otomatis)'
                           : 'Selesaikan $targetCount aktivitas belajar untuk bonus +15 ⭐!',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: textTheme.bodyMedium?.copyWith(fontSize: 12),
                     ),
                   ],
@@ -168,8 +167,7 @@ class _MissionStepPill extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: TextStyle(
                 fontFamily: 'Fredoka',
                 fontSize: 11.5,

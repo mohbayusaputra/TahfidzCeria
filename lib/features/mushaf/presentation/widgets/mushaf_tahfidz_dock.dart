@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/widgets/bouncy_tap_wrapper.dart';
 import '../../data/models/ayah_hotspot_model.dart';
 import '../../data/repositories/mushaf_repository.dart';
 import '../../domain/mushaf_session_state.dart';
 
-/// Dock kontrol Tahfidz bawah pada layar Mushaf (Fase 5A):
-/// - Panah halaman RTL di area aman bottom bar
-/// - Play / Pause audio ayat, Repeat Ayat (`1x`, `3x`, `5x`, `∞`) & Rentang
-/// - Tombol langsung **Ustadz & Ngaji (Mic)** untuk ayat aktif mana saja!
-/// - Tombol "Tandai Sudah Hafal"
+/// Dock kontrol Tahfidz bawah yang ringkas (Compact Mode):
+/// Memastikan seluruh tombol (Navigasi RTL, Repeat, Play Ustadz, Ngaji Mic,
+/// dan Tandai Hafal) mudah dijangkau anak tanpa memakan ruang kanvas Mushaf.
 class MushafTahfidzDock extends StatelessWidget {
   const MushafTahfidzDock({
     super.key,
@@ -56,25 +53,24 @@ class MushafTahfidzDock extends StatelessWidget {
     final isDark = paperTheme.isDark;
     final dockBg = isDark ? const Color(0xFF262938) : AppColors.surfaceCard;
     final fgColor = isDark ? Colors.white : AppColors.textPrimary;
-    final subColor = isDark ? Colors.white70 : AppColors.textSecondary;
     final borderColor = isDark ? const Color(0xFF3A3F54) : AppColors.cardBorder;
 
-    final canGoNext = currentPage < MushafRepository.juz30EndPage;
-    final canGoPrev = currentPage > MushafRepository.juz30StartPage;
+    final canGoNext = currentPage < MushafRepository.maxMushafPage;
+    final canGoPrev = currentPage > MushafRepository.minMushafPage;
 
     final statusLabel = selectedHotspot == null
-        ? 'Ketuk ayat untuk dengar murottal'
+        ? 'Ketuk ayat untuk dengar Ustadz'
         : isRangeLoopActive
         ? '${selectedHotspot!.surahNameLatin} • Ayat $rangeStartAyah–$rangeEndAyah (Aktif: ${selectedHotspot!.ayahNumber})'
         : '${selectedHotspot!.surahNameLatin} : Ayat ${selectedHotspot!.ayahNumber}';
 
     if (isLandscape) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
           color: dockBg,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: borderColor, width: 1.5),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: borderColor, width: 1.3),
         ),
         child: Row(
           children: [
@@ -87,17 +83,21 @@ class MushafTahfidzDock extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Expanded(
-              child: Text(
-                statusLabel,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 13,
-                  color: fgColor,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  statusLabel,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: 'Fredoka',
+                    fontSize: 12.5,
+                    color: fgColor,
+                  ),
                 ),
               ),
             ),
+            const SizedBox(width: 6),
             _SmallDockChipButton(
               label: repeatCount.label,
               icon: Icons.repeat_rounded,
@@ -105,7 +105,7 @@ class MushafTahfidzDock extends StatelessWidget {
               isDark: isDark,
               onTap: onCycleRepeat,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 5),
             _SmallDockIconButton(
               icon: Icons.playlist_play_rounded,
               tooltip: 'Ulang Rentang Ayat',
@@ -113,12 +113,12 @@ class MushafTahfidzDock extends StatelessWidget {
               isDark: isDark,
               onTap: onOpenRangeRepeatDialog,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 5),
             _PrimaryPlayButton(
               isPlaying: isPlayingAudio,
               onTap: onTogglePlayPause,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 5),
             _SmallDockChipButton(
               label: 'Ngaji',
               icon: Icons.mic_rounded,
@@ -127,9 +127,9 @@ class MushafTahfidzDock extends StatelessWidget {
               isDark: isDark,
               onTap: onOpenUstadzNgajiForAyah,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 5),
             _SmallDockChipButton(
-              label: isCurrentAyahMemorized ? 'Hafal ✓' : 'Hafal',
+              label: isCurrentAyahMemorized ? 'Sudah Hafal' : 'Tandai Hafal',
               icon: isCurrentAyahMemorized
                   ? Icons.verified_rounded
                   : Icons.check_circle_outline_rounded,
@@ -137,7 +137,7 @@ class MushafTahfidzDock extends StatelessWidget {
               isDark: isDark,
               onTap: onToggleMemorized,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 5),
             _SmallDockIconButton(
               icon: Icons.chevron_right_rounded,
               tooltip: 'Halaman Sebelumnya (RTL)',
@@ -151,16 +151,16 @@ class MushafTahfidzDock extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: dockBg,
-        borderRadius: BorderRadius.circular(CurvedSafePadding.cardRadiusLarge),
-        border: Border.all(color: borderColor, width: 1.6),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: borderColor, width: 1.4),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.30 : 0.06),
-            blurRadius: 14,
-            offset: const Offset(0, -3),
+            color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, -2),
           ),
         ],
       ),
@@ -171,39 +171,27 @@ class MushafTahfidzDock extends StatelessWidget {
             children: [
               const Icon(
                 Icons.graphic_eq_rounded,
-                size: 18,
+                size: 16,
                 color: AppColors.primary,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      statusLabel,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Fredoka',
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: fgColor,
-                      ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    statusLabel,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: 'Fredoka',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: fgColor,
                     ),
-                    Text(
-                      'Ketuk "Ngaji" untuk cek Tajwid & Open Mic ayat ini!',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Nunito',
-                        fontSize: 11,
-                        color: subColor,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               _SmallDockChipButton(
                 label: isCurrentAyahMemorized ? 'Sudah Hafal' : 'Tandai Hafal',
                 icon: isCurrentAyahMemorized
@@ -211,12 +199,12 @@ class MushafTahfidzDock extends StatelessWidget {
                     : Icons.check_circle_outline_rounded,
                 active: isCurrentAyahMemorized,
                 isDark: isDark,
+                height: 32,
                 onTap: onToggleMemorized,
               ),
             ],
           ),
-          const SizedBox(height: 8),
-
+          const SizedBox(height: 5),
           LayoutBuilder(
             builder: (context, rowBox) {
               if (rowBox.maxWidth <= 0) {
@@ -236,7 +224,7 @@ class MushafTahfidzDock extends StatelessWidget {
                         isDark: isDark,
                         onTap: onNextMushafPage,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 5),
                       _SmallDockChipButton(
                         label: repeatCount.label,
                         icon: Icons.repeat_rounded,
@@ -244,7 +232,7 @@ class MushafTahfidzDock extends StatelessWidget {
                         isDark: isDark,
                         onTap: onCycleRepeat,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 5),
                       _SmallDockIconButton(
                         icon: Icons.playlist_play_rounded,
                         tooltip: 'Ulang Rentang Ayat',
@@ -252,12 +240,12 @@ class MushafTahfidzDock extends StatelessWidget {
                         isDark: isDark,
                         onTap: onOpenRangeRepeatDialog,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 5),
                       _PrimaryPlayButton(
                         isPlaying: isPlayingAudio,
                         onTap: onTogglePlayPause,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 5),
                       _SmallDockChipButton(
                         label: 'Ngaji',
                         icon: Icons.mic_rounded,
@@ -266,7 +254,7 @@ class MushafTahfidzDock extends StatelessWidget {
                         isDark: isDark,
                         onTap: onOpenUstadzNgajiForAyah,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 5),
                       _SmallDockIconButton(
                         icon: Icons.chevron_right_rounded,
                         tooltip: 'Halaman Sebelumnya',
@@ -301,27 +289,42 @@ class _PrimaryPlayButton extends StatelessWidget {
       semanticLabel: isPlaying ? 'Jeda Murottal' : 'Putar Murottal',
       onTap: onTap,
       child: Container(
-        width: 52,
-        height: 48,
+        height: 38,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             colors: [AppColors.accent, AppColors.streakFlame],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(13),
           boxShadow: [
             BoxShadow(
-              color: AppColors.accent.withValues(alpha: 0.28),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
+              color: AppColors.accent.withValues(alpha: 0.25),
+              blurRadius: 6,
+              offset: const Offset(0, 2),
             ),
           ],
         ),
-        child: Icon(
-          isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-          color: Colors.white,
-          size: 28,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+              color: Colors.white,
+              size: 22,
+            ),
+            const SizedBox(width: 3),
+            Text(
+              isPlaying ? 'Jeda' : 'Ustadz',
+              style: const TextStyle(
+                fontFamily: 'Fredoka',
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -361,19 +364,19 @@ class _SmallDockIconButton extends StatelessWidget {
         semanticLabel: tooltip,
         onTap: enabled ? onTap : null,
         child: Container(
-          width: 48,
-          height: 48,
+          width: 38,
+          height: 38,
           decoration: BoxDecoration(
             color: bg,
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: active
                   ? baseColor
                   : (isDark ? const Color(0xFF434861) : AppColors.cardBorder),
-              width: 1.4,
+              width: 1.3,
             ),
           ),
-          child: Icon(icon, color: fg, size: 22),
+          child: Icon(icon, color: fg, size: 20),
         ),
       ),
     );
@@ -388,6 +391,7 @@ class _SmallDockChipButton extends StatelessWidget {
     required this.isDark,
     required this.onTap,
     this.customActiveColor,
+    this.height = 38,
   });
 
   final String label;
@@ -396,6 +400,7 @@ class _SmallDockChipButton extends StatelessWidget {
   final bool isDark;
   final VoidCallback onTap;
   final Color? customActiveColor;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -411,28 +416,28 @@ class _SmallDockChipButton extends StatelessWidget {
       semanticLabel: label,
       onTap: onTap,
       child: Container(
-        height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        height: height,
+        padding: const EdgeInsets.symmetric(horizontal: 9),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: active
                 ? activeColor
                 : (isDark ? const Color(0xFF434861) : AppColors.cardBorder),
-            width: 1.4,
+            width: 1.3,
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 17, color: fg),
+            Icon(icon, size: 15, color: fg),
             const SizedBox(width: 4),
             Text(
               label,
               style: TextStyle(
                 fontFamily: 'Fredoka',
-                fontSize: 12,
+                fontSize: 11.5,
                 fontWeight: FontWeight.w600,
                 color: fg,
               ),
