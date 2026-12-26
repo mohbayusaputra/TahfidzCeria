@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/repositories/mushaf_repository.dart';
-import '../domain/mushaf_session_state.dart';
 import '../services/mushaf_audio_service.dart';
 import 'mushaf_providers.dart';
 

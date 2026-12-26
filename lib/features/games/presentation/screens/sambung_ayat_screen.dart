@@ -114,9 +114,6 @@ class _SambungAyatScreenState extends ConsumerState<SambungAyatScreen> {
     final rng = widget.isDailyChallenge
         ? math.Random(ref.read(dailyChallengeProvider).dailySeed)
         : null;
-    final prevFirst = _questions.isNotEmpty
-        ? '${_questions.first.surahNumber}:${_questions.first.promptAyahNumber}'
-        : '';
     setState(() {
       _questions = Juz30QuizGenerator.buildSambungAyatRound(
         rng: rng,
