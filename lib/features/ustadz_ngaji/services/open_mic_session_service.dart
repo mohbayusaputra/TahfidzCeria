@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import '../../../../core/utils/local_file_ops.dart';
 import '../../mushaf/data/repositories/mushaf_repository.dart';
 import '../../mushaf/services/ayah_audio_cache.dart';
 import '../../mushaf/services/mushaf_audio_service.dart';
@@ -187,20 +187,16 @@ class OpenMicSessionService {
       final hasPerm = await _recorder!.hasPermission();
       if (!hasPerm) return false;
 
-      final dir = await getTemporaryDirectory();
-      final outPath =
-          '${dir.path}${Platform.pathSeparator}open_mic_ngaji_ceria.m4a';
-      final f = File(outPath);
-      if (await f.exists()) {
-        await f.delete();
-      }
+      final outPath = await prepareTempRecordingPath(
+        'open_mic_ngaji_ceria.m4a',
+      );
 
       _peakDb = -60.0;
       _recordStartTime = DateTime.now();
 
       await _recorder!.start(
-        const RecordConfig(
-          encoder: AudioEncoder.aacLc,
+        RecordConfig(
+          encoder: kIsWeb ? AudioEncoder.opus : AudioEncoder.aacLc,
           bitRate: 128000,
           sampleRate: 44100,
         ),
@@ -261,7 +257,13 @@ class OpenMicSessionService {
       }
       await _recordedPlayer!.stop();
       await _recordedPlayer!.setVolume(1.0);
-      await _recordedPlayer!.setFilePath(filePath);
+      if (kIsWeb ||
+          filePath.startsWith('blob:') ||
+          filePath.startsWith('http')) {
+        await _recordedPlayer!.setUrl(filePath);
+      } else {
+        await _recordedPlayer!.setFilePath(filePath);
+      }
       onRecordedPlayingChanged?.call(true);
       unawaited(
         _recordedPlayer!.play().catchError((Object _) {

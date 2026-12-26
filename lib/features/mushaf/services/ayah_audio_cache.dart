@@ -1,57 +1,47 @@
 import 'dart:async';
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:path_provider/path_provider.dart';
+import '../../../../core/utils/local_file_ops.dart';
 
 /// Cache lokal audio ayat (auto-cache): pertama kali diputar online, lalu
 /// disimpan di penyimpanan aplikasi agar pemutaran berikutnya 100% offline.
 abstract final class AyahAudioCache {
-  static Directory? _dir;
+  static const String _folderName = 'ayah_audio_sudais';
   static final Set<String> _downloading = <String>{};
 
   static String _name(int surah, int ayah) =>
       '${surah.toString().padLeft(3, '0')}${ayah.toString().padLeft(3, '0')}.mp3';
 
-  static Future<Directory?> _cacheDir() async {
-    if (_dir != null) return _dir;
-    try {
-      final base = await getApplicationSupportDirectory();
-      final dir = Directory('${base.path}/ayah_audio_sudais');
-      if (!await dir.exists()) await dir.create(recursive: true);
-      return _dir = dir;
-    } catch (_) {
-      return null;
-    }
-  }
-
   /// Path file cache bila ayat sudah pernah diunduh, selain itu `null`.
   static Future<String?> cachedPath(int surah, int ayah) async {
-    final dir = await _cacheDir();
-    if (dir == null) return null;
-    final file = File('${dir.path}/${_name(surah, ayah)}');
-    try {
-      if (await file.exists() && await file.length() > 1024) return file.path;
-    } catch (_) {}
-    return null;
+    if (kIsWeb) return null;
+    return readCachedAudioFilePath(
+      folderName: _folderName,
+      fileName: _name(surah, ayah),
+    );
   }
 
   /// Mengunduh [url] ke cache di latar belakang (tanpa memblokir pemutaran).
   static void cacheInBackground(int surah, int ayah, String url) {
+    if (kIsWeb) return;
     final key = _name(surah, ayah);
     if (!_downloading.add(key)) return;
     unawaited(() async {
       try {
-        final dir = await _cacheDir();
-        if (dir == null) return;
-        final target = File('${dir.path}/$key');
-        if (await target.exists()) return;
+        final existing = await readCachedAudioFilePath(
+          folderName: _folderName,
+          fileName: key,
+        );
+        if (existing != null) return;
         final res = await http
             .get(Uri.parse(url))
             .timeout(const Duration(seconds: 25));
         if (res.statusCode == 200 && res.bodyBytes.length > 1024) {
-          final tmp = File('${target.path}.part');
-          await tmp.writeAsBytes(res.bodyBytes, flush: true);
-          await tmp.rename(target.path);
+          await writeCachedAudioBytes(
+            folderName: _folderName,
+            fileName: key,
+            bytes: res.bodyBytes,
+          );
         }
       } catch (_) {
         // Gagal unduh tidak mengganggu pemutaran.

@@ -1,11 +1,11 @@
 {
-    "name": "tahfidz_ceria",
-    "short_name": "tahfidz_ceria",
+    "name": "TahfidzCeria",
+    "short_name": "TahfidzCeria",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFDF5",
+    "theme_color": "#2EC4B6",
+    "description": "Teman Seru Menghafal Al-Qur'an 30 Juz, Tajwid Warna, 100 Doa Harian & Mini-Game Murajaah.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

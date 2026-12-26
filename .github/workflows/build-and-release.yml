@@ -1,0 +1,152 @@
+name: Build APK, iPhone Web App & iOS Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # 1. Build & Deploy Web App (PWA) untuk iPhone Safari & Browser (GitHub Pages)
+  deploy-web-pwa:
+    name: Build & Deploy Web App (iPhone / Browser)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.32.6'
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Build Flutter Web (PWA)
+        run: |
+          flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+          cp build/web/index.html build/web/404.html
+          touch build/web/.nojekyll
+
+      - name: Deploy to GitHub Pages (gh-pages branch)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
+          force_orphan: true
+
+  # 2. Build File APK Siap Pasang untuk HP Android
+  build-android-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.32.6'
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Build Release APK
+        run: |
+          flutter build apk --release
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/TahfidzCeria-Android.apk
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TahfidzCeria-Android-APK
+          path: dist/TahfidzCeria-Android.apk
+
+  # 3. Build File IPA (Unsigned / Sideload) untuk iOS / iPhone
+  build-ios-ipa:
+    name: Build iOS IPA (Unsigned Sideload)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.32.6'
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Build iOS Release (No Codesign) & Package IPA
+        run: |
+          flutter build ios --release --no-codesign
+          mkdir -p Payload dist
+          cp -r build/ios/iphoneos/Runner.app Payload/
+          zip -qry dist/TahfidzCeria-iOS-Sideload.ipa Payload
+
+      - name: Upload iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TahfidzCeria-iOS-IPA
+          path: dist/TahfidzCeria-iOS-Sideload.ipa
+
+  # 4. Publikasikan APK & IPA ke Halaman GitHub Releases (1-Click Download)
+  publish-release:
+    name: Publish APK & IPA to GitHub Releases
+    runs-on: ubuntu-latest
+    needs: [build-android-apk, build-ios-ipa]
+    if: always() && (needs.build-android-apk.result == 'success' || needs.build-ios-ipa.result == 'success')
+    steps:
+      - name: Download Built Installers
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Determine Target Release Tag
+        id: tag_info
+        run: |
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=v1.0.0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag_info.outputs.tag }}
+          name: "TahfidzCeria ${{ steps.tag_info.outputs.tag }} (Android APK & iOS)"
+          make_latest: true
+          files: release-files/*
+          body: |
+            ## 🌙 Rilis Resmi TahfidzCeria ${{ steps.tag_info.outputs.tag }}
+
+            Pilih cara pasang sesuai perangkat Anda:
+
+            ### 🍎 Pengguna iPhone / iPad (iOS)
+            - **Cara Termudah (Tanpa Kabel / Laptop)**: Buka langsung **[Aplikasi Web TahfidzCeria](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)** di Safari iPhone, ketuk ikon **Share (Bagikan)** lalu pilih **"Add to Home Screen"**.
+            - **Opsi File `.ipa`**: Unduh `TahfidzCeria-iOS-Sideload.ipa` di bawah untuk dipasang melalui *Sideloadly* atau *AltStore*.
+
+            ### 🤖 Pengguna HP Android
+            - Unduh langsung **`TahfidzCeria-Android.apk`** di bagian **Assets** di bawah ini, lalu ketuk file untuk menginstal di HP Android Anda.

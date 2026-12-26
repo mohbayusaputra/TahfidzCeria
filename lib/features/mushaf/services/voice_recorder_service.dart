@@ -1,7 +1,7 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import '../../../../core/utils/local_file_ops.dart';
 
 /// Layanan perekam bacaan anak untuk fitur Self-Check (PRD Bab 2 & 3.4).
 /// Menyimpan hasil rekaman sementara di direktori lokal aplikasi.
@@ -30,21 +30,17 @@ class VoiceRecorderService {
       final allowed = await recorder.hasPermission();
       if (!allowed) return false;
 
-      final tempDir = await getTemporaryDirectory();
-      final targetFile = File(
-        '${tempDir.path}${Platform.pathSeparator}self_check_hafidz_ceria.m4a',
+      final targetPath = await prepareTempRecordingPath(
+        'self_check_hafidz_ceria.m4a',
       );
-      if (await targetFile.exists()) {
-        await targetFile.delete();
-      }
 
       await recorder.start(
-        const RecordConfig(
-          encoder: AudioEncoder.aacLc,
+        RecordConfig(
+          encoder: kIsWeb ? AudioEncoder.opus : AudioEncoder.aacLc,
           bitRate: 128000,
           sampleRate: 44100,
         ),
-        path: targetFile.path,
+        path: targetPath,
       );
       return true;
     } on MissingPluginException {

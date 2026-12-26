@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:math' as math;
 import 'package:http/http.dart' as http;
+import '../../../../core/utils/local_file_ops.dart';
 import '../domain/recitation_evaluation.dart';
 import '../domain/tajwid_lesson_models.dart';
 
@@ -56,7 +56,7 @@ class HybridAiAndLocalRecitationEvaluator implements RecitationEvaluator {
     final cleanKey = apiKey?.trim() ?? '';
     if (cleanKey.isNotEmpty &&
         audioFilePath != null &&
-        File(audioFilePath).existsSync()) {
+        localFileExistsSync(audioFilePath)) {
       try {
         final request = http.MultipartRequest('POST', Uri.parse(endpointUrl))
           ..headers['Authorization'] = 'Bearer $cleanKey'

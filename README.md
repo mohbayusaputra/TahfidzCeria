@@ -4,10 +4,28 @@
 > Aplikasi pendamping tahfidz Al-Qur'an **30 Juz**, latihan tajwid & lafal interaktif, **100 Doa Harian**, mini-game murajaah, **Avatar Studio** animasi, serta **Laporan Hafalan Orang Tua** — dirancang ramah anak dengan pendekatan **Offline-First** dan **tanpa login** demi menjaga privasi anak.
 
 ![Versi](https://img.shields.io/badge/version-1.0.0-2EC4B6?style=flat-square)
-![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter)
+![Flutter](https://img.shields.io/badge/Flutter-3.32-02569B?style=flat-square&logo=flutter)
 ![Dart](https://img.shields.io/badge/Dart-%5E3.8.1-0175C2?style=flat-square&logo=dart)
-![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Web-FF9F1C?style=flat-square)
-![Offline First](https://img.shields.io/badge/architecture-Offline--First-8367C7?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iPhone%20%7C%20Web-FF9F1C?style=flat-square)
+![Build Status](https://img.shields.io/github/actions/workflow/status/mohbayusaputra/TahfidzCeria/build-and-release.yml?branch=main&style=flat-square&label=Auto%20Build%20APK%20%26%20iOS)
+
+---
+
+## 📲 Unduh & Pakai Langsung (1-Klik Tanpa Koding!)
+
+Tidak perlu menginstal Flutter atau mengolah kode — pilih tombol sesuai HP Anda:
+
+### 🍎 Untuk Pengguna iPhone / iPad (iOS)
+[![Buka di iPhone (Web App)](https://img.shields.io/badge/%F0%9F%8D%8E%20BUKA%20DI%20IPHONE%20(SAFARI%20WEB%20APP)-KLIK%20DI%20SINI-2EC4B6?style=for-the-badge)](https://mohbayusaputra.github.io/TahfidzCeria/)
+[![Download iOS IPA](https://img.shields.io/badge/Download%20iOS%20(.ipa)-Sideloadly%20%2F%20AltStore-8367C7?style=for-the-badge&logo=apple)](https://github.com/mohbayusaputra/TahfidzCeria/releases/latest/download/TahfidzCeria-iOS-Sideload.ipa)
+
+- **Cara paling mudah di iPhone**: Klik tombol hijau **Buka di iPhone** di atas melalui **Safari**, lalu ketuk tombol **Share (Bagikan)** di bawah layar dan pilih **"Add to Home Screen" (Tambah ke Layar Utama)**. Ikon **TahfidzCeria** akan langsung muncul penuh seperti aplikasi asli!
+
+### 🤖 Untuk Pengguna HP Android
+[![Download APK Android](https://img.shields.io/badge/%F0%9F%A4%96%20DOWNLOAD%20APK%20ANDROID-TahfidzCeria--Android.apk-FF9F1C?style=for-the-badge&logo=android)](https://github.com/mohbayusaputra/TahfidzCeria/releases/latest/download/TahfidzCeria-Android.apk)
+[![Halaman Rilis](https://img.shields.io/badge/Lihat%20Semua%20Versi-GitHub%20Releases-2B2D42?style=for-the-badge&logo=github)](https://github.com/mohbayusaputra/TahfidzCeria/releases/latest)
+
+- Klik tombol oranye **Download APK Android** di atas untuk mengunduh `TahfidzCeria-Android.apk` secara langsung, lalu buka file tersebut di HP Android Anda untuk menginstal.
 
 ---
 
