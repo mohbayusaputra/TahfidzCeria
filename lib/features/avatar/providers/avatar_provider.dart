@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../gamification/domain/reward_catalog.dart';
 import '../../gamification/providers/gamification_provider.dart';
 import '../domain/avatar_catalog.dart';
 
@@ -14,6 +15,10 @@ class AvatarState {
   final Set<String> ownedIds;
 
   bool owns(AvatarItem item) => item.isFree || ownedIds.contains(item.id);
+
+  int get paidOwnedCount => ownedIds
+      .where((id) => !(AvatarCatalog.byId(id)?.isFree ?? true))
+      .length;
 }
 
 final avatarProvider = NotifierProvider<AvatarNotifier, AvatarState>(
@@ -48,6 +53,11 @@ class AvatarNotifier extends Notifier<AvatarState> {
       );
       if (!ref.mounted) return;
       state = AvatarState(config: cfg, ownedIds: owned);
+      if (state.paidOwnedCount > 0) {
+        ref
+            .read(gamificationProvider.notifier)
+            .recordAvatarPurchase(paidItemsOwnedCount: state.paidOwnedCount);
+      }
     } catch (_) {}
   }
 
@@ -69,7 +79,7 @@ class AvatarNotifier extends Notifier<AvatarState> {
     unawaited(_save());
   }
 
-  /// Pakai item yang sudah dimiliki. `false` bila terkunci.
+  /// Pakai item kustomisasi yang sudah dimiliki. `false` bila terkunci.
   bool equip(AvatarItem item) {
     if (!state.owns(item)) return false;
     final c = state.config;
@@ -87,7 +97,27 @@ class AvatarNotifier extends Notifier<AvatarState> {
         _setConfig(c.copyWith(accessoryId: item.id));
       case AvatarCategory.background:
         _setConfig(c.copyWith(backgroundId: item.id));
+      case AvatarCategory.border:
+        return false;
     }
+    return true;
+  }
+
+  /// Mengecek apakah Bingkai Profil sudah terbuka dari pencapaian terkait.
+  bool isBorderUnlocked(String borderId) {
+    final badge = RewardCatalog.badgeByBorderId(borderId);
+    if (badge == null) return false;
+    return ref.read(gamificationProvider).earnedBadgeIds.contains(badge.id);
+  }
+
+  /// Memasang Bingkai Profil (`null` untuk melepas ke cincin standar).
+  bool equipBorder(String? borderId) {
+    if (borderId == null || borderId.isEmpty) {
+      _setConfig(state.config.copyWith(clearBorderId: true));
+      return true;
+    }
+    if (!isBorderUnlocked(borderId)) return false;
+    _setConfig(state.config.copyWith(borderId: borderId));
     return true;
   }
 
@@ -109,13 +139,17 @@ class AvatarNotifier extends Notifier<AvatarState> {
   /// Beli item memakai Bintang dari saldo gamifikasi. Otomatis dipakai.
   bool buy(AvatarItem item) {
     if (state.owns(item)) return true;
-    final ok = ref.read(gamificationProvider.notifier).spendStars(item.price);
+    final gamifNotifier = ref.read(gamificationProvider.notifier);
+    final ok = gamifNotifier.spendStars(item.price);
     if (!ok) return false;
     state = AvatarState(
       config: state.config,
       ownedIds: {...state.ownedIds, item.id},
     );
     equip(item);
+    gamifNotifier.recordAvatarPurchase(
+      paidItemsOwnedCount: state.paidOwnedCount,
+    );
     unawaited(_save());
     return true;
   }

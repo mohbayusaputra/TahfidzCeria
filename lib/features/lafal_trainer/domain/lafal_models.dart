@@ -70,6 +70,7 @@ class LafalPracticeCard {
     required this.sampleSurahNumber,
     required this.sampleAyahNumber,
     required this.rewardStars,
+    this.ttsArabicOverride,
   });
 
   final String id;
@@ -85,8 +86,26 @@ class LafalPracticeCard {
   final int sampleSurahNumber;
   final int sampleAyahNumber;
   final int rewardStars;
+  final String? ttsArabicOverride;
+
+  /// Path asset lokal terstruktur: `assets/audio/lafal/<id>.mp3`.
+  String get audioAsset => 'assets/audio/lafal/$id.mp3';
 
   String get fullArabic => tokens.join(' ');
+
+  /// Teks Arab berharakat akurat untuk fallback TTS Arab:
+  /// pada jenjang Huruf & Makhraj diberi jeda koma Arab (`،`) antar huruf
+  /// agar setiap huruf berharakat dilafalkan terpisah dengan jelas.
+  String get ttsArabicText {
+    final override = ttsArabicOverride;
+    if (override != null && override.trim().isNotEmpty) {
+      return override;
+    }
+    if (level == LafalStageLevel.hurufMakhraj) {
+      return tokens.join(' ، ');
+    }
+    return tokens.join(' ');
+  }
 }
 
 /// Hasil evaluasi visual & diagnostik sesaat setelah anak mengucapkan materi.

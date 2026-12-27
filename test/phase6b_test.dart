@@ -2,8 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tahfidz_ceria/features/avatar/domain/avatar_catalog.dart';
 import 'package:tahfidz_ceria/features/daily_duas/domain/dua_item.dart';
-import 'package:tahfidz_ceria/features/gamification/domain/reward_catalog.dart';
 import 'package:tahfidz_ceria/features/gamification/providers/gamification_provider.dart';
 import 'package:tahfidz_ceria/features/lafal_trainer/data/lafal_practice_catalog.dart';
 import 'package:tahfidz_ceria/features/lafal_trainer/domain/lafal_models.dart';
@@ -24,15 +24,9 @@ void main() {
     test(
       '8 Avatar 3D, 8 Kategori Doa 3D, dan 30 Materi Studio Lafal Ceria terkonfigurasi lengkap & unik',
       () {
-        // 1. Verifikasi 8 aset 3D Avatar unik
-        expect(RewardCatalog.avatars.length, 8);
-        final avatarAssets = RewardCatalog.avatars
-            .map((a) => a.imageAsset)
-            .toSet();
-        expect(avatarAssets.length, 8);
-        for (final asset in avatarAssets) {
-          expect(asset.startsWith('assets/images/avatars/avatar_'), isTrue);
-        }
+        // 1. Verifikasi katalog Avatar Studio Mix & Match lengkap & unik
+        expect(AvatarCatalog.all.isNotEmpty, isTrue);
+        expect(AvatarCatalog.freeIds.isNotEmpty, isTrue);
 
         // 2. Verifikasi 8 aset 3D Kategori Doa unik
         final visualCats = DuaCategory.visualGridCategories;

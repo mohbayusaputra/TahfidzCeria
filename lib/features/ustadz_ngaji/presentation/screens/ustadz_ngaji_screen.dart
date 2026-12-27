@@ -5,12 +5,14 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/widgets/bouncy_tap_wrapper.dart';
 import '../../../../core/widgets/curved_safe_scaffold.dart';
+import '../../../mushaf/data/repositories/mushaf_repository.dart';
 import '../../domain/recitation_evaluation.dart';
 import '../../domain/tajwid_lesson_models.dart';
 import '../../providers/ustadz_ngaji_provider.dart';
 
-/// Layar Mode Ustadz & Mode Ngaji (Open Mic) Fase 5A:
-/// Terhubung dinamis ke seluruh ayat Mushaf Juz 30 dengan UI ramah anak!
+/// Layar Mode Ustadz & Mode Ngaji (Open Mic):
+/// Terbuka penuh untuk seluruh 30 Juz (114 Surah / 604 Halaman) dengan default
+/// murottal Syaikh Abdurrahman As-Sudais.
 class UstadzNgajiScreen extends ConsumerWidget {
   const UstadzNgajiScreen({super.key});
 
@@ -82,10 +84,9 @@ class UstadzNgajiScreen extends ConsumerWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: BouncyTapWrapper(
-                    semanticLabel: 'Pilih Surah dan Ayat Juz 30',
-                    onTap: () => _showJuz30AyahPickerSheet(
+                    semanticLabel: 'Pilih Juz, Surah, dan Ayat (30 Juz Penuh)',
+                    onTap: () => _showFull30JuzPickerSheet(
                       context,
-                      state,
                       notifier,
                     ),
                     child: Container(
@@ -126,8 +127,8 @@ class UstadzNgajiScreen extends ConsumerWidget {
                                 const SizedBox(height: 2),
                                 Text(
                                   state.sourceMushafPage != null
-                                      ? 'Dari Mushaf Hal. ${state.sourceMushafPage} • Ketuk ganti ayat'
-                                      : 'Ketuk untuk pilih ayat latihan',
+                                      ? 'Juz ${state.currentJuz} • Hal. ${state.sourceMushafPage} • 30 Juz Terbuka'
+                                      : '30 Juz Terbuka • Ketuk pilih Surah/Juz',
                                   softWrap: true,
                                   style: textTheme.bodyMedium?.copyWith(
                                     fontSize: 11,
@@ -309,88 +310,21 @@ class UstadzNgajiScreen extends ConsumerWidget {
     );
   }
 
-  void _showJuz30AyahPickerSheet(
+  void _showFull30JuzPickerSheet(
     BuildContext context,
-    UstadzNgajiState state,
     UstadzNgajiNotifier notifier,
   ) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (sheetCtx) {
-        final items = state.availableHotspots;
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: CurvedSafePadding.horizontalMin,
-              vertical: 16,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Pilih Ayat Latihan Juz 30 (${items.length} Baris Ayat)',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 10),
-                Expanded(
-                  child: items.isEmpty
-                      ? const Center(child: Text('Memuat daftar ayat...'))
-                      : ListView.separated(
-                          itemCount: items.length,
-                          separatorBuilder: (_, __) =>
-                              const SizedBox(height: 8),
-                          itemBuilder: (ctx, idx) {
-                            // Urutkan dari surah pendek bawah (Al-Ikhlas..An-Nas) ke An-Naba' agar mudah dicari anak
-                            final realIdx = items.length - 1 - idx;
-                            final h = items[realIdx];
-                            final selected =
-                                realIdx == state.currentHotspotIndex;
-
-                            return ListTile(
-                              tileColor: selected
-                                  ? AppColors.primarySoft
-                                  : AppColors.surfaceCard,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                                side: BorderSide(
-                                  color: selected
-                                      ? AppColors.primary
-                                      : AppColors.cardBorder,
-                                ),
-                              ),
-                              title: Text(
-                                '${h.surahNameLatin} • Ayat ${h.ayahNumber}',
-                                style: const TextStyle(
-                                  fontFamily: 'Fredoka',
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              subtitle: Text(
-                                h.arabicSnippet,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textDirection: TextDirection.rtl,
-                                style: const TextStyle(
-                                  fontFamily: 'Amiri',
-                                  fontSize: 18,
-                                  height: 1.6,
-                                ),
-                              ),
-                              onTap: () {
-                                Navigator.of(sheetCtx).pop();
-                                notifier.selectHotspotByIndex(realIdx);
-                              },
-                            );
-                          },
-                        ),
-                ),
-              ],
-            ),
-          ),
+        return FractionallySizedBox(
+          heightFactor: 0.82,
+          child: _Full30JuzPickerSheet(notifier: notifier),
         );
       },
     );
@@ -612,7 +546,44 @@ class _ModeUstadzTab extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: textTheme.bodyMedium,
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 11,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.85),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: AppColors.primary.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.record_voice_over_rounded,
+                        size: 14,
+                        color: AppColors.primaryDark,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          'Qari: ${state.qariName}${state.isCurrentAyahCached ? ' (Tersimpan Offline)' : ''}',
+                          softWrap: true,
+                          style: const TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primaryDark,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
                 Wrap(
                   spacing: 10,
                   runSpacing: 8,
@@ -633,7 +604,7 @@ class _ModeUstadzTab extends StatelessWidget {
                       label: Text(
                         state.isPlayingUstadz
                             ? 'Berhenti'
-                            : 'Dengar Contoh Ustadz',
+                            : 'Dengar Syaikh As-Sudais',
                       ),
                     ),
                     FilterChip(
@@ -801,8 +772,311 @@ class _ModeUstadzTab extends StatelessWidget {
   }
 }
 
-extension on Icons {
-  // tidak dipakai
+class _Full30JuzPickerSheet extends ConsumerStatefulWidget {
+  const _Full30JuzPickerSheet({required this.notifier});
+
+  final UstadzNgajiNotifier notifier;
+
+  @override
+  ConsumerState<_Full30JuzPickerSheet> createState() =>
+      _Full30JuzPickerSheetState();
+}
+
+class _Full30JuzPickerSheetState extends ConsumerState<_Full30JuzPickerSheet> {
+  String _surahQuery = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(ustadzNgajiProvider);
+    final textTheme = Theme.of(context).textTheme;
+    final items = state.availableHotspots;
+    final q = _surahQuery.trim().toLowerCase();
+    final filteredSurahs = state.allSurahs.where((s) {
+      if (q.isEmpty) return true;
+      return '${s.number}' == q ||
+          s.latin.toLowerCase().contains(q) ||
+          s.meaningId.toLowerCase().contains(q);
+    }).toList();
+
+    return DefaultTabController(
+      length: 3,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: CurvedSafePadding.horizontalMin,
+            vertical: 14,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Pilih Materi Ngaji (30 Juz Penuh)',
+                      style: textTheme.titleLarge,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Tutup',
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceCard,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.cardBorder),
+                ),
+                child: TabBar(
+                  indicator: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  dividerColor: Colors.transparent,
+                  labelColor: Colors.white,
+                  unselectedLabelColor: AppColors.textPrimary,
+                  labelStyle: const TextStyle(
+                    fontFamily: 'Fredoka',
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  tabs: [
+                    const Tab(text: '114 Surah'),
+                    const Tab(text: '30 Juz'),
+                    Tab(text: 'Ayat (${items.length})'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    // Tab 1: Seluruh 114 Surah
+                    Column(
+                      children: [
+                        TextField(
+                          onChanged: (v) => setState(() => _surahQuery = v),
+                          decoration: InputDecoration(
+                            hintText: 'Cari surah 1–114 (misal: Al-Fatihah, Yasin, Al-Mulk)...',
+                            prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                            filled: true,
+                            fillColor: AppColors.surfaceCard,
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 10,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              borderSide: const BorderSide(
+                                color: AppColors.cardBorder,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Expanded(
+                          child: filteredSurahs.isEmpty
+                              ? const Center(
+                                  child: Text('Surah tidak ditemukan.'),
+                                )
+                              : ListView.separated(
+                                  itemCount: filteredSurahs.length,
+                                  separatorBuilder: (_, _) =>
+                                      const SizedBox(height: 8),
+                                  itemBuilder: (ctx, idx) {
+                                    final s = filteredSurahs[idx];
+                                    final active =
+                                        s.number ==
+                                        state.currentLesson.surahNumber;
+                                    final juz = MushafRepository.juzForPage(
+                                      s.startPage,
+                                    );
+                                    return ListTile(
+                                      tileColor: active
+                                          ? AppColors.primarySoft
+                                          : AppColors.surfaceCard,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                        side: BorderSide(
+                                          color: active
+                                              ? AppColors.primary
+                                              : AppColors.cardBorder,
+                                        ),
+                                      ),
+                                      leading: CircleAvatar(
+                                        backgroundColor: active
+                                            ? AppColors.primary
+                                            : AppColors.primarySoft,
+                                        child: Text(
+                                          '${s.number}',
+                                          style: TextStyle(
+                                            fontFamily: 'Fredoka',
+                                            fontSize: 13,
+                                            color: active
+                                                ? Colors.white
+                                                : AppColors.primaryDark,
+                                          ),
+                                        ),
+                                      ),
+                                      title: Text(
+                                        s.latin,
+                                        style: const TextStyle(
+                                          fontFamily: 'Fredoka',
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      subtitle: Text(
+                                        'Juz $juz • ${s.verses} Ayat • Hal. ${s.startPage}',
+                                        style: const TextStyle(fontSize: 12),
+                                      ),
+                                      trailing: Text(
+                                        s.arabic,
+                                        textDirection: TextDirection.rtl,
+                                        style: const TextStyle(
+                                          fontFamily: 'Amiri',
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      onTap: () {
+                                        Navigator.of(context).pop();
+                                        widget.notifier.loadSurah(s.number);
+                                      },
+                                    );
+                                  },
+                                ),
+                        ),
+                      ],
+                    ),
+
+                    // Tab 2: Seluruh 30 Juz Terbuka Penuh
+                    GridView.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: 135,
+                            mainAxisSpacing: 10,
+                            crossAxisSpacing: 10,
+                            childAspectRatio: 1.45,
+                          ),
+                      itemCount: 30,
+                      itemBuilder: (ctx, idx) {
+                        final juzNum = idx + 1;
+                        final startPage =
+                            MushafRepository.juzStartPages[idx];
+                        final isCurr = state.currentJuz == juzNum;
+                        return BouncyTapWrapper(
+                          semanticLabel: 'Pilih Juz $juzNum',
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            widget.notifier.loadJuz(juzNum);
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: isCurr
+                                  ? AppColors.primarySoft
+                                  : AppColors.surfaceCard,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: isCurr
+                                    ? AppColors.primary
+                                    : AppColors.cardBorder,
+                                width: isCurr ? 2 : 1.3,
+                              ),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Juz $juzNum',
+                                  style: TextStyle(
+                                    fontFamily: 'Fredoka',
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                    color: isCurr
+                                        ? AppColors.primaryDark
+                                        : AppColors.textPrimary,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  'Mulai Hal. $startPage',
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+
+                    // Tab 3: Daftar Ayat pada Surah / Halaman Aktif
+                    items.isEmpty
+                        ? const Center(child: Text('Memuat daftar ayat...'))
+                        : ListView.separated(
+                            itemCount: items.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 8),
+                            itemBuilder: (ctx, idx) {
+                              final h = items[idx];
+                              final selected =
+                                  idx == state.currentHotspotIndex;
+
+                              return ListTile(
+                                tileColor: selected
+                                    ? AppColors.primarySoft
+                                    : AppColors.surfaceCard,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                  side: BorderSide(
+                                    color: selected
+                                        ? AppColors.primary
+                                        : AppColors.cardBorder,
+                                  ),
+                                ),
+                                title: Text(
+                                  '${h.surahNameLatin} • Ayat ${h.ayahNumber}',
+                                  style: const TextStyle(
+                                    fontFamily: 'Fredoka',
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                subtitle: Text(
+                                  h.arabicSnippet,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  textDirection: TextDirection.rtl,
+                                  style: const TextStyle(
+                                    fontFamily: 'Amiri',
+                                    fontSize: 18,
+                                    height: 1.6,
+                                  ),
+                                ),
+                                onTap: () {
+                                  Navigator.of(context).pop();
+                                  widget.notifier.selectHotspotByIndex(idx);
+                                },
+                              );
+                            },
+                          ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _ModeNgajiOpenMicTab extends StatelessWidget {
@@ -1109,10 +1383,20 @@ class _ModeNgajiOpenMicTab extends StatelessWidget {
                       ElevatedButton.icon(
                         onPressed: notifier.togglePlayUstadzExample,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
+                          backgroundColor: state.isPlayingUstadz
+                              ? AppColors.accent
+                              : AppColors.primary,
                         ),
-                        icon: const Icon(Icons.volume_up_rounded),
-                        label: const Text('Dengar Contoh Benar'),
+                        icon: Icon(
+                          state.isPlayingUstadz
+                              ? Icons.stop_rounded
+                              : Icons.volume_up_rounded,
+                        ),
+                        label: Text(
+                          state.isPlayingUstadz
+                              ? 'Berhenti'
+                              : 'Dengar Syaikh As-Sudais',
+                        ),
                       ),
                       if (state.canGoNextAyah)
                         ElevatedButton.icon(

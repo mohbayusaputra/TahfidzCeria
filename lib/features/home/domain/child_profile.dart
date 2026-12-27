@@ -6,20 +6,17 @@ import '../../../../core/constants/app_strings.dart';
 class ChildProfile {
   const ChildProfile({
     required this.nickname,
-    required this.avatarEmojiIndex,
     required this.lastSurahName,
     required this.lastMushafPage,
   });
 
   final String nickname;
-  final int avatarEmojiIndex;
   final String lastSurahName;
   final int lastMushafPage;
 
   factory ChildProfile.initial() {
     return const ChildProfile(
       nickname: AppStrings.defaultChildName,
-      avatarEmojiIndex: 0,
       lastSurahName: 'An-Naba\'',
       lastMushafPage: 582,
     );
@@ -27,13 +24,11 @@ class ChildProfile {
 
   ChildProfile copyWith({
     String? nickname,
-    int? avatarEmojiIndex,
     String? lastSurahName,
     int? lastMushafPage,
   }) {
     return ChildProfile(
       nickname: nickname ?? this.nickname,
-      avatarEmojiIndex: avatarEmojiIndex ?? this.avatarEmojiIndex,
       lastSurahName: lastSurahName ?? this.lastSurahName,
       lastMushafPage: lastMushafPage ?? this.lastMushafPage,
     );

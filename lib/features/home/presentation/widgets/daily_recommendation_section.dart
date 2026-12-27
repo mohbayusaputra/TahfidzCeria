@@ -203,7 +203,7 @@ class DailyRecommendationSection extends ConsumerWidget {
           title: '$activeSurah • Ayat $activeAyah (Hal. ${mushaf.currentPage})',
           subtitle:
               'Lanjutkan bacaan terakhir di Mushaf 15 Baris Tajwid Warna',
-          imageAsset: 'assets/images/avatars/avatar_7.png',
+          imageAsset: 'assets/images/mascot_sahabat_tahfidz.png',
           fallbackIcon: Icons.chrome_reader_mode_rounded,
           accentColor: AppColors.primaryDark,
           softColor: AppColors.primarySoft,

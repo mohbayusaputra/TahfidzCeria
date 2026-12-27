@@ -7,11 +7,10 @@ const List<DuaItem> kDuasPart1Daily = [
     number: 1,
     title: 'Doa Kelapangan Hati Sebelum Belajar',
     category: DuaCategory.studyAndHeart,
-    arabicText: 'قَالَ رَبِّ اشْرَحْ لِي صَدْرِي',
+    arabicText: 'رَبِّ اشْرَحْ لِي صَدْرِي',
     latinText: 'Robbisy-rohlii shodrii.',
     meaningId:
         'Ya Tuhanku, lapangkanlah dadaku (agar mudah menerima ilmu yang bermanfaat).',
-    audioAsset: 'assets/audio/duas/dua_01_belajar.mp3',
     sourceNote: 'QS. Thaha: 25',
   ),
   DuaItem(
@@ -19,11 +18,10 @@ const List<DuaItem> kDuasPart1Daily = [
     number: 2,
     title: 'Doa Kasih Sayang Untuk Kedua Orang Tua',
     category: DuaCategory.familyAndManners,
-    arabicText: 'وَقُلْ رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',
+    arabicText: 'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',
     latinText: 'Robbir-hamhumaa kamaa robbayaanii shoghiiroo.',
     meaningId:
         'Wahai Tuhanku, sayangilah kedua orang tuaku sebagaimana mereka berdua telah mendidik dan menyayangiku waktu kecil.',
-    audioAsset: 'assets/audio/duas/dua_02_orangtua.mp3',
     sourceNote: 'QS. Al-Isra\': 24',
   ),
   DuaItem(
@@ -33,11 +31,11 @@ const List<DuaItem> kDuasPart1Daily = [
     category: DuaCategory.eatAndDrink,
     arabicText:
         'بِسْمِ اللَّهِ ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ : بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ',
+    ttsArabicOverride: 'بِسْمِ اللَّهِ ، بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ',
     latinText:
         'Bismillaah. (Jika lupa di awal makan: Bismillaahi fii awwalihi wa aakhirihi).',
     meaningId:
         'Dengan menyebut nama Allah. (Jika lupa di awal: Dengan nama Allah pada awal dan akhir makan).',
-    audioAsset: 'assets/audio/duas/dua_03_sebelum_makan.mp3',
     sourceNote: 'HR. Abu Dawud & At-Tirmidzi',
   ),
   DuaItem(
@@ -51,7 +49,6 @@ const List<DuaItem> kDuasPart1Daily = [
         'Alhamdulillaahil-ladzii ath\'amanii haadzaa wa rozaqoniihi min ghoiri haulin minnii wa laa quwwah.',
     meaningId:
         'Segala puji bagi Allah yang telah memberiku makanan ini dan menganugerahkannya kepadaku tanpa daya dan kekuatan dariku.',
-    audioAsset: 'assets/audio/duas/dua_04_sesudah_makan.mp3',
     sourceNote: 'HR. Abu Dawud & At-Tirmidzi',
   ),
   DuaItem(
@@ -63,7 +60,6 @@ const List<DuaItem> kDuasPart1Daily = [
     latinText: 'Bismikallaahumma amuutu wa ahyaa.',
     meaningId:
         'Dengan menyebut nama-Mu ya Allah, aku mati (tidur) dan aku hidup.',
-    audioAsset: 'assets/audio/duas/dua_05_sebelum_tidur.mp3',
     sourceNote: 'HR. Al-Bukhari',
   ),
   DuaItem(
@@ -77,7 +73,6 @@ const List<DuaItem> kDuasPart1Daily = [
         'Alhamdulillaahil-ladzii ahyaanaa ba\'da maa amaatanaa wa ilaihin-nusyuur.',
     meaningId:
         'Segala puji bagi Allah yang telah menghidupkan kami kembali setelah menidurkan kami, dan hanya kepada-Nya kami dibangkitkan.',
-    audioAsset: 'assets/audio/duas/dua_06_bangun_tidur.mp3',
     sourceNote: 'HR. Al-Bukhari',
   ),
   DuaItem(
@@ -91,7 +86,6 @@ const List<DuaItem> kDuasPart1Daily = [
         'Bismillaah, wash-sholaatu was-salaamu \'alaa Rosuulillaah. Allaahummaf-tah lii abwaaba rohmatik.',
     meaningId:
         'Dengan nama Allah, shalawat serta salam atas Rasulullah. Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.',
-    audioAsset: 'assets/audio/duas/dua_07_masuk_masjid.mp3',
     sourceNote: 'HR. Muslim & Abu Dawud',
   ),
   DuaItem(
@@ -105,7 +99,6 @@ const List<DuaItem> kDuasPart1Daily = [
         'Bismillaah, wash-sholaatu was-salaamu \'alaa Rosuulillaah. Allaahumma innii as-aluka min fadhlik.',
     meaningId:
         'Dengan nama Allah, shalawat serta salam atas Rasulullah. Ya Allah, sesungguhnya aku memohon karunia-Mu.',
-    audioAsset: 'assets/audio/duas/dua_08_keluar_masjid.mp3',
     sourceNote: 'HR. Muslim & Ibnu Majah',
   ),
   DuaItem(
@@ -119,7 +112,6 @@ const List<DuaItem> kDuasPart1Daily = [
         'Bismillaahi tawakkaltu \'alallaah, wa laa haula wa laa quwwata illaa billaah.',
     meaningId:
         'Dengan nama Allah aku bertawakal kepada Allah, tiada daya dan kekuatan kecuali dengan pertolongan Allah.',
-    audioAsset: 'assets/audio/duas/dua_09_keluar_rumah.mp3',
     sourceNote: 'HR. Abu Dawud & At-Tirmidzi',
   ),
   DuaItem(
@@ -131,7 +123,6 @@ const List<DuaItem> kDuasPart1Daily = [
     latinText: 'Allaahumma innii a\'uudzu bika minal khubutsi wal khobaa-its.',
     meaningId:
         'Ya Allah, sesungguhnya aku berlindung kepada-Mu dari godaan setan laki-laki dan setan perempuan.',
-    audioAsset: 'assets/audio/duas/dua_10_masuk_wc.mp3',
     sourceNote: 'HR. Al-Bukhari & Muslim',
   ),
   DuaItem(
@@ -142,7 +133,6 @@ const List<DuaItem> kDuasPart1Daily = [
     arabicText: 'غُفْرَانَكَ',
     latinText: 'Ghufroonak.',
     meaningId: 'Aku memohon ampunan-Mu, ya Allah.',
-    audioAsset: 'assets/audio/duas/dua_11_keluar_wc.mp3',
     sourceNote: 'HR. Abu Dawud & At-Tirmidzi',
   ),
   DuaItem(
@@ -156,7 +146,6 @@ const List<DuaItem> kDuasPart1Daily = [
         'Robbanaa aatinaa fid-dunyaa hasanah, wa fil aakhiroti hasanah, wa qinaa \'adzaaban-naar.',
     meaningId:
         'Ya Tuhan kami, berikanlah kepada kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa neraka.',
-    audioAsset: 'assets/audio/duas/dua_12_sapu_jagat.mp3',
     sourceNote: 'QS. Al-Baqarah: 201',
   ),
   DuaItem(

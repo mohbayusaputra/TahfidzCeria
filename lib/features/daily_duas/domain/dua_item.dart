@@ -96,7 +96,7 @@ enum DuaMemorizationFilter {
 }
 
 /// Representasi satu Doa Harian Anak lengkap dengan teks Arab berharakat,
-/// bacaan Latin, arti Bahasa Indonesia ramah anak, dan penanda audio offline.
+/// bacaan Latin, arti Bahasa Indonesia ramah anak, dan path asset MP3 terstruktur.
 @immutable
 class DuaItem {
   const DuaItem({
@@ -108,7 +108,7 @@ class DuaItem {
     required this.latinText,
     required this.meaningId,
     required this.sourceNote,
-    this.audioAsset = '',
+    this.ttsArabicOverride,
   });
 
   final String id;
@@ -119,8 +119,32 @@ class DuaItem {
   final String latinText;
   final String meaningId;
   final String sourceNote;
-  final String audioAsset;
+  final String? ttsArabicOverride;
 
-  /// Menandakan apakah doa ini memiliki rekaman MP3 suara khusus offline.
-  bool get hasDedicatedAudio => audioAsset.startsWith('assets/audio/duas/');
+  /// Path asset lokal terstruktur: `assets/audio/duas/<id>.mp3`.
+  String get audioAsset => 'assets/audio/duas/$id.mp3';
+
+  /// Teks Arab berharakat akurat khusus pelafalan TTS Arab:
+  /// memperluas notasi `(٣x)` menjadi 3x pengulangan kalimat doa dan menghapus
+  /// catatan keterangan dalam tanda kurung agar TTS membaca murni lafaz doa.
+  String get ttsArabicText {
+    final override = ttsArabicOverride;
+    if (override != null && override.trim().isNotEmpty) {
+      return override;
+    }
+    var cleaned = arabicText;
+    // Perluas pola `<frasa> (٣x)` menjadi 3 kali pengulangan frasa tersebut.
+    final repeatPattern = RegExp(r'^([^(]+?)\s*\([٣3]x\)\s*');
+    final match = repeatPattern.firstMatch(cleaned);
+    if (match != null) {
+      final phrase = match.group(1)!.trim();
+      final rest = cleaned.substring(match.end).trim();
+      final repeated = '$phrase ، $phrase ، $phrase';
+      cleaned = rest.isEmpty ? repeated : '$repeated ، $rest';
+    }
+    // Bersihkan keterangan dalam tanda kurung seperti (صُعُودًا) / (نُزُولًا).
+    cleaned = cleaned.replaceAll(RegExp(r'\([^)]*\)'), '');
+    cleaned = cleaned.replaceAll(RegExp(r'\s+'), ' ').trim();
+    return cleaned;
+  }
 }

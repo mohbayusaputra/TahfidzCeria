@@ -1,12 +1,15 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
+import '../../../../core/services/structured_arabic_audio_service.dart';
 import '../../../../core/utils/arabic_tajwid_analyzer.dart';
 import '../../../../core/widgets/bouncy_tap_wrapper.dart';
 import '../../../../core/widgets/curved_safe_scaffold.dart';
+import '../../../avatar/presentation/widgets/animated_muslim_avatar.dart';
 import '../../data/lafal_practice_catalog.dart';
 import '../../domain/lafal_models.dart';
 import '../../providers/lafal_trainer_provider.dart';
@@ -90,6 +93,7 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
               BouncyTapWrapper(
                 semanticLabel: 'Kembali',
                 onTap: () {
+                  unawaited(notifier.stopExampleAudio());
                   if (context.canPop()) {
                     context.pop();
                   } else {
@@ -213,20 +217,20 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
           ),
           const SizedBox(height: 10),
 
-          // 3. Pemilih Nomor Materi pada Jenjang Aktif (Tinggi Adaptif)
+          // 3. Pemilih Nomor Materi pada Jenjang Aktif (Terikat ID Materi)
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: List.generate(levelCards.length, (idx) {
                 final item = levelCards[idx];
-                final isCurr = idx == state.cardIndexInLevel;
+                final isCurr = item.id == card.id;
                 final isDone = state.completedCardIds.contains(item.id);
                 return Padding(
                   padding: EdgeInsets.only(
                     right: idx + 1 < levelCards.length ? 6 : 0,
                   ),
                   child: GestureDetector(
-                    onTap: () => notifier.selectCardIndex(idx),
+                    onTap: () => notifier.selectCardById(item.id),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 180),
                       constraints: const BoxConstraints(minHeight: 36),
@@ -502,6 +506,15 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
                                 ),
                               ),
                             ),
+                            const SizedBox(height: 8),
+
+                            // Indikator Visual Sumber Audio (MP3 Lokal vs Fallback TTS Arab)
+                            _AudioSourceIndicatorChip(
+                              hasLocalMp3: state.currentCardHasLocalMp3,
+                              isPlaying: state.isPlayingCurrentCard,
+                              activeMode: state.activeAudioMode,
+                              fileName: '${card.id}.mp3',
+                            ),
 
                             // Gelombang Suara Real-Time saat Mikrofon Aktif
                             if (state.isRecording) ...[
@@ -563,17 +576,9 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
                       ),
                       child: Row(
                         children: [
-                          ClipOval(
-                            child: Image.asset(
-                              'assets/images/avatars/avatar_0.png',
-                              width: 48,
-                              height: 48,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => const CircleAvatar(
-                                radius: 24,
-                                child: Icon(Icons.auto_stories_rounded),
-                              ),
-                            ),
+                          const AnimatedMuslimAvatar(
+                            size: 48,
+                            interactive: false,
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -651,7 +656,8 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => notifier.togglePlayExample(),
+                    onPressed: () =>
+                        notifier.togglePlayExample(cardId: card.id),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(48, 50),
                       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -660,7 +666,7 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
                       ),
                     ),
                     icon: Icon(
-                      state.isPlayingExample
+                      state.isPlayingCurrentCard
                           ? Icons.stop_rounded
                           : Icons.volume_up_rounded,
                       size: 20,
@@ -669,7 +675,7 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
                     label: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        state.isPlayingExample ? 'Berhenti' : 'Contoh',
+                        state.isPlayingCurrentCard ? 'Berhenti' : 'Contoh',
                       ),
                     ),
                   ),
@@ -752,6 +758,81 @@ class _LafalTrainerScreenState extends ConsumerState<LafalTrainerScreen>
                   ),
                 ),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AudioSourceIndicatorChip extends StatelessWidget {
+  const _AudioSourceIndicatorChip({
+    required this.hasLocalMp3,
+    required this.isPlaying,
+    required this.activeMode,
+    required this.fileName,
+  });
+
+  final bool hasLocalMp3;
+  final bool isPlaying;
+  final StructuredAudioSourceMode? activeMode;
+  final String fileName;
+
+  @override
+  Widget build(BuildContext context) {
+    final usingMp3 = isPlaying
+        ? activeMode == StructuredAudioSourceMode.localMp3
+        : hasLocalMp3;
+
+    final Color fg = usingMp3
+        ? AppColors.primaryDark
+        : AppColors.purplePlayful;
+    final Color bg = usingMp3
+        ? AppColors.primarySoft.withValues(alpha: isPlaying ? 0.95 : 0.7)
+        : AppColors.purpleSoft.withValues(alpha: isPlaying ? 0.95 : 0.65);
+
+    final String label = usingMp3
+        ? (isPlaying
+              ? 'Memutar MP3 Lokal ($fileName)'
+              : 'Audio MP3 Lokal Tersedia ($fileName)')
+        : (isPlaying
+              ? 'Memutar Panduan TTS Arab (Fallback)'
+              : 'Mode Panduan TTS Arab • MP3 $fileName belum diisi');
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(
+          color: fg.withValues(alpha: isPlaying ? 0.8 : 0.35),
+          width: isPlaying ? 1.6 : 1.1,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            usingMp3
+                ? Icons.music_note_rounded
+                : Icons.record_voice_over_rounded,
+            size: 14,
+            color: fg,
+          ),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              label,
+              softWrap: true,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: 'Fredoka',
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: fg,
+              ),
             ),
           ),
         ],

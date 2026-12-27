@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/avatar/domain/avatar_catalog.dart';
 import '../../features/avatar/presentation/screens/avatar_studio_screen.dart';
 import '../../features/daily_duas/presentation/screens/daily_duas_screen.dart';
 import '../../features/daily_duas/presentation/screens/dua_detail_screen.dart';
@@ -106,7 +107,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/avatar-studio',
             name: 'avatar_studio',
-            builder: (context, state) => const AvatarStudioScreen(),
+            builder: (context, state) {
+              final tab = state.uri.queryParameters['tab'];
+              return AvatarStudioScreen(
+                initialCategory: tab == 'border'
+                    ? AvatarCategory.border
+                    : AvatarCategory.skin,
+              );
+            },
           ),
           GoRoute(
             path: '/gamification',

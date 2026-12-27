@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -407,6 +408,8 @@ class DailyDuasScreen extends ConsumerWidget {
                   itemBuilder: (context, index) {
                     final dua = filteredDuas[index];
                     final isMemorized = state.memorizedDuaIds.contains(dua.id);
+                    final isPlayingThis = state.isPlayingDua(dua.id);
+                    final hasLocalMp3 = state.hasLocalMp3For(dua.id);
 
                     return Container(
                       padding: const EdgeInsets.symmetric(
@@ -430,8 +433,10 @@ class DailyDuasScreen extends ConsumerWidget {
                           Expanded(
                             child: BouncyTapWrapper(
                               semanticLabel: 'Buka ${dua.title}',
-                              onTap: () =>
-                                  context.push('/daily-duas/${dua.id}'),
+                              onTap: () {
+                                unawaited(notifier.stopAudio());
+                                context.push('/daily-duas/${dua.id}');
+                              },
                               child: Row(
                                 children: [
                                   ClipRRect(
@@ -471,7 +476,7 @@ class DailyDuasScreen extends ConsumerWidget {
                                         ),
                                         const SizedBox(height: 3),
                                         Text(
-                                          '${dua.category.label} • ${dua.sourceNote}',
+                                          '${dua.category.label} • ${hasLocalMp3 ? 'MP3' : 'TTS Arab'} • ${dua.sourceNote}',
                                           softWrap: true,
                                           style: textTheme.bodyMedium?.copyWith(
                                             fontSize: 11.5,
@@ -484,7 +489,44 @@ class DailyDuasScreen extends ConsumerWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 6),
+                          BouncyTapWrapper(
+                            semanticLabel: isPlayingThis
+                                ? 'Hentikan audio ${dua.title}'
+                                : 'Putar audio ${dua.title}',
+                            onTap: () => notifier.togglePlayDuaById(dua.id),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              width: 40,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: isPlayingThis
+                                    ? AppColors.accent
+                                    : (hasLocalMp3
+                                          ? AppColors.primarySoft
+                                          : AppColors.purpleSoft),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: isPlayingThis
+                                      ? AppColors.accent
+                                      : AppColors.cardBorder,
+                                  width: 1.4,
+                                ),
+                              ),
+                              child: Icon(
+                                isPlayingThis
+                                    ? Icons.stop_rounded
+                                    : Icons.volume_up_rounded,
+                                color: isPlayingThis
+                                    ? Colors.white
+                                    : (hasLocalMp3
+                                          ? AppColors.primaryDark
+                                          : AppColors.purplePlayful),
+                                size: 20,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
                           BouncyTapWrapper(
                             semanticLabel: isMemorized
                                 ? 'Batalkan hafal ${dua.title}'

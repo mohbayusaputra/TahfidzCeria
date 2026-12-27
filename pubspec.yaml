@@ -46,6 +46,7 @@ flutter:
     - assets/audio/murottal/
     - assets/audio/murottal/child_qari/
     - assets/audio/murottal/adult_qari/
+    - assets/audio/lafal/
     - assets/audio/duas/
 
   fonts:

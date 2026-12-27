@@ -32,7 +32,6 @@ void main() {
           coins: 50,
           streakFreezeCount: 1,
           completedToday: true,
-          unlockedAvatarIds: {'avatar_0', 'avatar_1'},
           earnedBadgeIds: {'streak_3'},
           totalSessionsCompleted: 5,
           bestSambungAyatScore: 80,

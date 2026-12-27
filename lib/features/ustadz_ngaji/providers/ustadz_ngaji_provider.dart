@@ -5,8 +5,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/utils/arabic_tajwid_analyzer.dart';
 import '../../gamification/providers/gamification_provider.dart';
 import '../../mushaf/data/models/ayah_hotspot_model.dart';
+import '../../mushaf/data/models/quran_page_model.dart';
 import '../../mushaf/data/repositories/mushaf_repository.dart';
+import '../../mushaf/domain/mushaf_session_state.dart';
 import '../../mushaf/providers/mushaf_providers.dart';
+import '../../mushaf/services/ayah_audio_cache.dart';
 import '../../mushaf/services/mushaf_audio_service.dart';
 import '../data/tajwid_lessons_catalog.dart';
 import '../domain/recitation_evaluation.dart';
@@ -16,9 +19,12 @@ import '../services/recitation_evaluator.dart';
 
 @immutable
 class UstadzNgajiState {
+  static const String defaultQariName = 'Syaikh Abdurrahman As-Sudais';
+
   const UstadzNgajiState({
     required this.currentLesson,
     required this.availableHotspots,
+    required this.allSurahs,
     required this.currentHotspotIndex,
     required this.sourceMushafPage,
     required this.selectedWordIndex,
@@ -29,6 +35,8 @@ class UstadzNgajiState {
     required this.isPlayingMyVoice,
     required this.micLevel,
     required this.hasConfiguredAiKey,
+    this.qariName = defaultQariName,
+    this.isCurrentAyahCached = false,
     this.scopePage,
     this.audioNoticeMessage,
     this.audioNoticeSerial = 0,
@@ -38,6 +46,7 @@ class UstadzNgajiState {
 
   final UstadzAyahLesson currentLesson;
   final List<AyahHotspot> availableHotspots;
+  final List<SurahInfo> allSurahs;
   final int currentHotspotIndex;
   final int? sourceMushafPage;
   final int selectedWordIndex;
@@ -48,23 +57,34 @@ class UstadzNgajiState {
   final bool isPlayingMyVoice;
   final double micLevel;
   final bool hasConfiguredAiKey;
+  final String qariName;
+  final bool isCurrentAyahCached;
   final int? scopePage;
   final String? audioNoticeMessage;
   final int audioNoticeSerial;
   final String? latestAudioPath;
   final RecitationEvaluationResult? evaluationResult;
 
+  int get currentJuz => MushafRepository.juzForPage(sourceMushafPage ?? 1);
+
   bool get canGoPreviousAyah =>
-      currentHotspotIndex > 0 || (scopePage != null && scopePage! > 1);
+      currentHotspotIndex > 0 ||
+      (scopePage != null
+          ? scopePage! > MushafRepository.minMushafPage
+          : currentLesson.surahNumber > 1);
+
   bool get canGoNextAyah =>
       (availableHotspots.isNotEmpty &&
           currentHotspotIndex < availableHotspots.length - 1) ||
-      (scopePage != null && scopePage! < 604);
+      (scopePage != null
+          ? scopePage! < MushafRepository.maxMushafPage
+          : currentLesson.surahNumber < 114);
 
   factory UstadzNgajiState.initial() {
     return UstadzNgajiState(
       currentLesson: TajwidLessonsCatalog.lessons.first,
       availableHotspots: const [],
+      allSurahs: const [],
       currentHotspotIndex: 0,
       sourceMushafPage: null,
       selectedWordIndex: 0,
@@ -81,6 +101,7 @@ class UstadzNgajiState {
   UstadzNgajiState copyWith({
     UstadzAyahLesson? currentLesson,
     List<AyahHotspot>? availableHotspots,
+    List<SurahInfo>? allSurahs,
     int? currentHotspotIndex,
     int? sourceMushafPage,
     int? selectedWordIndex,
@@ -91,6 +112,8 @@ class UstadzNgajiState {
     bool? isPlayingMyVoice,
     double? micLevel,
     bool? hasConfiguredAiKey,
+    String? qariName,
+    bool? isCurrentAyahCached,
     int? scopePage,
     bool clearScopePage = false,
     String? audioNoticeMessage,
@@ -102,6 +125,7 @@ class UstadzNgajiState {
     return UstadzNgajiState(
       currentLesson: currentLesson ?? this.currentLesson,
       availableHotspots: availableHotspots ?? this.availableHotspots,
+      allSurahs: allSurahs ?? this.allSurahs,
       currentHotspotIndex: currentHotspotIndex ?? this.currentHotspotIndex,
       sourceMushafPage: sourceMushafPage ?? this.sourceMushafPage,
       selectedWordIndex: selectedWordIndex ?? this.selectedWordIndex,
@@ -112,6 +136,8 @@ class UstadzNgajiState {
       isPlayingMyVoice: isPlayingMyVoice ?? this.isPlayingMyVoice,
       micLevel: micLevel ?? this.micLevel,
       hasConfiguredAiKey: hasConfiguredAiKey ?? this.hasConfiguredAiKey,
+      qariName: qariName ?? this.qariName,
+      isCurrentAyahCached: isCurrentAyahCached ?? this.isCurrentAyahCached,
       scopePage: clearScopePage ? null : (scopePage ?? this.scopePage),
       audioNoticeMessage: audioNoticeMessage ?? this.audioNoticeMessage,
       audioNoticeSerial: audioNoticeSerial ?? this.audioNoticeSerial,
@@ -132,6 +158,7 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
   static const String _prefKeyAiApiKey = 'ustadz_ai_stt_api_key_v4';
   static const String _prefKeyAiEndpoint = 'ustadz_ai_stt_endpoint_v4';
 
+  late final MushafAudioService _sudaisAudioService;
   late final OpenMicSessionService _micService;
   final LocalRecitationEvaluator _localEvaluator =
       const LocalRecitationEvaluator();
@@ -140,16 +167,18 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
 
   @override
   UstadzNgajiState build() {
-    _micService = OpenMicSessionService()
-      ..onAmplitudeLevel = (lvl) {
-        if (!ref.mounted) return;
-        state = state.copyWith(micLevel: lvl);
-      }
-      ..onUstadzPlayingChanged = (playing) {
+    _sudaisAudioService = MushafAudioService()
+      ..onPlayingChanged = (playing) {
         if (!ref.mounted) return;
         if (state.isPlayingUstadz != playing) {
           state = state.copyWith(isPlayingUstadz: playing);
         }
+      };
+
+    _micService = OpenMicSessionService()
+      ..onAmplitudeLevel = (lvl) {
+        if (!ref.mounted) return;
+        state = state.copyWith(micLevel: lvl);
       }
       ..onRecordedPlayingChanged = (playing) {
         if (!ref.mounted) return;
@@ -159,10 +188,11 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
       };
 
     ref.onDispose(() {
+      unawaited(_sudaisAudioService.dispose());
       unawaited(_micService.dispose());
     });
 
-    // Sinkron dengan posisi terakhir dibaca di Mushaf (1–604).
+    // Sinkron dengan posisi halaman Mushaf 30 Juz (1–604).
     ref.listen<int>(mushafSessionProvider.select((s) => s.currentPage), (
       prev,
       next,
@@ -188,6 +218,15 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     );
   }
 
+  Future<void> _refreshCacheIndicator(int surah, int ayah) async {
+    final cached = await AyahAudioCache.cachedPath(surah, ayah);
+    if (!ref.mounted) return;
+    if (state.currentLesson.surahNumber == surah &&
+        state.currentLesson.ayahNumber == ayah) {
+      state = state.copyWith(isCurrentAyahCached: cached != null);
+    }
+  }
+
   Future<void> _initializeAllMushafAyahsAndConfig() async {
     final repo = ref.read(mushafRepositoryProvider);
     await repo.ensureInitialized();
@@ -201,9 +240,12 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     } catch (_) {}
 
     if (!ref.mounted) return;
-    state = state.copyWith(hasConfiguredAiKey: _aiApiKey.trim().isNotEmpty);
+    state = state.copyWith(
+      allSurahs: repo.surahs,
+      hasConfiguredAiKey: _aiApiKey.trim().isNotEmpty,
+    );
 
-    // Mulai dari posisi terakhir dibaca di Mushaf (bebas halaman 1\u2013604).
+    // Buka penuh seluruh 30 Juz (halaman 1–604) mulai dari halaman aktif Mushaf.
     if (state.sourceMushafPage == null) {
       await loadPage(
         ref.read(mushafSessionProvider).currentPage,
@@ -218,30 +260,39 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     required int sourcePage,
     int? scopePage,
   }) {
+    unawaited(_sudaisAudioService.stopMurottal());
     unawaited(_micService.stopUstadzExample());
     unawaited(_micService.stopRecordedPlayback());
     final safeIdx = index.clamp(0, hotspots.length - 1);
+    final activeHotspot = hotspots[safeIdx];
+    final lesson = _lessonFor(activeHotspot);
     state = state.copyWith(
-      currentLesson: _lessonFor(hotspots[safeIdx]),
+      currentLesson: lesson,
       availableHotspots: hotspots,
       currentHotspotIndex: safeIdx,
       sourceMushafPage: sourcePage,
       scopePage: scopePage,
       clearScopePage: scopePage == null,
       selectedWordIndex: 0,
+      isPlayingUstadz: false,
       clearEvaluation: true,
     );
+    unawaited(_refreshCacheIndicator(lesson.surahNumber, lesson.ayahNumber));
   }
 
-  /// Memuat seluruh ayat pada halaman Mushaf [page] (1\u2013604).
+  /// Memuat seluruh ayat pada halaman Mushaf [page] (1–604, penuh 30 Juz).
   Future<void> loadPage(
     int page, {
     bool selectLast = false,
     bool syncMushaf = true,
     AyahHotspot? focus,
   }) async {
-    final p = page.clamp(1, 604);
+    final p = page.clamp(
+      MushafRepository.minMushafPage,
+      MushafRepository.maxMushafPage,
+    );
     final repo = ref.read(mushafRepositoryProvider);
+    await repo.ensureInitialized();
     final pages = await repo.getStitchedPages(p, p);
     if (!ref.mounted || pages.isEmpty) return;
     final hs = pages.first.hotspots;
@@ -255,17 +306,31 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
       );
       if (f >= 0) idx = f;
     }
+    if (state.allSurahs.isEmpty && repo.surahs.isNotEmpty) {
+      state = state.copyWith(allSurahs: repo.surahs);
+    }
     _applyScope(hs, index: idx, sourcePage: p, scopePage: p);
     if (syncMushaf) {
       ref.read(mushafSessionProvider.notifier).setPage(p, playSfx: false);
     }
   }
 
-  /// Memuat seluruh ayat satu surah (1\u2013114).
-  Future<void> loadSurah(int surahNumber) async {
+  /// Lompat langsung ke awal Juz mana saja (Juz 1–30 terbuka penuh).
+  Future<void> loadJuz(int juzNumber) async {
+    final clampedJuz = juzNumber.clamp(1, 30);
+    final startPage = MushafRepository.juzStartPages[clampedJuz - 1];
+    await loadPage(startPage);
+  }
+
+  /// Memuat seluruh ayat satu surah (1–114 terbuka penuh lintas 30 Juz).
+  Future<void> loadSurah(
+    int surahNumber, {
+    int initialAyah = 1,
+    bool selectLast = false,
+  }) async {
     final repo = ref.read(mushafRepositoryProvider);
     await repo.ensureInitialized();
-    final info = repo.surahByNumber(surahNumber);
+    final info = repo.surahByNumber(surahNumber.clamp(1, 114));
     if (info == null) return;
     final pages = await repo.getStitchedPages(info.startPage, info.endPage);
     if (!ref.mounted) return;
@@ -273,10 +338,22 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     final hs = <AyahHotspot>[
       for (final pg in pages)
         for (final h in pg.hotspots)
-          if (h.surahNumber == surahNumber && seen.add(h.ayahKey)) h,
+          if (h.surahNumber == info.number && seen.add(h.ayahKey)) h,
     ];
     if (hs.isEmpty) return;
-    _applyScope(hs, index: 0, sourcePage: info.startPage);
+
+    int targetIndex = 0;
+    if (selectLast) {
+      targetIndex = hs.length - 1;
+    } else if (initialAyah > 1) {
+      final found = hs.indexWhere((h) => h.ayahNumber == initialAyah);
+      if (found >= 0) targetIndex = found;
+    }
+
+    if (state.allSurahs.isEmpty && repo.surahs.isNotEmpty) {
+      state = state.copyWith(allSurahs: repo.surahs);
+    }
+    _applyScope(hs, index: targetIndex, sourcePage: info.startPage);
     ref
         .read(mushafSessionProvider.notifier)
         .setPage(info.startPage, playSfx: false);
@@ -296,11 +373,10 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     );
     if (idx < 0) idx = 0;
     _applyScope(hs, index: idx, sourcePage: pageNumber, scopePage: pageNumber);
-    // Muat ulang dengan teks ayat lengkap (ayat lintas halaman tergabung).
     unawaited(loadPage(pageNumber, syncMushaf: false, focus: hotspot));
   }
 
-  /// Memilih ayat mana saja dari daftar latihan.
+  /// Memilih ayat mana saja dari daftar latihan aktif.
   void selectHotspotByIndex(int index) {
     if (index < 0 || index >= state.availableHotspots.length) return;
     _applyScope(
@@ -314,16 +390,25 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
   void nextAyah() {
     if (state.currentHotspotIndex < state.availableHotspots.length - 1) {
       selectHotspotByIndex(state.currentHotspotIndex + 1);
-    } else if (state.scopePage != null && state.scopePage! < 604) {
+    } else if (state.scopePage != null &&
+        state.scopePage! < MushafRepository.maxMushafPage) {
       unawaited(loadPage(state.scopePage! + 1));
+    } else if (state.scopePage == null &&
+        state.currentLesson.surahNumber < 114) {
+      unawaited(loadSurah(state.currentLesson.surahNumber + 1));
     }
   }
 
   void previousAyah() {
     if (state.currentHotspotIndex > 0) {
       selectHotspotByIndex(state.currentHotspotIndex - 1);
-    } else if (state.scopePage != null && state.scopePage! > 1) {
+    } else if (state.scopePage != null &&
+        state.scopePage! > MushafRepository.minMushafPage) {
       unawaited(loadPage(state.scopePage! - 1, selectLast: true));
+    } else if (state.scopePage == null && state.currentLesson.surahNumber > 1) {
+      unawaited(
+        loadSurah(state.currentLesson.surahNumber - 1, selectLast: true),
+      );
     }
   }
 
@@ -351,24 +436,47 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
   }
 
   void toggleTartilSlowMode() {
-    state = state.copyWith(tartilSlowMode: !state.tartilSlowMode);
+    final nextSlow = !state.tartilSlowMode;
+    state = state.copyWith(tartilSlowMode: nextSlow);
+    if (state.isPlayingUstadz) {
+      unawaited(_sudaisAudioService.setPlaybackSpeed(nextSlow ? 0.75 : 1.0));
+    }
   }
 
+  /// Memutar contoh bacaan default Syaikh Abdurrahman As-Sudais
+  /// melalui `MushafAudioService` + `AyahAudioCache` (everyayah.com, 30 Juz penuh).
   Future<void> togglePlayUstadzExample() async {
     if (state.isPlayingUstadz) {
-      await _micService.stopUstadzExample();
+      await _sudaisAudioService.stopMurottal();
+      if (ref.mounted) {
+        state = state.copyWith(isPlayingUstadz: false);
+      }
       return;
     }
+
+    await _micService.stopRecordedPlayback();
     final lesson = state.currentLesson;
-    final qari = ref.read(mushafSessionProvider).qariProfile;
-    final result = await _micService.playUstadzExample(
+    final repo = ref.read(mushafRepositoryProvider);
+    final streamingUrls = repo.resolveStreamingAyahUrls(
+      qari: QariProfile.adultMurattal,
       surahNumber: lesson.surahNumber,
       ayahNumber: lesson.ayahNumber,
+    );
+
+    final result = await _sudaisAudioService.playAyahSmart(
+      surahNumber: lesson.surahNumber,
+      ayahNumber: lesson.ayahNumber,
+      // Prioritaskan cache Syaikh As-Sudais (AyahAudioCache) & streaming everyayah.com
+      bundledAssetPath: null,
+      streamingUrls: streamingUrls,
+      repeatCount: AyahRepeatCount.once,
       speed: state.tartilSlowMode ? 0.75 : 1.0,
-      qari: qari,
     );
 
     if (!ref.mounted) return;
+    unawaited(
+      _refreshCacheIndicator(lesson.surahNumber, lesson.ayahNumber),
+    );
     if (result == AyahAudioPlayResult.unavailableOffline) {
       state = state.copyWith(
         isPlayingUstadz: false,
@@ -382,9 +490,11 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
   }
 
   Future<bool> startOpenMic() async {
+    await _sudaisAudioService.stopMurottal();
     final ok = await _micService.startOpenMicRecording();
     if (ok) {
       state = state.copyWith(
+        isPlayingUstadz: false,
         isRecordingMic: true,
         micLevel: 0.15,
         clearEvaluation: true,
@@ -447,7 +557,11 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     final earnedStars = result.score >= 85 ? 10 : 5;
     ref
         .read(gamificationProvider.notifier)
-        .completeDailySession(earnedStars: earnedStars, earnedCoins: 3);
+        .completeDailySession(
+          earnedStars: earnedStars,
+          earnedCoins: 3,
+          fromNgajiEvaluation: true,
+        );
 
     if (result.score >= 85) {
       final lesson = state.currentLesson;
@@ -474,6 +588,7 @@ class UstadzNgajiNotifier extends Notifier<UstadzNgajiState> {
     if (state.isPlayingMyVoice) {
       await _micService.stopRecordedPlayback();
     } else {
+      await _sudaisAudioService.stopMurottal();
       await _micService.playRecordedAttempt(path);
     }
   }

@@ -7,26 +7,27 @@ import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/utils/streak_date_helper.dart';
 import '../../../../core/widgets/bouncy_tap_wrapper.dart';
 import '../../../../core/widgets/curved_safe_scaffold.dart';
-import '../../../avatar/presentation/widgets/animated_muslim_avatar.dart';
+import '../../../avatar/domain/avatar_catalog.dart';
+import '../../../avatar/presentation/widgets/profile_border_avatar.dart';
+import '../../../avatar/providers/avatar_provider.dart';
 import '../../../daily_duas/data/daily_duas_catalog.dart';
 import '../../../daily_duas/providers/daily_duas_provider.dart';
 import '../../../games/providers/daily_challenge_provider.dart';
 import '../../../gamification/domain/reward_catalog.dart';
 import '../../../gamification/providers/gamification_provider.dart';
 import '../../../home/providers/home_profile_provider.dart';
+import '../../../lafal_trainer/data/lafal_practice_catalog.dart';
+import '../../../lafal_trainer/providers/lafal_trainer_provider.dart';
 import '../../../mushaf/data/models/quran_page_model.dart';
 import '../../../mushaf/data/repositories/mushaf_repository.dart';
 import '../../../mushaf/providers/mushaf_providers.dart';
 import '../../../reminder/providers/reminder_provider.dart';
 import '../../providers/parent_settings_provider.dart';
 
-/// Layar Mode Orang Tua & Laporan Hafalan Anak:
-/// 1. Gerbang Keamanan Orang Tua (Soal Matematika Singkat / PIN 4 Digit)
-/// 2. Profil Anak Dinamis + Ringkasan Metrik Utama (Streak, Ayat, Doa, Lencana)
-/// 3. Progres Hafalan Al-Qur'an & Doa + Aktivitas Terakhir
-/// 4. Target Aktivitas Harian & Rincian Belajar Hari Ini
-/// 5. Riwayat Hafalan Ayat & Performa Kuis Mini-Games
-/// 6. Pengingat Murajaah & Pengaturan PIN Orang Tua.
+/// Mode Orang Tua & Laporan Perkembangan Anak (Redesign Bersih & Responsif):
+/// Menampilkan gerbang keamanan orang tua (Matematika / PIN 4 digit),
+/// profil nama panggilan & bingkai aktif anak, ringkasan progres hafalan,
+/// pengaturan target harian, riwayat kuis/ayat, serta jadwal pengingat.
 class ParentModeScreen extends ConsumerStatefulWidget {
   const ParentModeScreen({super.key});
 
@@ -109,7 +110,6 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Header Navigasi Mode Orang Tua
           Row(
             children: [
               BouncyTapWrapper(
@@ -141,14 +141,16 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _isUnlocked ? 'Laporan Hafalan' : 'Mode Orang Tua',
+                      _isUnlocked
+                          ? 'Laporan Hafalan ${profile.nickname}'
+                          : 'Mode Orang Tua',
                       softWrap: true,
-                      style: textTheme.headlineMedium?.copyWith(fontSize: 20),
+                      style: textTheme.headlineMedium?.copyWith(fontSize: 19.5),
                     ),
                     Text(
                       _isUnlocked
-                          ? 'Ringkasan perkembangan belajar ${profile.nickname}'
-                          : 'Area khusus orang tua & pendamping belajar',
+                          ? 'Pantau progres mengaji & atur jadwal harian'
+                          : 'Area pendamping belajar Ayah & Bunda',
                       softWrap: true,
                       style: textTheme.bodyMedium?.copyWith(fontSize: 12),
                     ),
@@ -157,45 +159,17 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
               ),
               if (_isUnlocked) ...[
                 const SizedBox(width: 8),
-                Tooltip(
-                  message: 'Kunci kembali Mode Orang Tua',
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(14),
-                    onTap: _lockDashboard,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.primarySoft,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: AppColors.primary.withValues(alpha: 0.35),
-                        ),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.lock_outline_rounded,
-                            size: 16,
-                            color: AppColors.primaryDark,
-                          ),
-                          SizedBox(width: 4),
-                          Text(
-                            'Kunci',
-                            style: TextStyle(
-                              fontFamily: 'Fredoka',
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primaryDark,
-                            ),
-                          ),
-                        ],
-                      ),
+                OutlinedButton.icon(
+                  onPressed: _lockDashboard,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 40),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
+                  icon: const Icon(Icons.lock_outline_rounded, size: 16),
+                  label: const Text('Kunci'),
                 ),
               ],
             ],
@@ -223,7 +197,7 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Container(
           constraints: const BoxConstraints(maxWidth: 420),
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             color: AppColors.surfaceCard,
             borderRadius: BorderRadius.circular(
@@ -233,13 +207,6 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
               color: AppColors.primary.withValues(alpha: 0.35),
               width: 1.6,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.textPrimary.withValues(alpha: 0.05),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
-              ),
-            ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -247,33 +214,31 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
             children: [
               Center(
                 child: Container(
-                  width: 66,
-                  height: 66,
+                  width: 62,
+                  height: 62,
                   decoration: const BoxDecoration(
                     color: AppColors.primarySoft,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    usePin ? Icons.pin_rounded : Icons.shield_outlined,
-                    size: 34,
+                    usePin ? Icons.pin_rounded : Icons.verified_user_rounded,
+                    size: 30,
                     color: AppColors.primaryDark,
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               Text(
-                'Verifikasi Orang Tua',
+                'Gerbang Khusus Ayah & Bunda',
                 textAlign: TextAlign.center,
-                softWrap: true,
-                style: textTheme.titleLarge?.copyWith(fontSize: 19),
+                style: textTheme.titleLarge?.copyWith(fontSize: 18.5),
               ),
               const SizedBox(height: 6),
               Text(
                 usePin
-                    ? 'Masukkan PIN 4 digit untuk membuka laporan perkembangan belajar.'
-                    : 'Selesaikan hitungan singkat berikut untuk membuka laporan & pengaturan:',
+                    ? 'Masukkan PIN 4 digit untuk membuka laporan perkembangan anak.'
+                    : 'Jawab soal singkat berikut untuk membuka laporan & pengaturan:',
                 textAlign: TextAlign.center,
-                softWrap: true,
                 style: textTheme.bodyMedium?.copyWith(height: 1.35),
               ),
               const SizedBox(height: 16),
@@ -281,15 +246,12 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
-                    vertical: 12,
+                    vertical: 10,
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.secondarySoft,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: AppColors.secondary.withValues(alpha: 0.8),
-                      width: 1.4,
-                    ),
+                    border: Border.all(color: AppColors.secondary),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -298,18 +260,16 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                         child: Text(
                           parentState.mathChallenge.prompt,
                           textAlign: TextAlign.center,
-                          softWrap: true,
                           style: const TextStyle(
                             fontFamily: 'Fredoka',
-                            fontSize: 25,
+                            fontSize: 24,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 6),
                       IconButton(
-                        tooltip: 'Ganti Soal Lain',
+                        tooltip: 'Soal Baru',
                         onPressed: () {
                           _gateInputCtrl.clear();
                           setState(() => _gateError = null);
@@ -342,7 +302,7 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                 onSubmitted: (_) => _submitGateVerification(parentState),
                 decoration: InputDecoration(
                   counterText: '',
-                  hintText: usePin ? '••••' : 'Jawaban angka...',
+                  hintText: usePin ? '••••' : 'Ketik jawaban...',
                   errorText: _gateError,
                   errorMaxLines: 2,
                   filled: true,
@@ -364,7 +324,7 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                   ),
                 ),
                 icon: const Icon(Icons.lock_open_rounded),
-                label: const Text('Buka Laporan Hafalan'),
+                label: const Text('Buka Mode Orang Tua'),
               ),
               if (parentState.hasCustomPin) ...[
                 const SizedBox(height: 6),
@@ -380,7 +340,6 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                     usePin
                         ? 'Lupa PIN? Gunakan Soal Matematika'
                         : 'Gunakan PIN 4 Digit',
-                    textAlign: TextAlign.center,
                   ),
                 ),
               ],
@@ -397,16 +356,18 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
   ) {
     final profile = ref.watch(homeProfileProvider);
     final gamif = ref.watch(gamificationProvider);
+    final avatarCfg = ref.watch(avatarProvider.select((s) => s.config));
     final mushaf = ref.watch(mushafSessionProvider);
     final repo = ref.watch(mushafRepositoryProvider);
     final duas = ref.watch(dailyDuasProvider);
+    final lafal = ref.watch(lafalTrainerProvider);
     final challenge = ref.watch(dailyChallengeProvider);
     final reminders = ref.watch(reminderProvider);
     final textTheme = Theme.of(context).textTheme;
 
-    // Gabungkan seluruh kunci ayat yang sudah dihafal dari session & riwayat persisten.
     final allMemorizedKeys = <String>{
       ...mushaf.memorizedAyahKeys,
+      ...gamif.rewardedAyahKeys,
       ...parentState.memorizedRecords.map((r) => r.ayahKey),
     };
     final totalMemorizedAyahs = allMemorizedKeys.length;
@@ -414,39 +375,40 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
     final touchedSurahs = <int>{};
     int juz30MemorizedAyahs = 0;
     for (final key in allMemorizedKeys) {
-      final parts = key.split(':');
-      if (parts.isNotEmpty) {
-        final sNum = int.tryParse(parts.first);
-        if (sNum != null) {
-          touchedSurahs.add(sNum);
-          if (sNum >= 78 && sNum <= 114) {
-            juz30MemorizedAyahs++;
-          }
-        }
+      final sNum = int.tryParse(key.split(':').first);
+      if (sNum != null) {
+        touchedSurahs.add(sNum);
+        if (sNum >= 78 && sNum <= 114) juz30MemorizedAyahs++;
       }
     }
-    final otherJuzMemorizedAyahs = totalMemorizedAyahs - juz30MemorizedAyahs;
 
     final juz30Surahs = repo.surahs.where((s) => s.number >= 78).toList();
-    final int juz30TotalVerses = juz30Surahs.isNotEmpty
+    final juz30Total = juz30Surahs.isNotEmpty
         ? juz30Surahs.fold<int>(0, (sum, s) => sum + s.verses)
         : 564;
-    final double juz30Ratio = juz30TotalVerses > 0
-        ? (juz30MemorizedAyahs / juz30TotalVerses).clamp(0.0, 1.0)
-        : 0.0;
+    final juz30Ratio =
+        (juz30MemorizedAyahs / juz30Total).clamp(0.0, 1.0);
 
-    final int memorizedDuaCount = duas.memorizedDuaIds.length;
-    final int totalDuaCount = DailyDuasCatalog.items.length;
-    final double duaRatio = totalDuaCount > 0
-        ? (memorizedDuaCount / totalDuaCount).clamp(0.0, 1.0)
-        : 0.0;
+    final duaDone = duas.memorizedDuaIds.length;
+    final duaTotal = DailyDuasCatalog.items.length;
+    final duaRatio = (duaDone / duaTotal).clamp(0.0, 1.0);
 
-    // Posisi Mushaf aktif secara dinamis (30 Juz).
-    final int currentPage = mushaf.isInitialized
-        ? mushaf.currentPage
-        : profile.lastMushafPage;
-    final int currentJuz = MushafRepository.juzForPage(currentPage);
-    final String currentSurahDetail = _resolveCurrentMushafPositionLabel(
+    final lafalIds = <String>{
+      ...lafal.completedCardIds,
+      ...gamif.completedLafalIds,
+    };
+    final lafalDone = lafalIds.length;
+    final lafalTotal = LafalPracticeCatalog.cards.length;
+    final lafalRatio = (lafalDone / lafalTotal).clamp(0.0, 1.0);
+
+    final badgeDone = gamif.earnedBadgeIds.length;
+    final badgeTotal = RewardCatalog.badges.length;
+    final badgeRatio = (badgeDone / badgeTotal).clamp(0.0, 1.0);
+
+    final currentPage =
+        mushaf.isInitialized ? mushaf.currentPage : profile.lastMushafPage;
+    final currentJuz = MushafRepository.juzForPage(currentPage);
+    final currentSurahLabel = _resolveMushafPosition(
       currentPage: currentPage,
       selectedSurahLatin: mushaf.selectedHotspot?.surahNameLatin,
       selectedAyahNumber: mushaf.selectedHotspot?.ayahNumber,
@@ -454,12 +416,10 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
       fallbackSurah: profile.lastSurahName,
     );
 
-    // Waktu aktivitas terakhir yang tercatat secara dinamis.
-    final String lastActivityLabel = _resolveLastActivityLabel(
+    final lastActivity = _resolveLastActivity(
       lastCompletedIso: gamif.lastCompletedDateIso,
-      todayActivityIso: gamif.todayCompletedActivities > 0
-          ? gamif.todayActivityDateIso
-          : null,
+      todayActivityIso:
+          gamif.todayCompletedActivities > 0 ? gamif.todayActivityDateIso : null,
       latestMemIso: parentState.memorizedRecords.isNotEmpty
           ? parentState.memorizedRecords.first.memorizedDateIso
           : null,
@@ -467,6 +427,8 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
           ? parentState.quizHistory.first.playedAtIso
           : null,
     );
+
+    final activeBorderLabel = AvatarCatalog.activeBorderLabelFor(avatarCfg);
 
     return RefreshIndicator(
       color: AppColors.primary,
@@ -477,18 +439,14 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // 1. KARTU PROFIL DINAMIS & METRIK INTI
+            // 1. KARTU RINGKASAN PROFIL ANAK DINAMIS
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFEAFBF8), Color(0xFFFFF8EC)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(24),
+                color: AppColors.surfaceCard,
+                borderRadius: BorderRadius.circular(22),
                 border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.35),
+                  color: AppColors.primary.withValues(alpha: 0.38),
                   width: 1.5,
                 ),
               ),
@@ -496,20 +454,10 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(2.5),
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [AppColors.primary, AppColors.secondary],
-                          ),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const AnimatedMuslimAvatar(
-                          size: 56,
-                          interactive: false,
-                        ),
+                      const AvatarWithProfileBorder(
+                        size: 62,
+                        interactive: false,
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -530,182 +478,176 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                                 const SizedBox(width: 6),
                                 InkWell(
                                   borderRadius: BorderRadius.circular(8),
-                                  onTap: () => _showEditChildNameDialog(
+                                  onTap: () => _showEditNameDialog(
                                     context,
                                     profile.nickname,
                                   ),
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
-                                      horizontal: 7,
+                                      horizontal: 8,
                                       vertical: 3,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      color: AppColors.primarySoft,
                                       borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(
-                                        color: AppColors.cardBorder,
+                                    ),
+                                    child: const Text(
+                                      'Ubah',
+                                      style: TextStyle(
+                                        fontFamily: 'Nunito',
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primaryDark,
                                       ),
                                     ),
-                                    child: const Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          Icons.edit_rounded,
-                                          size: 12,
-                                          color: AppColors.primaryDark,
-                                        ),
-                                        SizedBox(width: 3),
-                                        Text(
-                                          'Nama',
-                                          style: TextStyle(
-                                            fontFamily: 'Nunito',
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.primaryDark,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 5),
-                            Wrap(
-                              spacing: 6,
-                              runSpacing: 4,
-                              children: [
-                                _StatusPill(
-                                  icon: gamif.completedToday
-                                      ? Icons.check_circle_rounded
-                                      : Icons.schedule_rounded,
-                                  label: gamif.completedToday
-                                      ? 'Sudah belajar hari ini'
-                                      : 'Belum mulai hari ini',
-                                  backgroundColor: gamif.completedToday
-                                      ? AppColors.primarySoft
-                                      : Colors.white,
-                                  foregroundColor: gamif.completedToday
-                                      ? AppColors.primaryDark
-                                      : AppColors.textSecondary,
-                                ),
-                                if (gamif.usedFreezeToday)
-                                  _StatusPill(
-                                    icon: Icons.ac_unit_rounded,
-                                    label: 'Pelindung terpakai',
-                                    backgroundColor: AppColors.streakFreezeIce
-                                        .withValues(alpha: 0.14),
-                                    foregroundColor: AppColors.streakFreezeIce,
-                                  ),
-                              ],
+                            const SizedBox(height: 4),
+                            Text(
+                              gamif.completedToday
+                                  ? '✓ Sudah belajar hari ini • Terakhir: $lastActivity'
+                                  : 'Belum mulai hari ini • Terakhir: $lastActivity',
+                              softWrap: true,
+                              style: textTheme.bodyMedium?.copyWith(
+                                fontSize: 12,
+                                color: gamif.completedToday
+                                    ? AppColors.primaryDark
+                                    : AppColors.textSecondary,
+                                fontWeight: gamif.completedToday
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                              ),
                             ),
+                            if (activeBorderLabel != null) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                'Bingkai: $activeBorderLabel',
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.purplePlayful,
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  _ResponsiveMetricGrid(
-                    tiles: [
-                      _SummaryMetricTile(
-                        label: 'Streak Belajar',
-                        value: '${gamif.streakDays} Hari',
-                        subtitle:
-                            'Pelindung: ${gamif.streakFreezeCount}/${RewardCatalog.maxStreakFreezeStock}',
+                  const SizedBox(height: 14),
+                  _TwoColInfoGrid(
+                    items: [
+                      _MetricBox(
                         icon: Icons.local_fire_department_rounded,
                         color: AppColors.streakFlame,
+                        title: 'Streak Konsisten',
+                        value: '${gamif.streakDays} Hari',
+                        detail:
+                            'Rekor ${gamif.maxStreakReached} hr • Pelindung ${gamif.streakFreezeCount}/3',
                       ),
-                      _SummaryMetricTile(
-                        label: 'Ayat Dihafal',
-                        value: '$totalMemorizedAyahs Ayat',
-                        subtitle: touchedSurahs.isEmpty
-                            ? 'Belum ada surah'
-                            : '${touchedSurahs.length} Surah dipelajari',
+                      _MetricBox(
                         icon: Icons.menu_book_rounded,
                         color: AppColors.primaryDark,
+                        title: 'Ayat Dihafal',
+                        value: '$totalMemorizedAyahs Ayat',
+                        detail: touchedSurahs.isEmpty
+                            ? 'Posisi Hal. $currentPage (Juz $currentJuz)'
+                            : '${touchedSurahs.length} Surah • Hal. $currentPage',
                       ),
-                      _SummaryMetricTile(
-                        label: 'Doa Harian',
-                        value: '$memorizedDuaCount/$totalDuaCount',
-                        subtitle: '${(duaRatio * 100).round()}% doa dikuasai',
+                      _MetricBox(
                         icon: Icons.volunteer_activism_rounded,
-                        color: AppColors.accentDark,
+                        color: const Color(0xFF0D9488),
+                        title: 'Doa & Lafal',
+                        value: '$duaDone/100 Doa',
+                        detail: 'Studio Lafal: $lafalDone/$lafalTotal Lulus',
                       ),
-                      _SummaryMetricTile(
-                        label: 'Capaian & Bintang',
-                        value: '${gamif.stars} ⭐',
-                        subtitle:
-                            '${gamif.earnedBadgeIds.length}/${RewardCatalog.badges.length} Lencana • ${gamif.totalSessionsCompleted} Sesi',
+                      _MetricBox(
                         icon: Icons.workspace_premium_rounded,
                         color: AppColors.purplePlayful,
+                        title: 'Pencapaian',
+                        value: '$badgeDone/$badgeTotal',
+                        detail:
+                            'Saldo ${gamif.stars} ⭐ • ${gamif.coins} Koin',
                       ),
                     ],
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
 
-            // 2. RINGKASAN PROGRES HAFALAN & AKTIVITAS TERAKHIR
-            _ParentSectionCard(
-              icon: Icons.insights_rounded,
-              iconColor: AppColors.primaryDark,
-              title: 'Progres Hafalan & Aktivitas Terakhir',
+            // 2. RINGKASAN PROGRES KURIKULUM ANAK
+            _CleanCard(
+              icon: Icons.bar_chart_rounded,
+              color: AppColors.primaryDark,
+              title: 'Progres Belajar ${profile.nickname}',
+              trailing: 'Hal. $currentPage • Juz $currentJuz',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _ProgressBarRow(
-                    title: 'Hafalan Juz 30',
-                    trailing: '$juz30MemorizedAyahs / $juz30TotalVerses Ayat',
+                  _CleanProgressRow(
+                    label: 'Hafalan Juz 30',
+                    valueText: '$juz30MemorizedAyahs/$juz30Total Ayat',
                     ratio: juz30Ratio,
                     color: AppColors.primary,
-                    footnote: otherJuzMemorizedAyahs > 0
-                        ? '+$otherJuzMemorizedAyahs ayat dihafal di Juz lainnya (Mushaf 30 Juz)'
-                        : null,
                   ),
-                  const SizedBox(height: 12),
-                  _ProgressBarRow(
-                    title: 'Hafalan Doa Harian',
-                    trailing: '$memorizedDuaCount / $totalDuaCount Doa',
+                  const SizedBox(height: 10),
+                  _CleanProgressRow(
+                    label: '100 Doa Harian Anak',
+                    valueText: '$duaDone/$duaTotal Doa',
                     ratio: duaRatio,
                     color: AppColors.accent,
                   ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12),
-                    child: Divider(height: 1, color: AppColors.cardBorder),
+                  const SizedBox(height: 10),
+                  _CleanProgressRow(
+                    label: 'Studio Lafal & Makhraj',
+                    valueText: '$lafalDone/$lafalTotal Materi',
+                    ratio: lafalRatio,
+                    color: AppColors.purplePlayful,
                   ),
-                  _KeyValueInfoRow(
-                    icon: Icons.history_rounded,
-                    label: 'Aktivitas Terakhir',
-                    value: lastActivityLabel,
+                  const SizedBox(height: 10),
+                  _CleanProgressRow(
+                    label: '50 Pencapaian & Bingkai',
+                    valueText: '$badgeDone/$badgeTotal Terbuka',
+                    ratio: badgeRatio,
+                    color: const Color(0xFFD97706),
                   ),
-                  const SizedBox(height: 8),
-                  _KeyValueInfoRow(
-                    icon: Icons.import_contacts_rounded,
-                    label: 'Posisi Mushaf',
-                    value:
-                        'Hal. $currentPage • Juz $currentJuz ($currentSurahDetail)',
-                  ),
-                  const SizedBox(height: 8),
-                  _KeyValueInfoRow(
-                    icon: Icons.checklist_rounded,
-                    label: 'Ceklis Murajaah',
-                    value: mushaf.murajaahChecks.isEmpty
-                        ? 'Belum ada blok halaman diceklis'
-                        : '${mushaf.murajaahChecks.length} blok halaman dituntaskan',
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.background,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      'Bacaan Mushaf Aktif: $currentSurahLabel (Hal. $currentPage, Juz $currentJuz)',
+                      softWrap: true,
+                      style: textTheme.bodyMedium?.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
 
-            // 3. TARGET HARIAN & KEGIATAN HARI INI
-            _ParentSectionCard(
+            // 3. TARGET AKTIVITAS HARIAN ANAK
+            _CleanCard(
               icon: Icons.flag_rounded,
-              iconColor: AppColors.primary,
-              title: 'Target Harian ${profile.nickname}',
-              trailingBadge:
-                  '${gamif.todayCompletedActivities}/${gamif.dailyTargetActivities} Selesai',
+              color: AppColors.primary,
+              title: 'Target Aktivitas Harian Anak',
+              trailing:
+                  '${gamif.todayCompletedActivities}/${gamif.dailyTargetActivities} Hari Ini',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -713,313 +655,217 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                     borderRadius: BorderRadius.circular(999),
                     child: LinearProgressIndicator(
                       value: gamif.dailyTargetProgressRatio,
-                      minHeight: 9,
+                      minHeight: 8,
                       backgroundColor: AppColors.primarySoft,
                       valueColor: const AlwaysStoppedAnimation<Color>(
                         AppColors.primary,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Bonus target harian otomatis +${GamificationNotifier.dailyTargetBonusStars} ⭐ dan +${GamificationNotifier.dailyTargetBonusCoins} Koin saat terpenuhi.',
-                    softWrap: true,
-                    style: textTheme.bodyMedium?.copyWith(fontSize: 12),
-                  ),
                   const SizedBox(height: 10),
                   Wrap(
-                    spacing: 8,
+                    spacing: 6,
                     runSpacing: 6,
                     children: [
-                      _ActivityCheckChip(
+                      _MiniDonePill(
                         label: 'Mushaf / Ngaji',
                         done: gamif.todayDidMushafOrNgaji,
                       ),
-                      _ActivityCheckChip(
+                      _MiniDonePill(
                         label: 'Doa Harian',
                         done: gamif.todayDidDua,
                       ),
-                      _ActivityCheckChip(
+                      _MiniDonePill(
                         label: 'Mini-Game',
                         done: gamif.todayDidGame,
                       ),
-                      _ActivityCheckChip(
+                      _MiniDonePill(
                         label: 'Tantangan Harian',
                         done: challenge.isCompletedToday,
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    'Atur Target Aktivitas per Hari:',
-                    softWrap: true,
-                    style: textTheme.bodyLarge?.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: [2, 3, 5].map((targetOpt) {
-                      final selected = gamif.dailyTargetActivities == targetOpt;
+                    children: [2, 3, 5].map((opt) {
+                      final selected = gamif.dailyTargetActivities == opt;
                       return ChoiceChip(
-                        label: Text('$targetOpt Aktivitas'),
+                        label: Text('$opt Aktivitas / Hari'),
                         selected: selected,
                         selectedColor: AppColors.primary,
                         backgroundColor: AppColors.background,
                         labelStyle: TextStyle(
                           fontFamily: 'Fredoka',
-                          fontSize: 13,
+                          fontSize: 12.5,
                           color: selected
                               ? Colors.white
                               : AppColors.textPrimary,
                         ),
                         onSelected: (_) => ref
                             .read(gamificationProvider.notifier)
-                            .setDailyTargetActivities(targetOpt),
+                            .setDailyTargetActivities(opt),
                       );
                     }).toList(),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
 
-            // 4. RIWAYAT AYAT YANG SUDAH DIHAFAL
-            _ParentSectionCard(
-              icon: Icons.auto_stories_rounded,
-              iconColor: AppColors.primaryDark,
-              title: 'Riwayat Hafalan Ayat Terbaru',
-              trailingBadge: parentState.memorizedRecords.isEmpty
-                  ? null
-                  : '${parentState.memorizedRecords.length} Tercatat',
-              child: parentState.memorizedRecords.isEmpty
-                  ? _EmptyInfoBox(
-                      icon: Icons.menu_book_outlined,
-                      message:
-                          'Belum ada ayat yang ditandai hafal oleh ${profile.nickname}. Ayat yang ditandai "Sudah Hafal" di Mushaf atau lulus di Mode Ngaji akan muncul di sini.',
-                    )
-                  : Column(
-                      children: parentState.memorizedRecords.take(6).map((rec) {
-                        final resolvedSurah =
-                            repo.surahByNumber(rec.surahNumber)?.latin ??
-                            (rec.surahNameLatin.isNotEmpty
-                                ? rec.surahNameLatin
-                                : 'Surah ${rec.surahNumber}');
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 10,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.background,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: AppColors.cardBorder),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 32,
-                                  height: 32,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.primarySoft,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(
-                                    Icons.verified_rounded,
-                                    size: 17,
-                                    color: AppColors.primaryDark,
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'QS. $resolvedSurah : Ayat ${rec.ayahNumber}',
-                                        softWrap: true,
-                                        style: const TextStyle(
-                                          fontFamily: 'Fredoka',
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.textPrimary,
-                                        ),
-                                      ),
-                                      Text(
-                                        'Surah ke-${rec.surahNumber}',
-                                        softWrap: true,
-                                        style: textTheme.bodyMedium?.copyWith(
-                                          fontSize: 11.5,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Flexible(
-                                  flex: 0,
-                                  child: Text(
-                                    _formatHumanDate(rec.memorizedDateIso),
-                                    textAlign: TextAlign.right,
-                                    style: textTheme.bodyMedium?.copyWith(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-            ),
-            const SizedBox(height: 14),
-
-            // 5. PERFORMA & RIWAYAT KUIS MINI-GAMES
-            _ParentSectionCard(
+            // 4. RIWAYAT & REKOR KUIS MINI-GAMES + HAFALAN TERBARU
+            _CleanCard(
               icon: Icons.emoji_events_rounded,
-              iconColor: AppColors.accentDark,
-              title: 'Evaluasi & Kuis Murajaah',
+              color: AppColors.accentDark,
+              title: 'Riwayat & Rekor Kuis Mini-Games',
+              trailing: '${gamif.miniGamesPlayedCount} Sesi',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _ResponsiveScoreGrid(
-                    items: [
-                      _BestScoreItem(
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _ScorePill(
                         label: 'Sambung Ayat',
                         value: '${gamif.bestSambungAyatScore}%',
                       ),
-                      _BestScoreItem(
+                      _ScorePill(
                         label: 'Tebak Surah',
                         value: '${gamif.bestTebakSurahScore}%',
                       ),
-                      _BestScoreItem(
+                      _ScorePill(
                         label: 'Puzzle Ayat',
                         value: '${gamif.bestPuzzleAyatScore}%',
                       ),
-                      _BestScoreItem(
+                      _ScorePill(
                         label: 'Tantangan Harian',
-                        value:
-                            '${challenge.totalDailyChallengesCompleted}x Tuntas',
+                        value: '${challenge.totalDailyChallengesCompleted}x',
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  if (parentState.quizHistory.isEmpty)
-                    _EmptyInfoBox(
-                      icon: Icons.extension_outlined,
-                      message:
-                          'Belum ada riwayat sesi kuis yang dimainkan ${profile.nickname}.',
-                    )
-                  else
-                    ...parentState.quizHistory.take(5).map((q) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
+                  if (parentState.quizHistory.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    for (final q in parentState.quizHistory.take(4))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 10,
+                            horizontal: 11,
+                            vertical: 8,
                           ),
                           decoration: BoxDecoration(
                             color: AppColors.background,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: AppColors.cardBorder),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      '${q.gameTitle}${q.isDailyChallenge ? " • Harian" : ""}',
-                                      softWrap: true,
-                                      style: const TextStyle(
-                                        fontFamily: 'Fredoka',
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.textPrimary,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      'Benar ${q.correctCount}/${q.totalQuestions} • ${_formatHumanDate(q.playedAtIso)}',
-                                      softWrap: true,
-                                      style: textTheme.bodyMedium?.copyWith(
-                                        fontSize: 11.5,
-                                      ),
-                                    ),
-                                  ],
+                                child: Text(
+                                  '${q.gameTitle} • Benar ${q.correctCount}/${q.totalQuestions} (${_humanDate(q.playedAtIso)})',
+                                  softWrap: true,
+                                  style: const TextStyle(
+                                    fontFamily: 'Nunito',
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
+                              Text(
+                                '${q.scorePercent}%',
+                                style: TextStyle(
+                                  fontFamily: 'Fredoka',
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
                                   color: q.scorePercent >= 80
-                                      ? AppColors.primarySoft
-                                      : AppColors.secondarySoft,
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
-                                child: Text(
-                                  '${q.scorePercent}% (+${q.earnedStars}⭐)',
-                                  style: TextStyle(
-                                    fontFamily: 'Fredoka',
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: q.scorePercent >= 80
-                                        ? AppColors.primaryDark
-                                        : AppColors.accentDark,
-                                  ),
+                                      ? AppColors.primaryDark
+                                      : AppColors.accentDark,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                      );
-                    }),
+                      ),
+                  ] else ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      'Belum ada sesi kuis yang diselesaikan oleh ${profile.nickname}.',
+                      style: textTheme.bodyMedium?.copyWith(fontSize: 12),
+                    ),
+                  ],
+                  if (parentState.memorizedRecords.isNotEmpty) ...[
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8),
+                      child: Divider(height: 1, color: AppColors.cardBorder),
+                    ),
+                    Text(
+                      'Setoran Ayat Hafal Terbaru:',
+                      style: textTheme.titleMedium?.copyWith(fontSize: 13.5),
+                    ),
+                    const SizedBox(height: 6),
+                    for (final rec in parentState.memorizedRecords.take(4))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 5),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.verified_rounded,
+                              size: 15,
+                              color: AppColors.primaryDark,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                'QS. ${repo.surahByNumber(rec.surahNumber)?.latin ?? rec.surahNameLatin} : ${rec.ayahNumber}',
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              _humanDate(rec.memorizedDateIso),
+                              style: textTheme.bodyMedium?.copyWith(
+                                fontSize: 11.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
                 ],
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
 
-            // 6. JADWAL PENGINGAT MURAJAAH & PENGATURAN KEAMANAN
-            _ParentSectionCard(
+            // 5. JADWAL PENGINGAT MURAJAAH & PIN ORANG TUA
+            _CleanCard(
               icon: Icons.notifications_active_rounded,
-              iconColor: AppColors.coralReminder,
-              title: 'Pengingat Murajaah & Keamanan',
+              color: AppColors.coralReminder,
+              title: 'Jadwal Pengingat Murajaah',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ...reminders.schedules.map((sch) {
-                    return Padding(
+                  for (final sch in reminders.schedules)
+                    Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
-                          vertical: 6,
+                          vertical: 4,
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.background,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.cardBorder),
                         ),
                         child: Row(
                           children: [
-                            InkWell(
-                              borderRadius: BorderRadius.circular(10),
-                              onTap: () async {
+                            TextButton.icon(
+                              onPressed: () async {
                                 final picked = await showTimePicker(
                                   context: context,
                                   initialTime: TimeOfDay(
@@ -1037,47 +883,26 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                                       );
                                 }
                               },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: AppColors.cardBorder,
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      sch.formattedTime,
-                                      style: const TextStyle(
-                                        fontFamily: 'Fredoka',
-                                        fontSize: 14.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primaryDark,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    const Icon(
-                                      Icons.access_time_rounded,
-                                      size: 14,
-                                      color: AppColors.primaryDark,
-                                    ),
-                                  ],
+                              icon: const Icon(
+                                Icons.access_time_rounded,
+                                size: 16,
+                              ),
+                              label: Text(
+                                sch.formattedTime,
+                                style: const TextStyle(
+                                  fontFamily: 'Fredoka',
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 10),
                             Expanded(
                               child: Text(
                                 sch.label,
                                 softWrap: true,
-                                style: textTheme.bodyLarge?.copyWith(
-                                  fontSize: 13,
+                                style: const TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
@@ -1091,28 +916,27 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
                           ],
                         ),
                       ),
-                    );
-                  }),
-                  const SizedBox(height: 6),
+                    ),
+                  const SizedBox(height: 4),
                   Wrap(
-                    spacing: 10,
+                    spacing: 8,
                     runSpacing: 8,
                     children: [
                       OutlinedButton.icon(
                         onPressed: () => context.push('/reminder'),
-                        icon: const Icon(Icons.alarm_add_rounded, size: 18),
-                        label: const Text('Kelola Jadwal Pengingat'),
+                        icon: const Icon(Icons.alarm_rounded, size: 17),
+                        label: const Text('Pengingat Lengkap'),
                       ),
                       OutlinedButton.icon(
-                        onPressed: () => _showConfigurePinDialog(
+                        onPressed: () => _showPinDialog(
                           context,
                           parentState.hasCustomPin,
                         ),
-                        icon: const Icon(Icons.lock_rounded, size: 18),
+                        icon: const Icon(Icons.pin_rounded, size: 17),
                         label: Text(
                           parentState.hasCustomPin
                               ? 'Ubah / Hapus PIN'
-                              : 'Pasang PIN 4 Digit',
+                              : 'Atur PIN 4 Digit',
                         ),
                       ),
                     ],
@@ -1126,7 +950,7 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
     );
   }
 
-  static String _resolveCurrentMushafPositionLabel({
+  static String _resolveMushafPosition({
     required int currentPage,
     required String? selectedSurahLatin,
     required int? selectedAyahNumber,
@@ -1144,16 +968,15 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
           .where((s) => currentPage >= s.startPage && currentPage <= s.endPage)
           .toList();
       if (matches.isNotEmpty) {
-        if (matches.length == 1) {
-          return 'QS. ${matches.first.latin}';
-        }
-        return 'QS. ${matches.first.latin} – ${matches.last.latin}';
+        return matches.length == 1
+            ? 'QS. ${matches.first.latin}'
+            : 'QS. ${matches.first.latin} – ${matches.last.latin}';
       }
     }
     return 'QS. $fallbackSurah';
   }
 
-  static String _resolveLastActivityLabel({
+  static String _resolveLastActivity({
     required String? lastCompletedIso,
     required String? todayActivityIso,
     required String? latestMemIso,
@@ -1171,22 +994,17 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
       if (latestQuizIso != null && latestQuizIso.length >= 10)
         latestQuizIso.substring(0, 10),
     ];
-
-    if (candidates.isEmpty) {
-      return 'Belum ada aktivitas tercatat';
-    }
+    if (candidates.isEmpty) return 'Belum tercatat';
     candidates.sort((a, b) => b.compareTo(a));
-    return _formatHumanDate(candidates.first);
+    return _humanDate(candidates.first);
   }
 
-  static String _formatHumanDate(String rawIso) {
+  static String _humanDate(String rawIso) {
     if (rawIso.isEmpty) return '-';
     final clean = rawIso.length >= 10 ? rawIso.substring(0, 10) : rawIso;
     final parsed = StreakDateHelper.tryParseIsoDate(clean);
     if (parsed == null) return clean;
-
-    final now = DateTime.now();
-    final diff = StreakDateHelper.calendarDayDiff(parsed, now);
+    final diff = StreakDateHelper.calendarDayDiff(parsed, DateTime.now());
     const months = [
       'Jan',
       'Feb',
@@ -1201,197 +1019,172 @@ class _ParentModeScreenState extends ConsumerState<ParentModeScreen> {
       'Nov',
       'Des',
     ];
-    final formatted =
+    final label =
         '${parsed.day} ${months[(parsed.month - 1).clamp(0, 11)]} ${parsed.year}';
-    if (diff == 0) return 'Hari ini ($formatted)';
-    if (diff == 1) return 'Kemarin ($formatted)';
-    return formatted;
+    if (diff == 0) return 'Hari ini';
+    if (diff == 1) return 'Kemarin';
+    return label;
   }
 
-  Future<void> _showEditChildNameDialog(
+  Future<void> _showEditNameDialog(
     BuildContext context,
     String currentName,
   ) async {
     final ctrl = TextEditingController(text: currentName);
     await showDialog<void>(
       context: context,
-      builder: (dialogCtx) {
-        return AlertDialog(
-          backgroundColor: AppColors.background,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.background,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text('Nama Panggilan Anak'),
+        content: TextField(
+          controller: ctrl,
+          maxLength: 24,
+          autofocus: true,
+          decoration: InputDecoration(
+            hintText: 'Masukkan nama panggilan anak',
+            filled: true,
+            fillColor: AppColors.surfaceCard,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
           ),
-          title: const Text('Nama Panggilan Anak'),
-          content: TextField(
-            controller: ctrl,
-            maxLength: 24,
-            autofocus: true,
-            decoration: InputDecoration(
-              hintText: 'Masukkan nama panggilan anak',
-              filled: true,
-              fillColor: AppColors.surfaceCard,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Batal'),
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogCtx).pop(),
-              child: const Text('Batal'),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                final trimmed = ctrl.text.trim();
-                if (trimmed.isNotEmpty) {
-                  ref
-                      .read(homeProfileProvider.notifier)
-                      .updateProfile(nickname: trimmed);
-                }
-                Navigator.of(dialogCtx).pop();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('Simpan'),
-            ),
-          ],
-        );
-      },
+          ElevatedButton(
+            onPressed: () {
+              final trimmed = ctrl.text.trim();
+              if (trimmed.isNotEmpty) {
+                ref
+                    .read(homeProfileProvider.notifier)
+                    .updateProfile(nickname: trimmed);
+              }
+              Navigator.of(ctx).pop();
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
+            child: const Text('Simpan'),
+          ),
+        ],
+      ),
     );
     ctrl.dispose();
   }
 
-  Future<void> _showConfigurePinDialog(
-    BuildContext context,
-    bool alreadyHasPin,
-  ) async {
-    final pinCtrl = TextEditingController();
+  Future<void> _showPinDialog(BuildContext context, bool hasPin) async {
+    final ctrl = TextEditingController();
     await showDialog<void>(
       context: context,
-      builder: (dialogCtx) {
-        return AlertDialog(
-          backgroundColor: AppColors.background,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.background,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text('PIN 4 Digit Orang Tua'),
+        content: TextField(
+          controller: ctrl,
+          keyboardType: TextInputType.number,
+          maxLength: 4,
+          obscureText: true,
+          decoration: InputDecoration(
+            hintText: 'Contoh: 1234',
+            filled: true,
+            fillColor: AppColors.surfaceCard,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
           ),
-          title: const Text('PIN 4 Digit Orang Tua'),
-          content: TextField(
-            controller: pinCtrl,
-            keyboardType: TextInputType.number,
-            maxLength: 4,
-            obscureText: true,
-            decoration: InputDecoration(
-              hintText: 'Masukkan 4 angka (contoh: 1234)',
-              filled: true,
-              fillColor: AppColors.surfaceCard,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
-          ),
-          actions: [
-            if (alreadyHasPin)
-              TextButton(
-                onPressed: () async {
-                  await ref.read(parentModeProvider.notifier).removeCustomPin();
-                  if (dialogCtx.mounted) Navigator.of(dialogCtx).pop();
-                },
-                child: const Text('Hapus PIN'),
-              ),
+        ),
+        actions: [
+          if (hasPin)
             TextButton(
-              onPressed: () => Navigator.of(dialogCtx).pop(),
-              child: const Text('Batal'),
-            ),
-            ElevatedButton(
               onPressed: () async {
-                final ok = await ref
-                    .read(parentModeProvider.notifier)
-                    .setCustomPin(pinCtrl.text);
-                if (ok && dialogCtx.mounted) {
-                  Navigator.of(dialogCtx).pop();
-                }
+                await ref.read(parentModeProvider.notifier).removeCustomPin();
+                if (ctx.mounted) Navigator.of(ctx).pop();
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('Simpan PIN'),
+              child: const Text('Hapus PIN'),
             ),
-          ],
-        );
-      },
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Batal'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              final ok = await ref
+                  .read(parentModeProvider.notifier)
+                  .setCustomPin(ctrl.text);
+              if (ok && ctx.mounted) Navigator.of(ctx).pop();
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
+            child: const Text('Simpan PIN'),
+          ),
+        ],
+      ),
     );
-    pinCtrl.dispose();
+    ctrl.dispose();
   }
 }
 
-class _ParentSectionCard extends StatelessWidget {
-  const _ParentSectionCard({
+class _CleanCard extends StatelessWidget {
+  const _CleanCard({
     required this.icon,
-    required this.iconColor,
+    required this.color,
     required this.title,
     required this.child,
-    this.trailingBadge,
+    this.trailing,
   });
 
   final IconData icon;
-  final Color iconColor;
+  final Color color;
   final String title;
-  final String? trailingBadge;
+  final String? trailing;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: AppColors.surfaceCard,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.cardBorder, width: 1.4),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.cardBorder, width: 1.3),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                width: 34,
-                height: 34,
+                width: 32,
+                height: 32,
                 decoration: BoxDecoration(
-                  color: iconColor.withValues(alpha: 0.13),
+                  color: color.withValues(alpha: 0.13),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(icon, color: iconColor, size: 19),
+                child: Icon(icon, color: color, size: 18),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 9),
               Expanded(
                 child: Text(
                   title,
                   softWrap: true,
-                  style: textTheme.titleLarge?.copyWith(fontSize: 16.5),
+                  style: textTheme.titleLarge?.copyWith(fontSize: 15.5),
                 ),
               ),
-              if (trailingBadge != null) ...[
+              if (trailing != null) ...[
                 const SizedBox(width: 8),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 9,
-                    vertical: 4,
+                    vertical: 3.5,
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    trailingBadge!,
+                    trailing!,
                     style: const TextStyle(
                       fontFamily: 'Fredoka',
-                      fontSize: 11.5,
+                      fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: AppColors.primaryDark,
                     ),
@@ -1400,7 +1193,7 @@ class _ParentSectionCard extends StatelessWidget {
               ],
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           child,
         ],
       ),
@@ -1408,75 +1201,66 @@ class _ParentSectionCard extends StatelessWidget {
   }
 }
 
-class _ResponsiveMetricGrid extends StatelessWidget {
-  const _ResponsiveMetricGrid({required this.tiles});
+class _TwoColInfoGrid extends StatelessWidget {
+  const _TwoColInfoGrid({required this.items});
 
-  final List<_SummaryMetricTile> tiles;
+  final List<_MetricBox> items;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth <= 0) return const SizedBox.shrink();
-        final int cols = constraints.maxWidth >= 560
-            ? 4
-            : (constraints.maxWidth < 270 ? 1 : 2);
-        const double gap = 10.0;
-
+        final cols = constraints.maxWidth < 290 ? 1 : 2;
+        const gap = 8.0;
         final rows = <Widget>[];
-        for (int i = 0; i < tiles.length; i += cols) {
+        for (int i = 0; i < items.length; i += cols) {
           if (rows.isNotEmpty) rows.add(const SizedBox(height: gap));
-          final children = <Widget>[];
-          for (int c = 0; c < cols; c++) {
-            if (c > 0) children.add(const SizedBox(width: gap));
-            final idx = i + c;
-            if (idx < tiles.length) {
-              children.add(Expanded(child: tiles[idx]));
-            } else {
-              children.add(const Expanded(child: SizedBox.shrink()));
-            }
-          }
           rows.add(
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: children,
+                children: [
+                  for (int c = 0; c < cols; c++) ...[
+                    if (c > 0) const SizedBox(width: gap),
+                    Expanded(
+                      child: i + c < items.length
+                          ? items[i + c]
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
               ),
             ),
           );
         }
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: rows,
-        );
+        return Column(children: rows);
       },
     );
   }
 }
 
-class _SummaryMetricTile extends StatelessWidget {
-  const _SummaryMetricTile({
-    required this.label,
-    required this.value,
-    required this.subtitle,
+class _MetricBox extends StatelessWidget {
+  const _MetricBox({
     required this.icon,
     required this.color,
+    required this.title,
+    required this.value,
+    required this.detail,
   });
 
-  final String label;
-  final String value;
-  final String subtitle;
   final IconData icon;
   final Color color;
+  final String title;
+  final String value;
+  final String detail;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(11),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.background,
+        borderRadius: BorderRadius.circular(15),
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -1484,19 +1268,11 @@ class _SummaryMetricTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(icon, color: color, size: 18),
-              ),
-              const SizedBox(width: 8),
+              Icon(icon, color: color, size: 16),
+              const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  label,
+                  title,
                   softWrap: true,
                   style: const TextStyle(
                     fontFamily: 'Nunito',
@@ -1508,20 +1284,20 @@ class _SummaryMetricTile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Text(
             value,
             softWrap: true,
             style: const TextStyle(
               fontFamily: 'Fredoka',
-              fontSize: 17,
+              fontSize: 16.5,
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
           Text(
-            subtitle,
+            detail,
             softWrap: true,
             style: const TextStyle(
               fontFamily: 'Nunito',
@@ -1536,70 +1312,22 @@ class _SummaryMetricTile extends StatelessWidget {
   }
 }
 
-class _StatusPill extends StatelessWidget {
-  const _StatusPill({
-    required this.icon,
+class _CleanProgressRow extends StatelessWidget {
+  const _CleanProgressRow({
     required this.label,
-    required this.backgroundColor,
-    required this.foregroundColor,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color backgroundColor;
-  final Color foregroundColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: foregroundColor.withValues(alpha: 0.22)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 13, color: foregroundColor),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              label,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 11.5,
-                fontWeight: FontWeight.w700,
-                color: foregroundColor,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProgressBarRow extends StatelessWidget {
-  const _ProgressBarRow({
-    required this.title,
-    required this.trailing,
+    required this.valueText,
     required this.ratio,
     required this.color,
-    this.footnote,
   });
 
-  final String title;
-  final String trailing;
+  final String label;
+  final String valueText;
   final double ratio;
   final Color color;
-  final String? footnote;
 
   @override
   Widget build(BuildContext context) {
-    final percent = (ratio * 100).round();
-
+    final pct = (ratio * 100).round();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1607,109 +1335,44 @@ class _ProgressBarRow extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                title,
+                label,
                 softWrap: true,
                 style: const TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Nunito',
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
               ),
             ),
-            const SizedBox(width: 8),
-            Flexible(
-              flex: 0,
-              child: Text(
-                '$trailing ($percent%)',
-                style: const TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textSecondary,
-                ),
+            Text(
+              '$valueText ($pct%)',
+              style: const TextStyle(
+                fontFamily: 'Nunito',
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textSecondary,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 5),
         ClipRRect(
           borderRadius: BorderRadius.circular(999),
           child: LinearProgressIndicator(
             value: ratio,
-            minHeight: 8,
+            minHeight: 7,
             backgroundColor: color.withValues(alpha: 0.14),
             valueColor: AlwaysStoppedAnimation<Color>(color),
           ),
         ),
-        if (footnote != null) ...[
-          const SizedBox(height: 4),
-          Text(
-            footnote!,
-            softWrap: true,
-            style: const TextStyle(
-              fontFamily: 'Nunito',
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primaryDark,
-            ),
-          ),
-        ],
       ],
     );
   }
 }
 
-class _KeyValueInfoRow extends StatelessWidget {
-  const _KeyValueInfoRow({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 17, color: AppColors.textSecondary),
-        const SizedBox(width: 8),
-        Expanded(
-          child: RichText(
-            text: TextSpan(
-              style: const TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 12.5,
-                height: 1.35,
-                color: AppColors.textSecondary,
-              ),
-              children: [
-                TextSpan(text: '$label: '),
-                TextSpan(
-                  text: value,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ActivityCheckChip extends StatelessWidget {
-  const _ActivityCheckChip({
-    required this.label,
-    required this.done,
-  });
+class _MiniDonePill extends StatelessWidget {
+  const _MiniDonePill({required this.label, required this.done});
 
   final String label;
   final bool done;
@@ -1717,7 +1380,7 @@ class _ActivityCheckChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: done ? AppColors.primarySoft : AppColors.background,
         borderRadius: BorderRadius.circular(999),
@@ -1732,20 +1395,17 @@ class _ActivityCheckChip extends StatelessWidget {
         children: [
           Icon(
             done ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
-            size: 14,
+            size: 13,
             color: done ? AppColors.primaryDark : AppColors.textSecondary,
           ),
-          const SizedBox(width: 5),
-          Flexible(
-            child: Text(
-              label,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: done ? AppColors.primaryDark : AppColors.textSecondary,
-              ),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Nunito',
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: done ? AppColors.primaryDark : AppColors.textSecondary,
             ),
           ),
         ],
@@ -1754,137 +1414,29 @@ class _ActivityCheckChip extends StatelessWidget {
   }
 }
 
-class _BestScoreItem {
-  const _BestScoreItem({required this.label, required this.value});
+class _ScorePill extends StatelessWidget {
+  const _ScorePill({required this.label, required this.value});
 
   final String label;
   final String value;
-}
-
-class _ResponsiveScoreGrid extends StatelessWidget {
-  const _ResponsiveScoreGrid({required this.items});
-
-  final List<_BestScoreItem> items;
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth <= 0) return const SizedBox.shrink();
-        final int cols = constraints.maxWidth >= 520
-            ? 4
-            : (constraints.maxWidth < 260 ? 1 : 2);
-        const double gap = 8.0;
-
-        final rows = <Widget>[];
-        for (int i = 0; i < items.length; i += cols) {
-          if (rows.isNotEmpty) rows.add(const SizedBox(height: gap));
-          final children = <Widget>[];
-          for (int c = 0; c < cols; c++) {
-            if (c > 0) children.add(const SizedBox(width: gap));
-            final idx = i + c;
-            if (idx < items.length) {
-              final item = items[idx];
-              children.add(
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.background,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.cardBorder),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.label,
-                          softWrap: true,
-                          style: const TextStyle(
-                            fontFamily: 'Nunito',
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          item.value,
-                          softWrap: true,
-                          style: const TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            } else {
-              children.add(const Expanded(child: SizedBox.shrink()));
-            }
-          }
-          rows.add(
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: children,
-              ),
-            ),
-          );
-        }
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: rows,
-        );
-      },
-    );
-  }
-}
-
-class _EmptyInfoBox extends StatelessWidget {
-  const _EmptyInfoBox({
-    required this.icon,
-    required this.message,
-  });
-
-  final IconData icon;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: AppColors.background,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.cardBorder),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20, color: AppColors.textSecondary),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              message,
-              softWrap: true,
-              style: textTheme.bodyMedium?.copyWith(
-                fontSize: 12.5,
-                height: 1.35,
-              ),
-            ),
-          ),
-        ],
+      child: Text(
+        '$label: $value',
+        style: const TextStyle(
+          fontFamily: 'Nunito',
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: AppColors.textPrimary,
+        ),
       ),
     );
   }

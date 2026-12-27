@@ -10,4 +10,20 @@ abstract final class DailyDuasCatalog {
     ...kDuasPart2WorshipManners,
     ...kDuasPart3NatureProtection,
   ];
+
+  static final Map<String, DuaItem> _byId = {
+    for (final item in items) item.id: item,
+  };
+
+  static DuaItem? byId(String id) => _byId[id];
+
+  static int indexOfId(String id) => items.indexWhere((d) => d.id == id);
+
+  static DuaItem? adjacentOf(String currentId, int delta) {
+    final idx = indexOfId(currentId);
+    if (idx < 0) return null;
+    final nextIdx = idx + delta;
+    if (nextIdx < 0 || nextIdx >= items.length) return null;
+    return items[nextIdx];
+  }
 }

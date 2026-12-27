@@ -3,9 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
+import '../../../../core/services/structured_arabic_audio_service.dart';
 import '../../gamification/providers/gamification_provider.dart';
-import '../../mushaf/data/repositories/mushaf_repository.dart';
-import '../../mushaf/services/mushaf_audio_service.dart';
 import '../../ustadz_ngaji/services/open_mic_session_service.dart';
 import '../data/lafal_practice_catalog.dart';
 import '../domain/lafal_models.dart';
@@ -15,13 +14,16 @@ import '../services/lafal_evaluator.dart';
 class LafalTrainerState {
   const LafalTrainerState({
     required this.selectedLevel,
-    required this.cardIndexInLevel,
+    required this.activeCardId,
     required this.completedCardIds,
+    required this.availableMp3CardIds,
     required this.isPlayingExample,
     required this.isRecording,
     required this.isPlayingMyVoice,
     required this.micLevel,
     required this.celebrationCount,
+    this.playingCardId,
+    this.activeAudioMode,
     this.audioNoticeMessage,
     this.audioNoticeSerial = 0,
     this.latestAudioPath,
@@ -29,9 +31,12 @@ class LafalTrainerState {
   });
 
   final LafalStageLevel selectedLevel;
-  final int cardIndexInLevel;
+  final String activeCardId;
   final Set<String> completedCardIds;
+  final Set<String> availableMp3CardIds;
   final bool isPlayingExample;
+  final String? playingCardId;
+  final StructuredAudioSourceMode? activeAudioMode;
   final bool isRecording;
   final bool isPlayingMyVoice;
   final double micLevel;
@@ -45,16 +50,35 @@ class LafalTrainerState {
       LafalPracticeCatalog.byLevel(selectedLevel);
 
   LafalPracticeCard get currentCard {
+    final byId = LafalPracticeCatalog.byId(activeCardId);
+    if (byId != null && byId.level == selectedLevel) return byId;
     final list = levelCards;
-    if (list.isEmpty) return LafalPracticeCatalog.cards.first;
-    return list[cardIndexInLevel.clamp(0, list.length - 1)];
+    return list.isNotEmpty ? list.first : LafalPracticeCatalog.cards.first;
   }
 
+  int get cardIndexInLevel {
+    final list = levelCards;
+    final idx = list.indexWhere((c) => c.id == currentCard.id);
+    return idx >= 0 ? idx : 0;
+  }
+
+  /// Apakah kartu yang sedang tampil memiliki file MP3 asli di `assets/audio/lafal/<id>.mp3`.
+  bool get currentCardHasLocalMp3 =>
+      availableMp3CardIds.contains(currentCard.id);
+
+  /// Apakah audio contoh sedang memutar kartu yang sedang aktif saat ini.
+  bool get isPlayingCurrentCard =>
+      isPlayingExample && playingCardId == currentCard.id;
+
   factory LafalTrainerState.initial() {
-    return const LafalTrainerState(
+    final first = LafalPracticeCatalog.byLevel(
+      LafalStageLevel.hurufMakhraj,
+    ).first;
+    return LafalTrainerState(
       selectedLevel: LafalStageLevel.hurufMakhraj,
-      cardIndexInLevel: 0,
-      completedCardIds: <String>{},
+      activeCardId: first.id,
+      completedCardIds: const <String>{},
+      availableMp3CardIds: const <String>{},
       isPlayingExample: false,
       isRecording: false,
       isPlayingMyVoice: false,
@@ -65,9 +89,14 @@ class LafalTrainerState {
 
   LafalTrainerState copyWith({
     LafalStageLevel? selectedLevel,
-    int? cardIndexInLevel,
+    String? activeCardId,
     Set<String>? completedCardIds,
+    Set<String>? availableMp3CardIds,
     bool? isPlayingExample,
+    String? playingCardId,
+    bool clearPlayingCardId = false,
+    StructuredAudioSourceMode? activeAudioMode,
+    bool clearActiveAudioMode = false,
     bool? isRecording,
     bool? isPlayingMyVoice,
     double? micLevel,
@@ -80,9 +109,16 @@ class LafalTrainerState {
   }) {
     return LafalTrainerState(
       selectedLevel: selectedLevel ?? this.selectedLevel,
-      cardIndexInLevel: cardIndexInLevel ?? this.cardIndexInLevel,
+      activeCardId: activeCardId ?? this.activeCardId,
       completedCardIds: completedCardIds ?? this.completedCardIds,
+      availableMp3CardIds: availableMp3CardIds ?? this.availableMp3CardIds,
       isPlayingExample: isPlayingExample ?? this.isPlayingExample,
+      playingCardId: clearPlayingCardId
+          ? null
+          : (playingCardId ?? this.playingCardId),
+      activeAudioMode: clearActiveAudioMode
+          ? null
+          : (activeAudioMode ?? this.activeAudioMode),
       isRecording: isRecording ?? this.isRecording,
       isPlayingMyVoice: isPlayingMyVoice ?? this.isPlayingMyVoice,
       micLevel: micLevel ?? this.micLevel,
@@ -105,25 +141,39 @@ final lafalTrainerProvider =
 class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
   static const String _prefCompletedKey = 'hafidz_ceria_lafal_completed_v6b';
 
+  late final StructuredArabicAudioService _structuredAudio;
   late final OpenMicSessionService _micService;
   final LafalPronunciationEvaluator _evaluator =
       const LafalPronunciationEvaluator();
   final stt.SpeechToText _speech = stt.SpeechToText();
   bool _sttAvailable = false;
   String _liveRecognizedArabic = '';
+  int _actionSerial = 0;
 
   @override
   LafalTrainerState build() {
+    _structuredAudio = StructuredArabicAudioService()
+      ..onPlaybackStateChanged = (playingId, mode) {
+        if (!ref.mounted) return;
+        if (playingId == null) {
+          state = state.copyWith(
+            isPlayingExample: false,
+            clearPlayingCardId: true,
+            clearActiveAudioMode: true,
+          );
+        } else {
+          state = state.copyWith(
+            isPlayingExample: true,
+            playingCardId: playingId,
+            activeAudioMode: mode,
+          );
+        }
+      };
+
     _micService = OpenMicSessionService()
       ..onAmplitudeLevel = (lvl) {
         if (!ref.mounted) return;
         state = state.copyWith(micLevel: lvl);
-      }
-      ..onUstadzPlayingChanged = (playing) {
-        if (!ref.mounted) return;
-        if (state.isPlayingExample != playing) {
-          state = state.copyWith(isPlayingExample: playing);
-        }
       }
       ..onRecordedPlayingChanged = (playing) {
         if (!ref.mounted) return;
@@ -133,6 +183,7 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
       };
 
     ref.onDispose(() {
+      unawaited(_structuredAudio.dispose());
       unawaited(_micService.dispose());
       try {
         unawaited(_speech.stop());
@@ -142,9 +193,21 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
     Future.microtask(() {
       if (!ref.mounted) return;
       unawaited(_loadCompletedCards());
+      unawaited(_probeAvailableMp3Assets());
     });
 
     return LafalTrainerState.initial();
+  }
+
+  Future<void> _probeAvailableMp3Assets() async {
+    final found = <String>{};
+    for (final card in LafalPracticeCatalog.cards) {
+      if (await _structuredAudio.hasBundledMp3(card.audioAsset)) {
+        found.add(card.id);
+      }
+    }
+    if (!ref.mounted) return;
+    state = state.copyWith(availableMp3CardIds: found);
   }
 
   Future<void> _loadCompletedCards() async {
@@ -152,7 +215,9 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
       final prefs = await SharedPreferences.getInstance();
       final saved = prefs.getStringList(_prefCompletedKey) ?? const <String>[];
       if (!ref.mounted) return;
-      state = state.copyWith(completedCardIds: saved.toSet());
+      final savedSet = saved.toSet();
+      state = state.copyWith(completedCardIds: savedSet);
+      ref.read(gamificationProvider.notifier).syncCompletedLafalCards(savedSet);
     } catch (_) {}
   }
 
@@ -163,61 +228,121 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
     } catch (_) {}
   }
 
+  Future<void> stopExampleAudio() async {
+    _actionSerial++;
+    await _structuredAudio.stop();
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      isPlayingExample: false,
+      clearPlayingCardId: true,
+      clearActiveAudioMode: true,
+    );
+  }
+
   void selectLevel(LafalStageLevel level) {
     if (state.selectedLevel == level) return;
-    unawaited(_micService.stopUstadzExample());
+    _actionSerial++;
+    unawaited(_structuredAudio.stop());
     unawaited(_micService.stopRecordedPlayback());
+    final firstInLevel = LafalPracticeCatalog.byLevel(level).first;
     state = state.copyWith(
       selectedLevel: level,
-      cardIndexInLevel: 0,
+      activeCardId: firstInLevel.id,
+      isPlayingExample: false,
+      clearPlayingCardId: true,
+      clearActiveAudioMode: true,
+      clearFeedback: true,
+    );
+  }
+
+  /// Memilih materi langsung berdasarkan `cardId` (kebal pergeseran indeks).
+  void selectCardById(String cardId) {
+    final card = LafalPracticeCatalog.byId(cardId);
+    if (card == null) return;
+    if (state.activeCardId == card.id && state.selectedLevel == card.level) {
+      return;
+    }
+    _actionSerial++;
+    unawaited(_structuredAudio.stop());
+    unawaited(_micService.stopRecordedPlayback());
+    state = state.copyWith(
+      selectedLevel: card.level,
+      activeCardId: card.id,
+      isPlayingExample: false,
+      clearPlayingCardId: true,
+      clearActiveAudioMode: true,
       clearFeedback: true,
     );
   }
 
   void selectCardIndex(int index) {
-    final clamped = index.clamp(0, state.levelCards.length - 1);
-    unawaited(_micService.stopUstadzExample());
-    unawaited(_micService.stopRecordedPlayback());
-    state = state.copyWith(cardIndexInLevel: clamped, clearFeedback: true);
+    final list = state.levelCards;
+    if (list.isEmpty) return;
+    final clamped = index.clamp(0, list.length - 1);
+    selectCardById(list[clamped].id);
   }
 
   void nextCard() {
     final list = state.levelCards;
     if (list.isEmpty) return;
     final next = (state.cardIndexInLevel + 1) % list.length;
-    selectCardIndex(next);
+    selectCardById(list[next].id);
   }
 
   void resetCurrentAttempt() {
     state = state.copyWith(clearFeedback: true, micLevel: 0.0);
   }
 
-  Future<void> togglePlayExample({bool slowMode = false}) async {
-    if (state.isPlayingExample) {
-      await _micService.stopUstadzExample();
-      state = state.copyWith(isPlayingExample: false);
+  /// Memutar contoh pelafalan yang terikat langsung pada `cardId` aktif:
+  /// - Hentikan audio sebelumnya terlebih dahulu (`stop()`).
+  /// - Putar `assets/audio/lafal/<id>.mp3` via `just_audio` bila file tersedia.
+  /// - Bila belum tersedia, fallback ke TTS Arab berharakat akurat + indikator visual.
+  Future<void> togglePlayExample({
+    String? cardId,
+    bool slowMode = false,
+  }) async {
+    final targetCard =
+        (cardId != null ? LafalPracticeCatalog.byId(cardId) : null) ??
+        state.currentCard;
+
+    // Jika tombol ditekan saat kartu yang sama sedang berbunyi -> langsung hentikan.
+    if (state.isPlayingExample && state.playingCardId == targetCard.id) {
+      await stopExampleAudio();
       return;
     }
-    final card = state.currentCard;
-    final result = await _micService.playUstadzExample(
-      surahNumber: card.sampleSurahNumber,
-      ayahNumber: card.sampleAyahNumber,
-      speed: slowMode ? 0.75 : 0.95,
+
+    final serial = ++_actionSerial;
+    await _micService.stopRecordedPlayback();
+    await _structuredAudio.stop();
+
+    // Cegah race condition bila pengguna sudah pindah kartu / menekan tombol lagi.
+    if (!ref.mounted ||
+        serial != _actionSerial ||
+        state.currentCard.id != targetCard.id) {
+      return;
+    }
+
+    final res = await _structuredAudio.playById(
+      itemId: targetCard.id,
+      assetPath: targetCard.audioAsset,
+      ttsArabicText: targetCard.ttsArabicText,
+      repeatCount: 1,
+      speed: slowMode ? 0.78 : 0.96,
     );
-    if (!ref.mounted) return;
-    if (result == AyahAudioPlayResult.unavailableOffline) {
+
+    if (!ref.mounted || serial != _actionSerial) return;
+
+    if (res.mode == StructuredAudioSourceMode.localMp3 &&
+        !state.availableMp3CardIds.contains(targetCard.id)) {
       state = state.copyWith(
-        isPlayingExample: false,
-        audioNoticeMessage: MushafRepository.buildOfflineAudioNotice(
-          surahLabel: 'Surah ${card.sampleSurahNumber}',
-          ayahNumber: card.sampleAyahNumber,
-        ),
-        audioNoticeSerial: state.audioNoticeSerial + 1,
+        availableMp3CardIds: {...state.availableMp3CardIds, targetCard.id},
       );
     }
   }
 
   Future<bool> startListeningPractice() async {
+    _actionSerial++;
+    await _structuredAudio.stop();
     _liveRecognizedArabic = '';
     final ok = await _micService.startOpenMicRecording();
     if (!ok) return false;
@@ -241,6 +366,9 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
 
     if (!ref.mounted) return false;
     state = state.copyWith(
+      isPlayingExample: false,
+      clearPlayingCardId: true,
+      clearActiveAudioMode: true,
       isRecording: true,
       clearFeedback: true,
       micLevel: 0.25,
@@ -302,6 +430,7 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
       ref.read(gamificationProvider.notifier).completeDailySession(
         earnedStars: starsAwarded,
         earnedCoins: 2,
+        completedLafalCardId: card.id,
       );
     }
 
@@ -336,6 +465,7 @@ class LafalTrainerNotifier extends Notifier<LafalTrainerState> {
     if (state.isPlayingMyVoice) {
       await _micService.stopRecordedPlayback();
     } else {
+      await stopExampleAudio();
       await _micService.playRecordedAttempt(path);
     }
   }

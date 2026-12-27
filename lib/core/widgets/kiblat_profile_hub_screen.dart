@@ -4,14 +4,14 @@ import 'package:go_router/go_router.dart';
 import '../constants/app_colors.dart';
 import '../../features/gamification/presentation/screens/gamification_screen.dart';
 import '../../features/gamification/providers/gamification_provider.dart';
-import '../../features/avatar/presentation/widgets/animated_muslim_avatar.dart';
+import '../../features/avatar/presentation/widgets/profile_border_avatar.dart';
 import '../../features/home/providers/home_profile_provider.dart';
 import '../../features/qibla/presentation/screens/qibla_compass_screen.dart';
 import 'bouncy_tap_wrapper.dart';
 import 'curved_safe_scaffold.dart';
 
 /// Hub Tab ke-5 Bottom Navigation Bar: menggabungkan akses cepat ke
-/// **Kompas Kiblat** serta **Profil Hafidz, Koleksi Avatar & Lencana**!
+/// **Kompas Kiblat** serta **Profil Hafidz, Avatar Studio & Lencana**!
 class KiblatProfileHubScreen extends ConsumerStatefulWidget {
   const KiblatProfileHubScreen({super.key, this.initialSubTab = 0});
 
@@ -65,20 +65,9 @@ class _KiblatProfileHubScreenState
                     BouncyTapWrapper(
                       semanticLabel: 'Buka Avatar Studio',
                       onTap: () => context.push('/avatar-studio'),
-                      child: Container(
-                        width: 56,
-                        height: 56,
-                        padding: const EdgeInsets.all(2),
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [AppColors.primary, AppColors.secondary],
-                          ),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const AnimatedMuslimAvatar(
-                          size: 52,
-                          interactive: false,
-                        ),
+                      child: const AvatarWithProfileBorder(
+                        size: 56,
+                        interactive: false,
                       ),
                     ),
                     const SizedBox(width: 12),

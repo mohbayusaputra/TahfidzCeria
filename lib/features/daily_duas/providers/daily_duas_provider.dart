@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/services/structured_arabic_audio_service.dart';
 import '../../gamification/providers/gamification_provider.dart';
+import '../data/daily_duas_catalog.dart';
 import '../domain/dua_item.dart';
 
 @immutable
@@ -15,9 +15,11 @@ class DailyDuasState {
     required this.memorizationFilter,
     required this.searchQuery,
     required this.memorizedDuaIds,
+    required this.availableMp3DuaIds,
     required this.repeatThreeTimes,
     required this.isPlaying,
     this.playingDuaId,
+    this.activeAudioMode,
   });
 
   final DuaCategory selectedCategory;
@@ -27,9 +29,15 @@ class DailyDuasState {
   final DuaMemorizationFilter memorizationFilter;
   final String searchQuery;
   final Set<String> memorizedDuaIds;
+  final Set<String> availableMp3DuaIds;
   final bool repeatThreeTimes;
   final bool isPlaying;
   final String? playingDuaId;
+  final StructuredAudioSourceMode? activeAudioMode;
+
+  bool hasLocalMp3For(String duaId) => availableMp3DuaIds.contains(duaId);
+
+  bool isPlayingDua(String duaId) => isPlaying && playingDuaId == duaId;
 
   factory DailyDuasState.initial() {
     return const DailyDuasState(
@@ -38,6 +46,7 @@ class DailyDuasState {
       memorizationFilter: DuaMemorizationFilter.all,
       searchQuery: '',
       memorizedDuaIds: <String>{},
+      availableMp3DuaIds: <String>{},
       repeatThreeTimes: false,
       isPlaying: false,
     );
@@ -49,10 +58,13 @@ class DailyDuasState {
     DuaMemorizationFilter? memorizationFilter,
     String? searchQuery,
     Set<String>? memorizedDuaIds,
+    Set<String>? availableMp3DuaIds,
     bool? repeatThreeTimes,
     bool? isPlaying,
     String? playingDuaId,
     bool clearPlayingId = false,
+    StructuredAudioSourceMode? activeAudioMode,
+    bool clearActiveAudioMode = false,
   }) {
     return DailyDuasState(
       selectedCategory: selectedCategory ?? this.selectedCategory,
@@ -60,9 +72,13 @@ class DailyDuasState {
       memorizationFilter: memorizationFilter ?? this.memorizationFilter,
       searchQuery: searchQuery ?? this.searchQuery,
       memorizedDuaIds: memorizedDuaIds ?? this.memorizedDuaIds,
+      availableMp3DuaIds: availableMp3DuaIds ?? this.availableMp3DuaIds,
       repeatThreeTimes: repeatThreeTimes ?? this.repeatThreeTimes,
       isPlaying: isPlaying ?? this.isPlaying,
       playingDuaId: clearPlayingId ? null : (playingDuaId ?? this.playingDuaId),
+      activeAudioMode: clearActiveAudioMode
+          ? null
+          : (activeAudioMode ?? this.activeAudioMode),
     );
   }
 }
@@ -74,19 +90,46 @@ final dailyDuasProvider = NotifierProvider<DailyDuasNotifier, DailyDuasState>(
 class DailyDuasNotifier extends Notifier<DailyDuasState> {
   static const String _prefKeyMemorized = 'hafidz_ceria_memorized_duas_v4';
 
-  AudioPlayer? _player;
-  StreamSubscription<PlayerState>? _playerSub;
+  late final StructuredArabicAudioService _structuredAudio;
+  int _actionSerial = 0;
 
   @override
   DailyDuasState build() {
+    _structuredAudio = StructuredArabicAudioService()
+      ..onPlaybackStateChanged = (playingId, mode) {
+        if (!ref.mounted) return;
+        if (playingId == null) {
+          state = state.copyWith(
+            isPlaying: false,
+            clearPlayingId: true,
+            clearActiveAudioMode: true,
+          );
+        } else {
+          state = state.copyWith(
+            isPlaying: true,
+            playingDuaId: playingId,
+            activeAudioMode: mode,
+          );
+        }
+      };
+
     ref.onDispose(() {
-      unawaited(_playerSub?.cancel());
-      try {
-        unawaited(_player?.dispose());
-      } catch (_) {}
+      unawaited(_structuredAudio.dispose());
     });
     unawaited(_loadMemorizedDuas());
+    unawaited(_probeAvailableMp3Assets());
     return DailyDuasState.initial();
+  }
+
+  Future<void> _probeAvailableMp3Assets() async {
+    final found = <String>{};
+    for (final dua in DailyDuasCatalog.items) {
+      if (await _structuredAudio.hasBundledMp3(dua.audioAsset)) {
+        found.add(dua.id);
+      }
+    }
+    if (!ref.mounted) return;
+    state = state.copyWith(availableMp3DuaIds: found);
   }
 
   Future<void> _loadMemorizedDuas() async {
@@ -98,31 +141,9 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
     } catch (_) {}
   }
 
-  AudioPlayer? _ensurePlayer() {
-    if (_player != null) return _player;
-    try {
-      final p = AudioPlayer();
-      _player = p;
-      _playerSub = p.playerStateStream.listen((st) {
-        if (!ref.mounted) return;
-        final completed = st.processingState == ProcessingState.completed;
-        final active = st.playing && !completed;
-        if (completed) {
-          state = state.copyWith(isPlaying: false, clearPlayingId: true);
-        } else if (state.isPlaying != active) {
-          state = state.copyWith(isPlaying: active);
-        }
-      });
-      return p;
-    } on MissingPluginException {
-      return null;
-    } catch (_) {
-      return null;
-    }
-  }
-
   /// Membuka daftar judul doa di dalam kategori 3D yang dipilih anak.
   void openCategory(DuaCategory category) {
+    unawaited(stopAudio());
     state = state.copyWith(
       selectedCategory: category,
       isBrowsingCategories: false,
@@ -131,6 +152,7 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
 
   /// Kembali ke tampilan Grid Kartu Kategori 3D.
   void backToCategoryExplorer() {
+    unawaited(stopAudio());
     state = state.copyWith(
       isBrowsingCategories: true,
       selectedCategory: DuaCategory.all,
@@ -139,6 +161,7 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
   }
 
   void setCategory(DuaCategory category) {
+    unawaited(stopAudio());
     state = state.copyWith(
       selectedCategory: category,
       isBrowsingCategories: false,
@@ -146,6 +169,7 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
   }
 
   void setMemorizationFilter(DuaMemorizationFilter filter) {
+    unawaited(stopAudio());
     state = state.copyWith(memorizationFilter: filter);
   }
 
@@ -157,58 +181,57 @@ class DailyDuasNotifier extends Notifier<DailyDuasState> {
     state = state.copyWith(repeatThreeTimes: !state.repeatThreeTimes);
   }
 
-  Future<bool> togglePlayDua(DuaItem dua) async {
+  /// Memutar doa berdasarkan `duaId` (terikat ID, bukan indeks list yang bisa berubah):
+  /// - Hentikan audio sebelumnya terlebih dahulu (`stop()`).
+  /// - Bila `assets/audio/duas/<id>.mp3` tersedia, putar MP3 asli via `just_audio`.
+  /// - Bila belum tersedia, fallback rapi ke TTS Arab berharakat akurat.
+  Future<StructuredAudioPlayResult?> togglePlayDuaById(String duaId) async {
+    final dua = DailyDuasCatalog.byId(duaId);
+    if (dua == null) return null;
+    return togglePlayDua(dua);
+  }
+
+  Future<StructuredAudioPlayResult?> togglePlayDua(DuaItem dua) async {
     if (state.isPlaying && state.playingDuaId == dua.id) {
       await stopAudio();
-      return true;
+      return null;
     }
 
-    if (!dua.hasDedicatedAudio) {
-      await stopAudio();
-      return false;
+    final serial = ++_actionSerial;
+    await _structuredAudio.stop();
+
+    if (!ref.mounted || serial != _actionSerial) {
+      return null;
     }
 
-    state = state.copyWith(playingDuaId: dua.id, isPlaying: true);
-    final player = _ensurePlayer();
-    if (player == null) {
-      return true;
-    }
+    final res = await _structuredAudio.playById(
+      itemId: dua.id,
+      assetPath: dua.audioAsset,
+      ttsArabicText: dua.ttsArabicText,
+      repeatCount: state.repeatThreeTimes ? 3 : 1,
+      speed: 0.96,
+    );
 
-    try {
-      await player.stop();
-      await player.setVolume(1.0);
-      if (state.repeatThreeTimes) {
-        final sources = List<AudioSource>.generate(
-          3,
-          (_) => AudioSource.asset(dua.audioAsset),
-        );
-        await player.setAudioSources(sources);
-      } else {
-        await player.setAsset(dua.audioAsset);
-      }
-      await player.setLoopMode(LoopMode.off);
-      unawaited(
-        player.play().catchError((Object _) {
-          if (ref.mounted) {
-            state = state.copyWith(isPlaying: false, clearPlayingId: true);
-          }
-        }),
+    if (!ref.mounted || serial != _actionSerial) return res;
+
+    if (res.mode == StructuredAudioSourceMode.localMp3 &&
+        !state.availableMp3DuaIds.contains(dua.id)) {
+      state = state.copyWith(
+        availableMp3DuaIds: {...state.availableMp3DuaIds, dua.id},
       );
-      return true;
-    } on MissingPluginException {
-      return true;
-    } catch (_) {
-      if (!ref.mounted) return false;
-      state = state.copyWith(isPlaying: false, clearPlayingId: true);
-      return false;
     }
+    return res;
   }
 
   Future<void> stopAudio() async {
-    state = state.copyWith(isPlaying: false, clearPlayingId: true);
-    try {
-      await _player?.stop();
-    } catch (_) {}
+    _actionSerial++;
+    await _structuredAudio.stop();
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      isPlaying: false,
+      clearPlayingId: true,
+      clearActiveAudioMode: true,
+    );
   }
 
   Future<bool> toggleMemorizedDua(String duaId) async {

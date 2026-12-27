@@ -5,13 +5,14 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/curved_safe_padding.dart';
 import '../../../../core/widgets/bouncy_tap_wrapper.dart';
-import '../../../gamification/providers/gamification_provider.dart';
-import '../../../avatar/presentation/widgets/animated_muslim_avatar.dart';
+import '../../../avatar/domain/avatar_catalog.dart';
+import '../../../avatar/presentation/widgets/profile_border_avatar.dart';
+import '../../../avatar/providers/avatar_provider.dart';
 import '../../providers/home_profile_provider.dart';
 
 /// Header Beranda ramah anak (Fase 5B — Anti-Truncate):
-/// Menampilkan avatar 3D/ikon aktif, nama panggilan anak utuh tanpa terpotong
-/// ('Muha...'), serta tombol ikon Mode Orang Tua yang ringkas.
+/// Menampilkan `AnimatedMuslimAvatar` aktif lengkap dengan border aktif,
+/// nama panggilan anak utuh tanpa terpotong, serta tombol Mode Orang Tua.
 class HomeTopBar extends ConsumerWidget {
   const HomeTopBar({super.key});
 
@@ -25,36 +26,16 @@ class HomeTopBar extends ConsumerWidget {
       children: [
         Expanded(
           child: BouncyTapWrapper(
-            semanticLabel: 'Ubah nama panggilan dan avatar anak',
-            onTap: () => _showEditProfileSheet(context, ref),
+            semanticLabel: 'Ubah nama panggilan dan buka profil Hafidz Cilik',
+            onTap: () => _showEditProfileDialog(context, ref),
             child: Row(
               children: [
                 BouncyTapWrapper(
                   semanticLabel: 'Buka Avatar Studio',
                   onTap: () => context.push('/avatar-studio'),
-                  child: Container(
-                    width: 56,
-                    height: 56,
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [AppColors.primary, AppColors.secondary],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.18),
-                          blurRadius: 10,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
-                    ),
-                    child: const AnimatedMuslimAvatar(
-                      size: 52,
-                      interactive: false,
-                    ),
+                  child: const AvatarWithProfileBorder(
+                    size: 56,
+                    interactive: false,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -140,132 +121,211 @@ class HomeTopBar extends ConsumerWidget {
     );
   }
 
-  Future<void> _showEditProfileSheet(
+  Future<void> _showEditProfileDialog(
     BuildContext context,
     WidgetRef ref,
   ) async {
     final current = ref.read(homeProfileProvider);
-    final unlockedIds = ref.read(gamificationProvider).unlockedAvatarIds;
     final controller = TextEditingController(text: current.nickname);
-    int selectedIndex = current.avatarEmojiIndex;
 
     await showDialog<void>(
       context: context,
       builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
+        return Consumer(
+          builder: (context, dialogRef, _) {
+            final avatarCfg = dialogRef.watch(
+              avatarProvider.select((s) => s.config),
+            );
+            final borderColors = AvatarCatalog.activeBorderColorsFor(avatarCfg);
+            final borderLabel = AvatarCatalog.activeBorderLabelFor(avatarCfg);
             final textTheme = Theme.of(context).textTheme;
-            return AlertDialog(
-              backgroundColor: AppColors.background,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(
-                  CurvedSafePadding.cardRadiusLarge,
-                ),
-              ),
-              title: Text('Profil Hafidz Cilik', style: textTheme.titleLarge),
-              content: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Pilih Avatar yang Sudah Terbuka:',
-                      style: textTheme.bodyLarge,
+
+            return ValueListenableBuilder<TextEditingValue>(
+              valueListenable: controller,
+              builder: (context, value, _) {
+                final trimmedName = value.text.trim();
+                final canSave = trimmedName.isNotEmpty;
+
+                return AlertDialog(
+                  backgroundColor: AppColors.background,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      CurvedSafePadding.cardRadiusLarge,
                     ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: List.generate(kKidAvatarPresets.length, (i) {
-                        final item = kKidAvatarPresets[i];
-                        final isUnlocked = unlockedIds.contains(item.id);
-                        final isSelected = i == selectedIndex;
-                        return GestureDetector(
-                          onTap: isUnlocked
-                              ? () => setModalState(() => selectedIndex = i)
-                              : null,
-                          child: Opacity(
-                            opacity: isUnlocked ? 1.0 : 0.35,
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                Container(
-                                  width: 56,
-                                  height: 56,
-                                  decoration: BoxDecoration(
-                                    color: item.backgroundColor,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: isSelected
-                                          ? AppColors.primary
-                                          : Colors.transparent,
-                                      width: 3,
-                                    ),
+                  ),
+                  title: Text(
+                    'Profil Hafidz Cilik',
+                    textAlign: TextAlign.center,
+                    style: textTheme.titleLarge,
+                  ),
+                  content: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Center(
+                          child: AvatarWithProfileBorder(
+                            size: 108,
+                            interactive: true,
+                          ),
+                        ),
+                        if (borderLabel != null) ...[
+                          const SizedBox(height: 10),
+                          Center(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: borderColors.first.withValues(
+                                  alpha: 0.14,
+                                ),
+                                borderRadius: BorderRadius.circular(999),
+                                border: Border.all(
+                                  color: borderColors.first.withValues(
+                                    alpha: 0.45,
                                   ),
-                                  child: ClipOval(
-                                    child: Image.asset(
-                                      item.imageAsset,
-                                      fit: BoxFit.cover,
-                                      errorBuilder: (_, __, ___) => Icon(
-                                        item.icon,
-                                        color: item.iconColor,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.auto_awesome_rounded,
+                                    size: 14,
+                                    color: borderColors.first,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Flexible(
+                                    child: Text(
+                                      borderLabel,
+                                      softWrap: true,
+                                      style: const TextStyle(
+                                        fontFamily: 'Fredoka',
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.textPrimary,
                                       ),
                                     ),
                                   ),
-                                ),
-                                if (!isUnlocked)
-                                  const Positioned(
-                                    bottom: 0,
-                                    right: 0,
-                                    child: Icon(
-                                      Icons.lock_rounded,
-                                      size: 16,
-                                      color: AppColors.textPrimary,
-                                    ),
-                                  ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
-                        );
-                      }),
-                    ),
-                    const SizedBox(height: 16),
-                    Text('Nama Panggilan:', style: textTheme.bodyLarge),
-                    const SizedBox(height: 8),
-                    TextField(
-                      controller: controller,
-                      maxLength: 24,
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: AppColors.surfaceCard,
-                        hintText: 'Contoh: Muhammad / Aisyah',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
+                        ],
+                        const SizedBox(height: 8),
+                        Text(
+                          canSave
+                              ? 'Assalamu\'alaikum, $trimmedName!'
+                              : 'Ketuk avatar untuk melihat dia melompat!',
+                          textAlign: TextAlign.center,
+                          style: textTheme.bodyMedium?.copyWith(
+                            fontSize: 12.5,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: () {
+                            if (canSave) {
+                              ref
+                                  .read(homeProfileProvider.notifier)
+                                  .updateProfile(nickname: trimmedName);
+                            }
+                            Navigator.of(dialogContext).pop();
+                            context.push('/avatar-studio');
+                          },
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.purplePlayful,
+                            backgroundColor: AppColors.purpleSoft.withValues(
+                              alpha: 0.55,
+                            ),
+                            side: BorderSide(
+                              color: AppColors.purplePlayful.withValues(
+                                alpha: 0.55,
+                              ),
+                              width: 1.5,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 11,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                          icon: const Icon(Icons.checkroom_rounded, size: 19),
+                          label: const Text(
+                            'Buka Avatar Studio',
+                            style: TextStyle(
+                              fontFamily: 'Fredoka',
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text('Nama Panggilan:', style: textTheme.bodyLarge),
+                        const SizedBox(height: 8),
+                        TextField(
+                          controller: controller,
+                          maxLength: 24,
+                          textCapitalization: TextCapitalization.words,
+                          onSubmitted: (_) {
+                            if (!canSave) return;
+                            ref
+                                .read(homeProfileProvider.notifier)
+                                .updateProfile(nickname: trimmedName);
+                            Navigator.of(dialogContext).pop();
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: AppColors.surfaceCard,
+                            hintText: 'Contoh: Muhammad / Aisyah',
+                            prefixIcon: const Icon(
+                              Icons.person_rounded,
+                              color: AppColors.primaryDark,
+                            ),
+                            suffixIcon: value.text.isNotEmpty
+                                ? IconButton(
+                                    tooltip: 'Hapus teks',
+                                    onPressed: controller.clear,
+                                    icon: const Icon(
+                                      Icons.close_rounded,
+                                      size: 18,
+                                    ),
+                                  )
+                                : null,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(dialogContext).pop(),
+                      child: const Text('Batal'),
+                    ),
+                    ElevatedButton(
+                      onPressed: canSave
+                          ? () {
+                              ref
+                                  .read(homeProfileProvider.notifier)
+                                  .updateProfile(nickname: trimmedName);
+                              Navigator.of(dialogContext).pop();
+                            }
+                          : null,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
                       ),
+                      child: const Text('Simpan'),
                     ),
                   ],
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: const Text('Batal'),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    ref.read(homeProfileProvider.notifier).updateProfile(
-                          nickname: controller.text,
-                          avatarEmojiIndex: selectedIndex,
-                        );
-                    Navigator.of(dialogContext).pop();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                  ),
-                  child: const Text('Simpan'),
-                ),
-              ],
+                );
+              },
             );
           },
         );

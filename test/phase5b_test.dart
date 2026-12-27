@@ -96,7 +96,6 @@ void main() {
 
         container.read(homeProfileProvider.notifier).updateProfile(
               nickname: 'Muhammad Al-Fatih',
-              avatarEmojiIndex: 0,
             );
 
         await tester.pumpWidget(

@@ -1,6 +1,7 @@
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
-/// State gamifikasi lengkap anak yang disimpan secara lokal/offline (PRD Bab 3.5 & Fase 6A).
+/// State gamifikasi lengkap anak yang disimpan secara lokal/offline.
 @immutable
 class GamificationState {
   const GamificationState({
@@ -9,12 +10,19 @@ class GamificationState {
     required this.coins,
     required this.streakFreezeCount,
     required this.completedToday,
-    required this.unlockedAvatarIds,
     required this.earnedBadgeIds,
     required this.totalSessionsCompleted,
     required this.bestSambungAyatScore,
     required this.bestTebakSurahScore,
     required this.bestPuzzleAyatScore,
+    this.bestStreakDays = 0,
+    this.totalStarsEarned = 0,
+    this.miniGamesPlayedCount = 0,
+    this.perfectQuizzesCount = 0,
+    this.ngajiEvaluationsCount = 0,
+    this.murottalSessionsCount = 0,
+    this.purchasedAvatarItemsCount = 0,
+    this.completedLafalIds = const <String>{},
     this.lastCompletedDateIso,
     this.usedFreezeToday = false,
     this.dailyTargetActivities = 3,
@@ -33,16 +41,26 @@ class GamificationState {
   final int coins;
   final int streakFreezeCount;
   final bool completedToday;
-  final Set<String> unlockedAvatarIds;
   final Set<String> earnedBadgeIds;
   final int totalSessionsCompleted;
   final int bestSambungAyatScore;
   final int bestTebakSurahScore;
   final int bestPuzzleAyatScore;
+
+  // Metrik progres kumulatif untuk sistem 50 Pencapaian & 50 Bingkai Profil
+  final int bestStreakDays;
+  final int totalStarsEarned;
+  final int miniGamesPlayedCount;
+  final int perfectQuizzesCount;
+  final int ngajiEvaluationsCount;
+  final int murottalSessionsCount;
+  final int purchasedAvatarItemsCount;
+  final Set<String> completedLafalIds;
+
   final String? lastCompletedDateIso;
   final bool usedFreezeToday;
 
-  // Pelacak Target Harian & Proteksi Anti-Farming Bintang (Fase 6A)
+  // Pelacak Target Harian & Proteksi Anti-Farming Bintang
   final int dailyTargetActivities;
   final int todayCompletedActivities;
   final String? todayActivityDateIso;
@@ -55,6 +73,10 @@ class GamificationState {
 
   bool get hasStreakFreeze => streakFreezeCount > 0;
 
+  int get lifetimeStars => math.max(totalStarsEarned, stars);
+
+  int get maxStreakReached => math.max(bestStreakDays, streakDays);
+
   double get dailyTargetProgressRatio {
     if (dailyTargetActivities <= 0) return 1.0;
     return (todayCompletedActivities / dailyTargetActivities).clamp(0.0, 1.0);
@@ -65,13 +87,12 @@ class GamificationState {
 
   factory GamificationState.initial() {
     return const GamificationState(
-      streakDays: 3,
-      stars: 125,
-      coins: 40,
-      streakFreezeCount: 1,
+      streakDays: 0,
+      stars: 0,
+      coins: 0,
+      streakFreezeCount: 0,
       completedToday: false,
-      unlockedAvatarIds: <String>{'avatar_0', 'avatar_1'},
-      earnedBadgeIds: <String>{'streak_3'},
+      earnedBadgeIds: <String>{},
       totalSessionsCompleted: 0,
       bestSambungAyatScore: 0,
       bestTebakSurahScore: 0,
@@ -85,12 +106,19 @@ class GamificationState {
     int? coins,
     int? streakFreezeCount,
     bool? completedToday,
-    Set<String>? unlockedAvatarIds,
     Set<String>? earnedBadgeIds,
     int? totalSessionsCompleted,
     int? bestSambungAyatScore,
     int? bestTebakSurahScore,
     int? bestPuzzleAyatScore,
+    int? bestStreakDays,
+    int? totalStarsEarned,
+    int? miniGamesPlayedCount,
+    int? perfectQuizzesCount,
+    int? ngajiEvaluationsCount,
+    int? murottalSessionsCount,
+    int? purchasedAvatarItemsCount,
+    Set<String>? completedLafalIds,
     String? lastCompletedDateIso,
     bool? usedFreezeToday,
     int? dailyTargetActivities,
@@ -109,13 +137,23 @@ class GamificationState {
       coins: coins ?? this.coins,
       streakFreezeCount: streakFreezeCount ?? this.streakFreezeCount,
       completedToday: completedToday ?? this.completedToday,
-      unlockedAvatarIds: unlockedAvatarIds ?? this.unlockedAvatarIds,
       earnedBadgeIds: earnedBadgeIds ?? this.earnedBadgeIds,
       totalSessionsCompleted:
           totalSessionsCompleted ?? this.totalSessionsCompleted,
       bestSambungAyatScore: bestSambungAyatScore ?? this.bestSambungAyatScore,
       bestTebakSurahScore: bestTebakSurahScore ?? this.bestTebakSurahScore,
       bestPuzzleAyatScore: bestPuzzleAyatScore ?? this.bestPuzzleAyatScore,
+      bestStreakDays: bestStreakDays ?? this.bestStreakDays,
+      totalStarsEarned: totalStarsEarned ?? this.totalStarsEarned,
+      miniGamesPlayedCount: miniGamesPlayedCount ?? this.miniGamesPlayedCount,
+      perfectQuizzesCount: perfectQuizzesCount ?? this.perfectQuizzesCount,
+      ngajiEvaluationsCount:
+          ngajiEvaluationsCount ?? this.ngajiEvaluationsCount,
+      murottalSessionsCount:
+          murottalSessionsCount ?? this.murottalSessionsCount,
+      purchasedAvatarItemsCount:
+          purchasedAvatarItemsCount ?? this.purchasedAvatarItemsCount,
+      completedLafalIds: completedLafalIds ?? this.completedLafalIds,
       lastCompletedDateIso: lastCompletedDateIso ?? this.lastCompletedDateIso,
       usedFreezeToday: usedFreezeToday ?? this.usedFreezeToday,
       dailyTargetActivities:
@@ -141,12 +179,19 @@ class GamificationState {
       'coins': coins,
       'streakFreezeCount': streakFreezeCount,
       'completedToday': completedToday,
-      'unlockedAvatarIds': unlockedAvatarIds.toList(),
       'earnedBadgeIds': earnedBadgeIds.toList(),
       'totalSessionsCompleted': totalSessionsCompleted,
       'bestSambungAyatScore': bestSambungAyatScore,
       'bestTebakSurahScore': bestTebakSurahScore,
       'bestPuzzleAyatScore': bestPuzzleAyatScore,
+      'bestStreakDays': bestStreakDays,
+      'totalStarsEarned': totalStarsEarned,
+      'miniGamesPlayedCount': miniGamesPlayedCount,
+      'perfectQuizzesCount': perfectQuizzesCount,
+      'ngajiEvaluationsCount': ngajiEvaluationsCount,
+      'murottalSessionsCount': murottalSessionsCount,
+      'purchasedAvatarItemsCount': purchasedAvatarItemsCount,
+      'completedLafalIds': completedLafalIds.toList(),
       'lastCompletedDateIso': lastCompletedDateIso,
       'usedFreezeToday': usedFreezeToday,
       'dailyTargetActivities': dailyTargetActivities,
@@ -163,19 +208,15 @@ class GamificationState {
 
   factory GamificationState.fromJson(Map<String, dynamic> json) {
     final initial = GamificationState.initial();
+    final loadedStars = (json['stars'] as int?) ?? initial.stars;
+    final loadedStreak = (json['streakDays'] as int?) ?? initial.streakDays;
     return GamificationState(
-      streakDays: (json['streakDays'] as int?) ?? initial.streakDays,
-      stars: (json['stars'] as int?) ?? initial.stars,
+      streakDays: loadedStreak,
+      stars: loadedStars,
       coins: (json['coins'] as int?) ?? initial.coins,
       streakFreezeCount:
           (json['streakFreezeCount'] as int?) ?? initial.streakFreezeCount,
       completedToday: (json['completedToday'] as bool?) ?? false,
-      unlockedAvatarIds: {
-        'avatar_0',
-        'avatar_1',
-        ...((json['unlockedAvatarIds'] as List<dynamic>?)?.cast<String>() ??
-            const <String>[]),
-      },
       earnedBadgeIds: {
         ...((json['earnedBadgeIds'] as List<dynamic>?)?.cast<String>() ??
             const <String>[]),
@@ -184,6 +225,24 @@ class GamificationState {
       bestSambungAyatScore: (json['bestSambungAyatScore'] as int?) ?? 0,
       bestTebakSurahScore: (json['bestTebakSurahScore'] as int?) ?? 0,
       bestPuzzleAyatScore: (json['bestPuzzleAyatScore'] as int?) ?? 0,
+      bestStreakDays: math.max(
+        loadedStreak,
+        (json['bestStreakDays'] as int?) ?? 0,
+      ),
+      totalStarsEarned: math.max(
+        loadedStars,
+        (json['totalStarsEarned'] as int?) ?? 0,
+      ),
+      miniGamesPlayedCount: (json['miniGamesPlayedCount'] as int?) ?? 0,
+      perfectQuizzesCount: (json['perfectQuizzesCount'] as int?) ?? 0,
+      ngajiEvaluationsCount: (json['ngajiEvaluationsCount'] as int?) ?? 0,
+      murottalSessionsCount: (json['murottalSessionsCount'] as int?) ?? 0,
+      purchasedAvatarItemsCount:
+          (json['purchasedAvatarItemsCount'] as int?) ?? 0,
+      completedLafalIds: {
+        ...((json['completedLafalIds'] as List<dynamic>?)?.cast<String>() ??
+            const <String>[]),
+      },
       lastCompletedDateIso: json['lastCompletedDateIso'] as String?,
       usedFreezeToday: (json['usedFreezeToday'] as bool?) ?? false,
       dailyTargetActivities: (json['dailyTargetActivities'] as int?) ?? 3,

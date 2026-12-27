@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../gamification/providers/gamification_provider.dart';
 import '../data/repositories/mushaf_repository.dart';
 import '../services/mushaf_audio_service.dart';
 import 'mushaf_providers.dart';
@@ -251,6 +252,7 @@ class MurottalNotifier extends Notifier<MurottalState> {
       title: title,
       loading: false,
     );
+    ref.read(gamificationProvider.notifier).recordMurottalSessionStarted();
     await _play(0);
   }
 

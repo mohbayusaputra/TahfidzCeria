@@ -493,6 +493,12 @@ abstract final class LafalPracticeCatalog {
     ),
   ];
 
+  static final Map<String, LafalPracticeCard> _byId = {
+    for (final c in cards) c.id: c,
+  };
+
+  static LafalPracticeCard? byId(String id) => _byId[id];
+
   static List<LafalPracticeCard> byLevel(LafalStageLevel level) =>
       cards.where((c) => c.level == level).toList(growable: false);
 }
