@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base href="/TahfidzCeria/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="TahfidzCeria - Teman Seru Menghafal Al-Qur'an 30 Juz & Doa Harian untuk Anak.">
+  <meta name="theme-color" content="#2EC4B6">
+
+  <!-- iPhone / iOS Safari Web App (Add to Home Screen) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="TahfidzCeria">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>TahfidzCeria</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFDF5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #loading-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #EAFBF8 0%, #FFFDF5 55%, #FFF4E2 100%);
+      color: #2B2D42;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #E4F9F6;
+      border-top-color: #2EC4B6;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-splash">
+    <div class="spinner"></div>
+    <div style="font-weight: 700; font-size: 18px;">TahfidzCeria</div>
+    <div style="font-size: 13px; color: #5C607E; margin-top: 4px;">Menyiapkan Mushaf &amp; Doa Ceria...</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading-splash');
+      if (el) el.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

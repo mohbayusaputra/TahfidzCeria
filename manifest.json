@@ -1,0 +1,43 @@
+{
+    "id": "/TahfidzCeria/",
+    "name": "TahfidzCeria",
+    "short_name": "TahfidzCeria",
+    "lang": "id-ID",
+    "start_url": ".",
+    "scope": ".",
+    "display": "standalone",
+    "background_color": "#FFFDF5",
+    "theme_color": "#2EC4B6",
+    "description": "Teman Seru Menghafal Al-Qur'an 30 Juz, Tajwid Warna, 100 Doa Harian & Mini-Game Murajaah untuk Android & iPhone.",
+    "orientation": "portrait-primary",
+    "categories": [
+        "education",
+        "kids",
+        "books"
+    ],
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
