@@ -22,10 +22,12 @@ Tidak perlu menginstal Flutter atau mengolah kode — pilih tombol sesuai HP And
 - **Cara paling mudah di iPhone**: Klik tombol hijau **Buka di iPhone** di atas melalui **Safari**, lalu ketuk tombol **Share (Bagikan)** di bawah layar dan pilih **"Add to Home Screen" (Tambah ke Layar Utama)**. Ikon **TahfidzCeria** akan langsung muncul penuh seperti aplikasi asli!
 
 ### 🤖 Untuk Pengguna HP Android
+[![Buka di Android (Web App)](https://img.shields.io/badge/%F0%9F%8C%90%20BUKA%20DI%20ANDROID%20(CHROME%20WEB%20APP)-KLIK%20DI%20SINI-2EC4B6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mohbayusaputra.github.io/TahfidzCeria/)
 [![Download APK Android](https://img.shields.io/badge/%F0%9F%A4%96%20DOWNLOAD%20APK%20ANDROID-TahfidzCeria--Android.apk-FF9F1C?style=for-the-badge&logo=android)](https://github.com/mohbayusaputra/TahfidzCeria/releases/latest/download/TahfidzCeria-Android.apk)
 [![Halaman Rilis](https://img.shields.io/badge/Lihat%20Semua%20Versi-GitHub%20Releases-2B2D42?style=for-the-badge&logo=github)](https://github.com/mohbayusaputra/TahfidzCeria/releases/latest)
 
-- Klik tombol oranye **Download APK Android** di atas untuk mengunduh `TahfidzCeria-Android.apk` secara langsung, lalu buka file tersebut di HP Android Anda untuk menginstal.
+- **Cara cepat tanpa download `.apk` (Versi Web App Android)**: Klik tombol hijau **Buka di Android (Chrome Web App)** di atas melalui **Google Chrome**, lalu ketuk ikon **⋮ (titik tiga di kanan atas) → pilih "Instal aplikasi" (*Install app*) / "Tambahkan ke layar utama"**. Aplikasi langsung terpasang di daftar aplikasi HP Android Anda!
+- **Cara instal file `.apk` penuh**: Klik tombol oranye **Download APK Android** di atas untuk mengunduh `TahfidzCeria-Android.apk` secara langsung, lalu buka file tersebut untuk menginstal aplikasi native penuh.
 
 ---
 

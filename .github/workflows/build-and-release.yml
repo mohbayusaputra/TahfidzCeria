@@ -149,4 +149,5 @@ jobs:
             - **Opsi File `.ipa`**: Unduh `TahfidzCeria-iOS-Sideload.ipa` di bawah untuk dipasang melalui *Sideloadly* atau *AltStore*.
 
             ### 🤖 Pengguna HP Android
-            - Unduh langsung **`TahfidzCeria-Android.apk`** di bagian **Assets** di bawah ini, lalu ketuk file untuk menginstal di HP Android Anda.
+            - **Cara Instan Tanpa Instal `.apk` (Web App)**: Buka langsung **[Aplikasi Web TahfidzCeria](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)** di **Google Chrome** Android, ketuk menu **⋮** lalu pilih **"Instal aplikasi" / "Tambahkan ke layar utama"**.
+            - **Opsi Aplikasi Penuh (`.apk`)**: Unduh langsung **`TahfidzCeria-Android.apk`** di bagian **Assets** di bawah ini, lalu ketuk file untuk menginstal di HP Android Anda.
